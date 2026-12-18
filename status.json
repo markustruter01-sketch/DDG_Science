@@ -1,31 +1,19 @@
 {
- "code_commit": "70f7de886281924c7bc409fc8d3c889d8c80205a",
+ "code_commit": "777f0b2ce870ee879baed9a24f6e09a63b390a56",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 2185,
-  "seriesGps": 2091,
+  "series": 2485,
+  "seriesGps": 2391,
   "seriesRadar": 94,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T22:21:35.438389+00:00",
+ "generated_at": "2026-12-18T23:46:33.157841+00:00",
  "loads": [
-  {
-   "failures_sample": [],
-   "frames": 4,
-   "megabytes_fetched": 122.9,
-   "minutes": 1.1,
-   "ok": true,
-   "products_failed_this_run": 0,
-   "products_left": 0,
-   "products_listed": 1252,
-   "products_read_this_run": 5,
-   "source_id": "opera_disp_s1"
-  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -43,7 +31,7 @@
   {
    "check_reviews": [],
    "elevated_now": 3,
-   "new_notices_recorded": 2,
+   "new_notices_recorded": 0,
    "ok": true,
    "source_id": "usgs_hans"
   },
@@ -84,12 +72,12 @@
     "2023": 7651,
     "2024": 6397,
     "2025": 8560,
-    "2026": 7632
+    "2026": 7636
    },
    "check_reviews": [],
-   "events": 97555,
+   "events": 97559,
    "first": "2014-01-01T00:01:16.610000+00:00",
-   "last": "2026-12-18T19:42:55.555000+00:00",
+   "last": "2026-12-18T23:00:13.875000+00:00",
    "ok": true,
    "source_id": "usgs_earthquakes"
   },
@@ -113,7 +101,19 @@
    "stations_catalogued": 23885,
    "stations_failed_total": 0,
    "stations_in_region": 1892,
-   "stations_passed_total": 697
+   "stations_passed_total": 797
+  },
+  {
+   "failures_sample": [],
+   "frames": 4,
+   "megabytes_fetched": 122.9,
+   "minutes": 1.1,
+   "ok": true,
+   "products_failed_this_run": 0,
+   "products_left": 0,
+   "products_listed": 1252,
+   "products_read_this_run": 5,
+   "source_id": "opera_disp_s1"
   },
   {
    "labels": 623671,
@@ -131,6 +131,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50400458342",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50412346384",
  "schema": 1
 }
