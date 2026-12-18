@@ -15,11 +15,11 @@ function Nav() {
   const [location] = useLocation();
   return (
     <header className="topbar">
-      <Link href="/" className="lockup" aria-label="DDG Science home">
-        <img src={`${import.meta.env.BASE_URL}ddg-mark-white-256.png`} alt="" width={22} height={22} />
+      <Link href="/" className="lockup" aria-label="DDG Kestrel home">
+        <img src={`${import.meta.env.BASE_URL}kestrel.svg`} alt="" width={26} height={26} />
         <strong>DDG</strong>
         <span className="lockup-rule" aria-hidden="true" />
-        <span className="lockup-product">Science</span>
+        <span className="lockup-product">Kestrel</span>
       </Link>
       <nav className="nav" aria-label="Pages">
         {PAGES.map((p) => (

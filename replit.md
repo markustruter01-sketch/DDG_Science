@@ -1,4 +1,6 @@
-# DDG Science
+# DDG Kestrel
+
+Product name: DDG Kestrel (owner, 18 Dec 2026). The repo and this Replit app keep the name DDG_Science; the Python package keeps the name watchtower.
 
 A dashboard for a system that watches slow-building ground hazards from space and scores its own record in the open.
 
@@ -18,7 +20,7 @@ Plan and rules: project docs `businesses/ddg-science/handoff.md` and the newest 
 
 - `pipeline/` — Python data pipeline (package `watchtower`). Runs on GitHub Actions, never on Replit.
 - `pipeline/watchtower/sources/registry.yaml` — the one list of data sources. `artifacts/spark/src/data/sources.json` is generated from it (`watchtower sources-json`); CI fails if they differ.
-- `artifacts/spark/` — the dashboard (React, three.js). The folder keeps Replit's original name; the product is DDG Science.
+- `artifacts/spark/` — the dashboard (React, three.js). The folder keeps Replit's original name; the product is DDG Kestrel.
 - `artifacts/api-server/` — API. `POST /api/ingest` takes signed records from the pipeline; `GET /api/status` feeds the dashboard.
 - `lib/db/src/schema/` — database tables. `lib/api-spec/openapi.yaml` — API contract.
 - `artifacts/spark/src/tokens.css` — Night Glass brand tokens, copied from DDG_Control. Never edit here.
