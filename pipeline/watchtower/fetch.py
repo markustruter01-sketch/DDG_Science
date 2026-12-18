@@ -24,13 +24,30 @@ class _DropAuthOnHostChange(urllib.request.HTTPRedirectHandler):
         return new
 
 
+# NASA Earthdata login and NASA data-centre hosts (ASF is NASA's Alaska data centre). Nowhere else.
+EARTHDATA_HOSTS = (".earthdata.nasa.gov", ".earthdatacloud.nasa.gov", ".asf.alaska.edu")
+
+
+def resolve_signed_url(url: str, token: str, timeout: int = 60) -> str:
+    """Follow NASA's login redirects once and return the short-lived signed storage link.
+
+    Range reads then go straight to storage with no credential attached.
+    """
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0"})
+    with earthdata_opener(token).open(req, timeout=timeout) as r:
+        final = r.geturl()
+    if urllib.parse.urlsplit(final).netloc.endswith(EARTHDATA_HOSTS):
+        raise RuntimeError("Earthdata did not hand over a storage link; the token may be expired or refused")
+    return final
+
+
 def earthdata_opener(token: str) -> urllib.request.OpenerDirector:
     """Sends the Earthdata token to NASA hosts only, never onward to a redirect target elsewhere."""
 
     class _Auth(urllib.request.BaseHandler):
         def http_request(self, req):
             host = urllib.parse.urlsplit(req.full_url).netloc
-            if host.endswith(".earthdatacloud.nasa.gov") or host.endswith(".earthdata.nasa.gov"):
+            if host.endswith(EARTHDATA_HOSTS):
                 req.add_unredirected_header("Authorization", f"Bearer {token}")
             return req
 

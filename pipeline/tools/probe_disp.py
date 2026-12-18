@@ -5,7 +5,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, "pipeline")
-from watchtower.radar.remote import https_fs, open_h5  # noqa: E402
+from watchtower.radar.remote import open_h5  # noqa: E402
 
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=OPERA_L3_DISP-S1_V1&point={lon},{lat}&page_size=2000"
 lon, lat = float(sys.argv[1]), float(sys.argv[2])
@@ -20,10 +20,10 @@ it = items[0]["umm"]
 print("example name:", it["GranuleUR"])
 all_nc = [u["URL"] for u in it["RelatedUrls"] if u["URL"].startswith("https") and u["URL"].endswith(".nc")]
 print("all https .nc urls:", all_nc)
-urls = [u for u in all_nc if "earthdatacloud.nasa.gov" in u]
+urls = all_nc
 print("data urls:", urls[:2])
 print("other related types:", sorted({(u.get("Type"), u["URL"].rsplit(".", 1)[-1]) for u in it["RelatedUrls"]}))
-fs = https_fs()
+fs = None
 t0 = time.time()
 with open_h5(urls[0], fs) as h:
     t1 = time.time()
