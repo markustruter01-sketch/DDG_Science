@@ -3,7 +3,7 @@ name = "watchtower"
 version = "0.0.1"
 description = "DDG Science pipeline: ingest, checks, registry, ledger"
 requires-python = ">=3.11"
-dependencies = ["pyyaml>=6", "pandas>=2"]
+dependencies = ["pyyaml>=6", "pandas>=2", "numpy>=1.26", "h5py>=3.10", "fsspec>=2024.2", "aiohttp>=3.9", "pyproj>=3.6"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
