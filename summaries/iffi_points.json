@@ -1,0 +1,56 @@
+{
+ "by_activity": {
+  "Attivo/riattivato/sospeso": 275318,
+  "Quiescente": 267918,
+  "Relitto": 2568,
+  "Stabilizzato": 18681,
+  "n.d.": 56311
+ },
+ "by_movement": {
+  "Aree soggette a crolli/ribaltamenti diffusi": 55481,
+  "Aree soggette a frane superficiali diffuse": 37503,
+  "Aree soggette a sprofondamenti diffusi": 86,
+  "Colamento lento": 79015,
+  "Colamento rapido": 92834,
+  "Complesso": 59191,
+  "Crollo/Ribaltamento": 25925,
+  "DGPV": 1621,
+  "Espansione": 87,
+  "Scivolamento rotazionale/traslativo": 198084,
+  "Sprofondamento": 408,
+  "n.d.": 70561
+ },
+ "by_region": {
+  "Abruzzo": 8493,
+  "Basilicata": 17675,
+  "Calabria": 10100,
+  "Campania": 23430,
+  "Emilia Romagna": 79893,
+  "Friuli-Venezia Giulia": 5792,
+  "Lazio": 10548,
+  "Liguria": 13475,
+  "Lombardia": 142004,
+  "Marche": 39833,
+  "Molise": 23940,
+  "Piemonte": 36789,
+  "Puglia": 843,
+  "Sardegna": 1523,
+  "Sicilia": 24400,
+  "Toscana": 115626,
+  "Trentino Alto Adige": 16579,
+  "Umbria": 34565,
+  "Valle d'Aosta": 5812,
+  "Veneto": 9476
+ },
+ "fetched_at": "2026-12-18T07:39:41.415045+00:00",
+ "labels": 623671,
+ "labels_by_grade": {
+  "A": 5855,
+  "B": 1291,
+  "C": 3966,
+  "D": 612559
+ },
+ "landslides": 620796,
+ "outside_italy_box": 0,
+ "slow_and_active": 40391
+}
