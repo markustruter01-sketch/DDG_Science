@@ -867,14 +867,10 @@
    "licence_class": "ANY-USE",
    "licence_note": "CC0 except where otherwise indicated, commercial and non-commercial use allowed; GVP asks to be acknowledged and cited (terms page read 18 Dec 2026)",
    "limits": [],
-   "loader_blockers": [
-    "open check: WFS field names for the eruptions layer"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "Smithsonian Global Volcanism Program",
-   "open_checks": [
-    "WFS field names for the eruptions layer"
-   ],
+   "open_checks": [],
    "provider": "Smithsonian Institution",
    "role": "labels",
    "span": "Holocene to present",
@@ -899,14 +895,10 @@
    "licence_class": "ANY-USE",
    "licence_note": "USGS-produced data are US public domain (USGS policy read 18 Dec 2026). API page says it is free but built for USGS apps with no guarantee of continuing support",
    "limits": [],
-   "loader_blockers": [
-    "open check: response format and fields (API page does not state them; it mentions no CAP feed)"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "USGS volcano notices (HANS API)",
-   "open_checks": [
-    "response format and fields (API page does not state them; it mentions no CAP feed)"
-   ],
+   "open_checks": [],
    "provider": "USGS",
    "role": "labels",
    "span": "varies",

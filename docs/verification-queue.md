@@ -36,10 +36,6 @@ VERIFIED, has a licence class, and has no open checks.
 - **glof_database** (Global GLOF database)
   - licence class UNKNOWN
   - open check: licence
-- **smithsonian_gvp** (Smithsonian Global Volcanism Program)
-  - open check: WFS field names for the eruptions layer
-- **usgs_hans** (USGS volcano notices (HANS API))
-  - open check: response format and fields (API page does not state them; it mentions no CAP feed)
 - **brazil_anm_sigbm** (Brazil ANM SIGBM mining dam register)
   - open check: machine-readable access to the register
 - **usgs_earthquakes** (USGS earthquake catalogue)
@@ -136,5 +132,7 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: GACOS existence and terms
 
 ## Ready for a loader
+- smithsonian_gvp
+- usgs_hans
 - open_meteo
 

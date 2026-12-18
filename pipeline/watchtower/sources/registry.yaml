@@ -439,7 +439,8 @@ sources:
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [WFS field names for the eruptions layer]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026. Eruptions CSV has Volcano_Number, Eruption_Number, Activity_Type, StartDateYear/Month/Day with uncertainty fields, End dates. GeoLocation is written latitude first. Month and day 0 mean unknown.
     urls:
       - https://volcano.si.edu/database/webservices.cfm
       - https://volcano.si.edu/gvp_termsofuse.cfm
@@ -459,7 +460,8 @@ sources:
     tier: T1
     uses: [labels, benchmark]
     label: VERIFIED
-    open_checks: [response format and fields (API page does not state them; it mentions no CAP feed)]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026. getElevatedVolcanoes returns JSON with volcano_name, vnum, color_code, alert_level, sent_utc, notice_identifier. No CAP feed on the API page.
     urls:
       - https://volcanoes.usgs.gov/hans-public/api/volcano
       - https://volcanoes.usgs.gov/vsc/api/hansApi
