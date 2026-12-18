@@ -733,14 +733,10 @@
    "licence_class": "NON-COMMERCIAL",
    "licence_note": "CC BY-NC 4.0 per the data paper (read 18 Dec 2026); cite the Zenodo DOI 10.5281/zenodo.18643456. Extra only, never core (handoff D18)",
    "limits": [],
-   "loader_blockers": [
-    "open check: file names and sizes on Zenodo"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "Unified Global Landslide Catalogue (UGLC)",
-   "open_checks": [
-    "file names and sizes on Zenodo"
-   ],
+   "open_checks": [],
    "owner_terms": "",
    "provider": "ESSD data paper, July 2026",
    "raw_redistribution": false,
