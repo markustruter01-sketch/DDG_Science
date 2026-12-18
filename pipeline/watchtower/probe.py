@@ -35,6 +35,10 @@ PROBES: dict[str, list[str]] = {
         "https://its-live-data.s3.amazonaws.com/datacubes/catalog_v02.json",
         "https://stac.itslive.cloud/collections",
     ],
+    "usgs_landslide_inventory": [
+        "https://doi.org/10.5066/P14AJF8I",
+        "https://www.sciencebase.gov/catalog/items?q=US_Landslide_v3&format=json&fields=title,files,id",
+    ],
     "opera_disp_s1": [
         "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=1",
         "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=OPERA_L3_DISP-S1_V1",
@@ -97,6 +101,7 @@ def probe(source_id: str) -> None:
                 body = full[:MAX_BYTES]
                 print("status", r.status, "| type", r.headers.get("content-type"), "| length", r.headers.get("content-length"),
                       "| CMR-Hits", r.headers.get("CMR-Hits"))
+                print("final url", r.geturl())
                 print(body.decode("utf-8", errors="replace"))
                 if source_id == "opera_disp_s1" and "granules.json" in url:
                     import json
