@@ -1,0 +1,13 @@
+# Project flags. One source of truth; the guards read this file.
+# Defaults from roadmap section 4 (owner may change any of them).
+
+# P2: non-commercial research. If set true, the licence guard refuses
+# every NON-COMMERCIAL source and `watchtower licence-report` lists what is lost.
+commercial: false
+
+# P1: repo stays private through Phases 0-2.
+repo_visibility: private
+
+# Budget guard stops a job once it would pass this share of any free limit.
+# PROPOSED value, not read from any source.
+budget_margin: 0.9

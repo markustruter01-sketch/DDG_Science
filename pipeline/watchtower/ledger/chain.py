@@ -1,0 +1,86 @@
+"""Forward ledger: append-only, hash-chained JSONL (handoff 3.14).
+
+Each entry holds the hash of the previous entry, so changing or removing any
+past entry breaks every hash after it. A daily digest of the chain head is
+committed to the repo so entries cannot be back-dated.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from watchtower.canonical import sha256_hex
+
+GENESIS = "0" * 64
+REQUIRED = ("site_id", "detector_version", "decision", "data_available_at")
+DECISIONS = {"quiet", "watch", "alert", "blind"}
+
+
+class LedgerError(RuntimeError):
+    pass
+
+
+def _read(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def verify(path: Path) -> tuple[int, str]:
+    """Return (entry count, head hash). Raise LedgerError at the first broken link."""
+    prev = GENESIS
+    entries = _read(path)
+    for i, e in enumerate(entries):
+        body = {k: v for k, v in e.items() if k != "hash"}
+        if e.get("seq") != i:
+            raise LedgerError(f"entry {i}: sequence number is {e.get('seq')}")
+        if e.get("prev_hash") != prev:
+            raise LedgerError(f"entry {i}: does not link to the entry before it")
+        if sha256_hex(body) != e.get("hash"):
+            raise LedgerError(f"entry {i}: contents do not match its hash")
+        prev = e["hash"]
+    return len(entries), prev
+
+
+def append(path: Path, payload: dict, now: datetime | None = None) -> dict:
+    """Verify the chain, then add one decision. Decisions are written before outcomes are known."""
+    missing = [k for k in REQUIRED if k not in payload]
+    if missing:
+        raise LedgerError(f"missing fields {missing}")
+    if payload["decision"] not in DECISIONS:
+        raise LedgerError(f"decision must be one of {sorted(DECISIONS)}")
+    count, head = verify(path)
+    body = {"seq": count, "prev_hash": head,
+            "written_at": (now or datetime.now(timezone.utc)).isoformat(), "payload": payload}
+    entry = {**body, "hash": sha256_hex(body)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+    return entry
+
+
+def write_digest(path: Path, digest_dir: Path, now: datetime | None = None) -> Path:
+    """Write today's digest (count + head hash). Committing it fixes the chain in time."""
+    count, head = verify(path)
+    day = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+    digest_dir.mkdir(parents=True, exist_ok=True)
+    out = digest_dir / f"{day}.json"
+    out.write_text(json.dumps({"date": day, "entries": count, "head_hash": head}, sort_keys=True) + "\n")
+    return out
+
+
+def verify_against_digests(path: Path, digest_dir: Path) -> int:
+    """Every past digest must still match the chain at that length. Returns digests checked."""
+    entries = _read(path)
+    verify(path)
+    n = 0
+    for d in sorted(digest_dir.glob("*.json")):
+        dig = json.loads(d.read_text())
+        c = dig["entries"]
+        head = entries[c - 1]["hash"] if c else GENESIS
+        if c > len(entries) or head != dig["head_hash"]:
+            raise LedgerError(f"digest {d.name} no longer matches the ledger")
+        n += 1
+    return n

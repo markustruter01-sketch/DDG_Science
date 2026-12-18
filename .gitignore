@@ -53,3 +53,9 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Python pipeline
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.budget/

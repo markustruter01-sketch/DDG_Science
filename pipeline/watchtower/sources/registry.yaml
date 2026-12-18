@@ -1,0 +1,828 @@
+# Source registry: the single source of truth for every data source.
+# Nothing is downloaded from a source that is not listed here.
+# Built from roadmap 2026-12-18 v3, section 5. Facts carry the roadmap's labels:
+#   VERIFIED  = read at the source by web search on 18 Dec 2026
+#   REVIEW    = single/secondary/old source, or sources disagree
+#   UNCHECKED = general knowledge, not looked up
+# A loader may be written only when `label` is VERIFIED, `open_checks` is
+# empty, and `licence_class` is not UNKNOWN (enforced in registry.py).
+#
+# licence_class: ANY-USE | ATTRIBUTION | SHARE-ALIKE | NON-COMMERCIAL | ON-REQUEST | UNKNOWN
+# tier: T1 build first | T2 breadth | T3 needs our own radar processing
+# role: series | labels | signal
+# uses: suites | labels | crosscheck | benchmark | context
+# limits: machine-readable free limits enforced by the budget guard.
+
+version: 2026-12-18
+
+sources:
+
+  # ---------------- 5.1 Ground movement and other ready-made series ----------------
+
+  - id: opera_disp_s1
+    name: OPERA DISP-S1
+    provider: NASA JPL
+    role: series
+    hazards: [landslide, volcano, subsidence, dam]
+    gives: Ground-movement time series at 30 m
+    coverage: North America
+    span: July 2016 to ongoing
+    access: ASF; also listed on AWS open data
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: ATTRIBUTION
+    licence_note: CC BY 4.0
+    tier: T1
+    uses: [suites, crosscheck]
+    label: VERIFIED
+    open_checks: [exact file layout and variable names]
+    urls:
+      - https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/
+      - https://registry.opendata.aws/nasa-operal3disp-s1v1/
+
+  - id: egms
+    name: European Ground Motion Service (EGMS)
+    provider: Copernicus Land
+    role: series
+    hazards: [landslide, volcano, subsidence, dam]
+    gives: Movement series per measurement point, both viewing directions; 100 m vertical and east-west grid
+    coverage: Europe
+    span: current product Jan 2020 - Dec 2024; yearly update; older periods archived
+    access: Free with login; machine API (copernicus-land/egms-api)
+    login_secrets: [EGMS_TOKEN]
+    licence_class: ATTRIBUTION
+    licence_note: Free, full and open, with attribution conditions
+    tier: T1
+    uses: [suites, crosscheck]
+    label: VERIFIED
+    open_checks: [whether point products are full radar resolution (REVIEW), column names and sign convention from product manual]
+    urls:
+      - https://land.copernicus.eu/en/products/european-ground-motion-service/egms-basic
+      - https://github.com/copernicus-land/egms-api
+
+  - id: comet_licsar
+    name: COMET LiCSAR + LiCSBAS
+    provider: COMET (UK)
+    role: series
+    hazards: [volcano, landslide]
+    gives: Auto-processed Sentinel-1 interferograms; open tool to turn them into series
+    coverage: Tectonic and volcanic zones worldwide; 1,024 volcanoes
+    span: from Oct 2014
+    access: Portal and CEDA archive
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not yet read
+    tier: T1
+    uses: [suites, benchmark]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://comet.nerc.ac.uk/comet-lics-portal
+      - https://github.com/comet-licsar/LiCSBAS
+
+  - id: california_dwr_insar
+    name: California DWR InSAR (TRE Altamira)
+    provider: California Department of Water Resources
+    role: series
+    hazards: [subsidence]
+    gives: Vertical movement, point series (CSV) and 100 m rasters, with accuracy reports against GPS
+    coverage: 200+ California groundwater basins
+    span: Jan 2015 onward, quarterly; older 2003-2015 also provided
+    access: data.cnra.ca.gov; ArcGIS services
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: One listing says "not specified"
+    tier: T1
+    uses: [suites, crosscheck]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://catalog.data.gov/dataset/tre-altamira-insar-subsidence-data
+
+  - id: its_live
+    name: ITS_LIVE glacier velocity
+    provider: NASA
+    role: series
+    hazards: [glacier]
+    gives: Glacier surface speed, image pairs and time-series cubes
+    coverage: Global glaciers; 36 million+ image pairs
+    span: back to 1982; near-real-time
+    access: No login; AWS open bucket; STAC API
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Paper is CC BY 4.0; data terms not read
+    tier: T1
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://its-live.jpl.nasa.gov/
+      - https://registry.opendata.aws/its-live-data/
+
+  - id: ngl_gps
+    name: Nevada Geodetic Laboratory GPS
+    provider: University of Nevada, Reno
+    role: series
+    hazards: [landslide, volcano, subsidence]
+    gives: Daily position series per GPS station
+    coverage: Global; 17,000 to 19,000+ stations (sources disagree)
+    span: varies by station
+    access: Free; direct file URL per station
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Citation requested; terms not read
+    tier: T1
+    uses: [crosscheck, suites]
+    label: VERIFIED
+    open_checks: [licence, station count (REVIEW), column layout]
+    urls:
+      - https://geodesy.unr.edu/
+
+  - id: insar_norway
+    name: InSAR Norway
+    provider: Norwegian Geological Survey
+    role: series
+    hazards: [landslide, subsidence]
+    gives: National ground-movement points at full resolution
+    coverage: Norway
+    span: launched Nov 2018
+    access: Free and open portal; bulk method to check
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [licence, bulk download method]
+    urls:
+      - https://www.esa.int/ESA_Multimedia/Images/2019/01/InSAR_Norway
+
+  - id: germany_bbd
+    name: Germany BodenBewegungsdienst (BBD)
+    provider: BGR
+    role: series
+    hazards: [landslide, subsidence]
+    gives: National Sentinel-1 point product
+    coverage: Germany
+    span: datasets for 2015-2021 and 2019-2023
+    access: Free WebGIS; fixed-area download; larger on request
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [suites]
+    label: REVIEW
+    open_checks: [licence, download terms (2020 source)]
+    urls:
+      - https://bgr.bund.de/EN/Themen/GG_Fernerkundung/BodenBewegungsdienst_Deutschland/bodenbewegungsdienst_deutschland_inhalt_en.html
+
+  - id: japan_gsi
+    name: Japan GSI nationwide movement map
+    provider: Geospatial Information Authority of Japan
+    role: series
+    hazards: [landslide, volcano, subsidence]
+    gives: Nationwide movement map from ALOS-2 L-band time series
+    coverage: Japan
+    span: public since 28 Mar 2023
+    access: GSI map site; data download UNCHECKED
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [licence, whether data can be downloaded]
+    urls:
+      - https://www.gsi.go.jp/uchusokuchi/uchusokuchi20230328.html
+
+  - id: regional_eu_services
+    name: Denmark and Italian regional ground-motion services (Tuscany, Valle d'Aosta, Veneto)
+    provider: Various
+    role: series
+    hazards: [landslide, subsidence]
+    gives: Regional or national ground-motion services
+    coverage: As named
+    span: varies
+    access: Varies
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [suites, benchmark]
+    label: REVIEW
+    open_checks: [existence and access per service, licence]
+    urls: []
+
+  - id: geoscience_australia_insar
+    name: Geoscience Australia regional InSAR studies
+    provider: Geoscience Australia
+    role: series
+    hazards: [subsidence]
+    gives: Regional InSAR studies (Sydney Basin, Great Artesian Basin, Surat Basin)
+    coverage: Australia, selected regions
+    span: varies
+    access: data.gov.au records
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [licence, no national service found (REVIEW)]
+    urls:
+      - https://data.gov.au/data/dataset/?tags=InSAR
+
+  - id: hephaestus
+    name: Hephaestus volcano InSAR dataset
+    provider: Orion AI Lab
+    role: labels
+    hazards: [volcano]
+    gives: 19,919 expert-labelled frames of 110,573 interferograms; Minicubes follow-up (38 cubes, 44 volcanoes, 7 years)
+    coverage: Global volcanoes
+    span: varies
+    access: GitHub (Orion-AI-Lab/Hephaestus)
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T2
+    uses: [labels, suites]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://github.com/Orion-AI-Lab/Hephaestus
+
+  - id: nisar_gunw
+    name: NISAR GUNW
+    provider: NASA / ISRO
+    role: series
+    hazards: [landslide, volcano, subsidence, glacier]
+    gives: Radar interferogram pairs at 80 m (not a series)
+    coverage: Global
+    span: calibrated from 17 Jun 2026, validated from 21 Oct 2026
+    access: ASF; Earthdata login
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: ANY-USE
+    licence_note: NASA open data
+    tier: T3
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [record too short for back-testing; forward ledger only]
+    urls:
+      - https://nisar-docs.asf.alaska.edu/products-overview/
+
+  - id: opera_disp_ni
+    name: OPERA DISP-NI
+    provider: NASA JPL
+    role: series
+    hazards: [landslide, volcano, subsidence]
+    gives: Movement series from NISAR
+    coverage: North America
+    span: release date unknown (sources give Sept 2026 and Feb 2027)
+    access: When released
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: UNKNOWN
+    licence_note: Not released
+    tier: T3
+    uses: [suites]
+    label: REVIEW
+    open_checks: [release status]
+    urls: []
+
+  - id: alos2_palsar2
+    name: ALOS-2 PALSAR-2 ScanSAR
+    provider: JAXA
+    role: series
+    hazards: [landslide, volcano, subsidence]
+    gives: L-band radar images since 2014; sees through vegetation better than Sentinel-1
+    coverage: Partial global, growing; 25 m backscatter on AWS without an account
+    span: from 2014
+    access: ASF, JAXA, AWS
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: UNKNOWN
+    licence_note: JAXA terms not read
+    tier: T3
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [licence, scene size (one report of 60 GB, REVIEW)]
+    urls:
+      - https://www.earthdata.nasa.gov/data/catalog/asf-alos2-l1-psr2-1
+
+  - id: sentinel1_cdse
+    name: Sentinel-1 raw via Copernicus Data Space
+    provider: ESA / Copernicus
+    role: series
+    hazards: [landslide, volcano, subsidence, glacier, dam]
+    gives: Raw radar scenes and single bursts
+    coverage: Global
+    span: from 2014
+    access: Free with registration; quotas; burst search API
+    login_secrets: [CDSE_USERNAME, CDSE_PASSWORD]
+    licence_class: ATTRIBUTION
+    licence_note: Sentinel data free, full and open; other portal content non-commercial
+    tier: T3
+    uses: [suites]
+    label: VERIFIED
+    open_checks: [quota figures]
+    urls:
+      - https://documentation.dataspace.copernicus.eu/Quotas.html
+
+  # ---------------- 5.2 Event labels ----------------
+
+  - id: uglc
+    name: Unified Global Landslide Catalogue (UGLC)
+    provider: ESSD data paper, July 2026
+    role: labels
+    hazards: [landslide]
+    gives: Landslide points and polygons, trigger, trustworthiness per record
+    coverage: Global; 1 million+ events
+    span: about 1700-2023
+    access: Open
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Open; exact terms to read
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://essd.copernicus.org/articles/18/4697/2026/
+
+  - id: iffi
+    name: IFFI Italian landslide inventory
+    provider: ISPRA
+    role: labels
+    hazards: [landslide]
+    gives: National landslide inventory to a common standard
+    coverage: Italy; 635,000+ landslides
+    span: historical to present
+    access: IdroGEO platform; open data; REST services
+    login_secrets: []
+    licence_class: SHARE-ALIKE
+    licence_note: CC-BY-SA
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [date precision per record]
+    urls:
+      - https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/le-frane-1/iffi
+
+  - id: usgs_landslide_inventory
+    name: USGS Landslide Inventories v3
+    provider: USGS
+    role: labels
+    hazards: [landslide]
+    gives: US landslides, points and polygons, confidence attribute, machine-readable dates
+    coverage: United States
+    span: Feb 2025 release
+    access: USGS data release (CSV, GeoPackage)
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: USGS; not read
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [licence, record count]
+    urls:
+      - https://usgs.gov/data/landslide-inventories-across-united-states-ver-30-february-2025
+
+  - id: nasa_coolr
+    name: NASA COOLR / Global Landslide Catalog
+    provider: NASA
+    role: labels
+    hazards: [landslide]
+    gives: Landslide reports
+    coverage: Global; 11,000+ reports
+    span: since 2007
+    access: NASA map services
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://gpm.nasa.gov/landslides/data.html
+
+  - id: glof_database
+    name: Global GLOF database
+    provider: University of Potsdam
+    role: labels
+    hazards: [glacier]
+    gives: Glacial lake outburst floods
+    coverage: 3,151 events in 27 countries
+    span: 850-2022
+    access: Zenodo; website
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Paper CC BY 4.0; data terms not read
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://doi.org/10.5281/zenodo.7330344
+
+  - id: smithsonian_gvp
+    name: Smithsonian Global Volcanism Program
+    provider: Smithsonian Institution
+    role: labels
+    hazards: [volcano]
+    gives: Eruption dates, volcano list
+    coverage: Global; database version 5.4.0 (7 Aug 2026)
+    span: Holocene to present
+    access: WFS web services (CSV, GeoJSON); spreadsheet download
+    login_secrets: []
+    licence_class: ATTRIBUTION
+    licence_note: Citation required
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [site showed a shutdown notice and eruption search was offline when checked]
+    urls:
+      - https://volcano.si.edu/database/webservices.cfm
+
+  - id: usgs_hans
+    name: USGS volcano notices (HANS API)
+    provider: USGS
+    role: labels
+    hazards: [volcano]
+    gives: Official alert levels, notices, elevated volcanoes
+    coverage: US volcanoes
+    span: varies
+    access: Public JSON API, no key seen
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: USGS; not read
+    tier: T1
+    uses: [labels, benchmark]
+    label: VERIFIED
+    open_checks: [licence, whether one endpoint follows CAP (REVIEW)]
+    urls:
+      - https://volcanoes.usgs.gov/hans-public/api/volcano
+
+  - id: brazil_anm_sigbm
+    name: Brazil ANM SIGBM mining dam register
+    provider: Agencia Nacional de Mineracao
+    role: labels
+    hazards: [dam]
+    gives: Mining dam register with risk category and emergency level; monthly bulletins of level changes
+    coverage: Brazil; 908 dams at 1 Feb 2026; 87 in alert or emergency (Jan 2026 bulletin)
+    span: real-time register; monthly bulletins
+    access: Public web app and PDF bulletins (Portuguese)
+    login_secrets: []
+    licence_class: ATTRIBUTION
+    licence_note: Reuse allowed with source cited (per bulletin)
+    tier: T1
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [machine-readable access to the register]
+    urls:
+      - https://app.anm.gov.br/SIGBM/Publico
+
+  - id: usgs_earthquakes
+    name: USGS earthquake catalogue
+    provider: USGS
+    role: labels
+    hazards: [volcano, landslide]
+    gives: Global earthquakes (context only; no earthquake prediction)
+    coverage: Global
+    span: whole catalogue
+    access: Free API, no key; rate-limited
+    login_secrets: []
+    licence_class: ANY-USE
+    licence_note: US public domain (REVIEW)
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: [licence wording (REVIEW), rate limit figure]
+    limits:
+      - {amount: 20000, unit: events, per: query}
+    urls:
+      - https://earthquake.usgs.gov/fdsnws/event/1/
+
+  - id: global_tailings_portal
+    name: Global Tailings Portal
+    provider: GRID-Arendal
+    role: labels
+    hazards: [dam]
+    gives: Tailings dams with company disclosures
+    coverage: 1,800+ dams
+    span: disclosures
+    access: Web; download terms disputed
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Sources disagree
+    tier: T2
+    uses: [labels, context]
+    label: REVIEW
+    open_checks: [licence, download terms]
+    urls:
+      - https://tailing.grida.no/about
+
+  - id: us_nid
+    name: US National Inventory of Dams
+    provider: USACE
+    role: labels
+    hazards: [dam]
+    gives: US dams with hazard class
+    coverage: US; 91,468 records in a 2018 copy (REVIEW)
+    span: current
+    access: Documented public API
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: USACE; not read
+    tier: T2
+    uses: [context]
+    label: VERIFIED
+    open_checks: [licence, record count]
+    urls:
+      - https://nid.sec.usace.army.mil/api/developer/static/index.html
+
+  - id: florida_sinkholes
+    name: Florida subsidence incident reports
+    provider: Florida Geological Survey
+    role: labels
+    hazards: [subsidence]
+    gives: Reported subsidence incidents; most not field-verified (low grade)
+    coverage: Florida; 3,997 records in a June 2019 copy
+    span: historical
+    access: Download; ArcGIS service
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Disclaimer applies
+    tier: T2
+    uses: [labels]
+    label: VERIFIED
+    open_checks: [licence]
+    urls:
+      - https://floridadep.gov/fgs/sinkholes/content/subsidence-incident-reports
+
+  - id: other_event_lists
+    name: Other event lists (World Mine Tailings Failures, EM-DAT, GDACS, Global Fatal Landslide Database, NZ/UK/Norway landslide databases, US dam incidents)
+    provider: Various
+    role: labels
+    hazards: [landslide, dam]
+    gives: Further event lists
+    coverage: varies
+    span: varies
+    access: varies
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Some are non-commercial
+    tier: T2
+    uses: [labels]
+    label: UNCHECKED
+    open_checks: [split into one row per list, existence, access, licence]
+    urls: []
+
+  # ---------------- 5.3 Supporting signals and context ----------------
+
+  - id: nasa_lhasa
+    name: NASA LHASA 2.0 landslide nowcast
+    provider: NASA
+    role: signal
+    hazards: [landslide]
+    gives: Daily probability map of rain-triggered landslides
+    coverage: 60N-60S, 1 km
+    span: daily archive
+    access: Earthdata login; model code on GitHub (nasa/LHASA)
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: ATTRIBUTION
+    licence_note: CC BY 4.0
+    tier: T1
+    uses: [benchmark, context]
+    label: VERIFIED
+    open_checks: [archive start date]
+    urls:
+      - https://www.earthdata.nasa.gov/data/catalog/ges-disc-global-landslide-nowcast-2.0.0
+
+  - id: gpm_imerg
+    name: NASA GPM IMERG rainfall
+    provider: NASA
+    role: signal
+    hazards: [landslide, dam]
+    gives: Satellite rainfall (LHASA's input)
+    coverage: UNCHECKED
+    span: UNCHECKED
+    access: Earthdata
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: ANY-USE
+    licence_note: NASA open data
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: [span and grid]
+    urls:
+      - https://gpm.nasa.gov/landslides/data.html
+
+  - id: nasa_firms
+    name: NASA FIRMS heat detections
+    provider: NASA
+    role: signal
+    hazards: [volcano]
+    gives: Heat detections (fires, lava, hot vents); MODIS 1 km, VIIRS 375 m
+    coverage: Global
+    span: varies by sensor
+    access: Free key by email
+    login_secrets: [FIRMS_MAP_KEY]
+    licence_class: ANY-USE
+    licence_note: NASA open data
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: [service health (one source notes limited updates since Oct 2025, REVIEW)]
+    limits:
+      - {amount: 5000, unit: transactions, per: 10 minutes}
+    urls:
+      - https://firms.modaps.eosdis.nasa.gov/api
+
+  - id: so2_space
+    name: Sulfur dioxide from space (OMI, TROPOMI)
+    provider: NASA / ESA
+    role: signal
+    hazards: [volcano]
+    gives: Volcanic gas; OMI global daily; TROPOMI global daily at 7 x 3.5 km
+    coverage: Global
+    span: OMI 2004-present; TROPOMI 2017-present
+    access: NASA Earthdata listings
+    login_secrets: [EARTHDATA_USERNAME, EARTHDATA_PASSWORD]
+    licence_class: ANY-USE
+    licence_note: Open
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: [exact product names]
+    urls:
+      - https://www.earthdata.nasa.gov/topics/atmosphere/sulfur-dioxide/data-access-tools
+
+  - id: reservoir_levels
+    name: Reservoir levels and storage (NASA, G-REALM, Hydroweb, DAHITI, Global Water Watch)
+    provider: Various
+    role: signal
+    hazards: [dam]
+    gives: Water level, area and storage of lakes and reservoirs
+    coverage: Global, varies
+    span: NASA storage series 1992-2019; others vary
+    access: Varies; Global Water Watch API "in development" (REVIEW)
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Check each
+    tier: T2
+    uses: [context]
+    label: VERIFIED
+    open_checks: [split into one row per product, licence each]
+    urls:
+      - https://www.wri.org/initiatives/global-water-watch
+      - https://podaac.jpl.nasa.gov/dataset/PRESWOT_HYDRO_L4_LAKE_STORAGE_TIME_SERIES_V2
+
+  - id: open_meteo
+    name: Open-Meteo weather history
+    provider: Open-Meteo
+    role: signal
+    hazards: [landslide, glacier, dam]
+    gives: Weather and rainfall history back to 1940, no key
+    coverage: Global
+    span: 1940-present
+    access: Free API
+    login_secrets: []
+    licence_class: NON-COMMERCIAL
+    licence_note: Free API is non-commercial only
+    tier: T2
+    uses: [context]
+    label: VERIFIED
+    open_checks: []
+    limits:
+      - {amount: 10000, unit: calls, per: day}
+      - {amount: 5000, unit: calls, per: hour}
+      - {amount: 600, unit: calls, per: minute}
+    urls:
+      - https://open-meteo.com/en/terms
+
+  - id: terrain_landcover_population
+    name: Terrain, land cover, population (Copernicus 30 m DEM, land cover, WorldPop, GHSL)
+    provider: Various
+    role: signal
+    hazards: [landslide, volcano, subsidence, glacier, dam]
+    gives: Slope and aspect for observability; who lives near a site
+    coverage: Global
+    span: static layers
+    access: Via free platforms
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Check each
+    tier: T2
+    uses: [context]
+    label: UNCHECKED
+    open_checks: [split into one row per layer, access, licence]
+    urls: []
+
+  - id: optical_imagery
+    name: Optical satellite photos (Sentinel-2, Landsat)
+    provider: ESA / USGS
+    role: signal
+    hazards: [landslide, volcano, glacier, dam]
+    gives: Before-and-after pictures to confirm an event
+    coverage: Global
+    span: varies
+    access: Via free platforms
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Roadmap says open; terms not read
+    tier: T2
+    uses: [context]
+    label: UNCHECKED
+    open_checks: [access details, licence]
+    urls: []
+
+  - id: atmos_corrections
+    name: Atmospheric correction aids (OPERA TROPO, GACOS)
+    provider: NASA JPL / others
+    role: signal
+    hazards: [landslide, volcano, subsidence]
+    gives: Weather-noise correction for radar
+    coverage: varies
+    span: varies
+    access: varies
+    login_secrets: []
+    licence_class: UNKNOWN
+    licence_note: Not read
+    tier: T3
+    uses: [context]
+    label: REVIEW
+    open_checks: [OPERA TROPO access, GACOS existence and terms]
+    urls: []
+
+# ---------------- 5.4 Platforms and services (not data sources) ----------------
+# Not subject to the licence guard; their limits are enforced by the budget guard.
+
+platforms:
+
+  - id: github_actions
+    name: GitHub Actions
+    licence_note: n/a
+    label: VERIFIED
+    limits:
+      - {amount: 6, unit: hours, per: job}
+      - {amount: 20, unit: concurrent jobs, per: account}
+      - {amount: 256, unit: jobs, per: matrix}
+    note: Standard runners free in public repos; private repos get a monthly allowance (form REVIEW)
+
+  - id: asf_hyp3
+    name: ASF HyP3 on-demand processing
+    licence_note: Outputs follow Sentinel-1 terms
+    label: VERIFIED
+    limits:
+      - {amount: 8000, unit: credits, per: month}
+    note: An 80 m InSAR job costs 10 credits
+
+  - id: google_earth_engine
+    name: Google Earth Engine
+    licence_note: NON-COMMERCIAL
+    label: VERIFIED
+    limits: []
+    note: Since 27 Apr 2026 a monthly compute quota per non-commercial project in three tiers; slows when used up, not billed
+
+  - id: planetary_computer
+    name: Microsoft Planetary Computer
+    licence_note: Data licences vary per collection
+    label: VERIFIED
+    limits: []
+    note: Search API public and anonymous; anonymous downloads throttled
+
+  - id: copernicus_data_space
+    name: Copernicus Data Space
+    licence_note: Portal extras non-commercial
+    label: VERIFIED
+    limits: []
+    note: Free with registration inside published quotas
+
+  - id: nasa_earthdata
+    name: NASA Earthdata login
+    licence_note: n/a
+    label: VERIFIED
+    limits: []
+    note: One free login for NASA data centres
+
+  - id: aws_open_data
+    name: AWS open data
+    licence_note: Per dataset
+    label: VERIFIED
+    limits: []
+    note: ITS_LIVE, ALOS-2 backscatter, OPERA listing without an account
+
+  - id: openrouter_free
+    name: OpenRouter free models
+    licence_note: n/a
+    label: VERIFIED
+    limits:
+      - {amount: 20, unit: requests, per: minute}
+      - {amount: 50, unit: requests, per: day}
+    note: 1,000 a day after US$10 lifetime purchases (not paid; P3)
+
+  - id: google_3d_tiles
+    name: Google Photorealistic 3D Tiles
+    licence_note: Google Maps terms
+    label: VERIFIED
+    limits:
+      - {amount: 1000, unit: events, per: month}
+    note: Then US$6 per 1,000; billing required; hard cap must be set and confirmed by Markus

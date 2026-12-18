@@ -1,0 +1,25 @@
+[project]
+name = "watchtower"
+version = "0.0.1"
+description = "DDG Science pipeline: ingest, checks, registry, ledger"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "pandas>=2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+watchtower = "watchtower.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["watchtower*"]
+
+[tool.setuptools.package-data]
+watchtower = ["*.yaml", "sources/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
