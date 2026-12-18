@@ -1,0 +1,48 @@
+{
+ "by_frame": {
+  "16942": {
+   "fraction_within_bar": 0.931,
+   "median_abs_residual_mm_yr": 2.326,
+   "pairs": 29,
+   "rms_residual_mm_yr": 3.151,
+   "within_bar": 27
+  },
+  "16943": {
+   "fraction_within_bar": 0.8814,
+   "median_abs_residual_mm_yr": 2.076,
+   "pairs": 194,
+   "rms_residual_mm_yr": 3.23,
+   "within_bar": 171
+  },
+  "18902": {
+   "fraction_within_bar": 0.8571,
+   "median_abs_residual_mm_yr": 2.532,
+   "pairs": 35,
+   "rms_residual_mm_yr": 5.115,
+   "within_bar": 30
+  },
+  "38501": {
+   "fraction_within_bar": 0.9143,
+   "median_abs_residual_mm_yr": 2.191,
+   "pairs": 175,
+   "rms_residual_mm_yr": 2.83,
+   "within_bar": 160
+  }
+ },
+ "check_version": "radar_gps/1",
+ "code_commit": "70f7de886281924c7bc409fc8d3c889d8c80205a",
+ "id": "p2-radar-gps-2017-2020",
+ "locked_at": "2026-12-18T21:43:31.158066+00:00",
+ "pooled": {
+  "fraction_within_bar": 0.8961,
+  "median_abs_residual_mm_yr": 2.173,
+  "pairs": 433,
+  "rms_residual_mm_yr": 3.27,
+  "within_bar": 388
+ },
+ "spec_hash": "61539c72c4ddb89769542ad755ef3ba4a2962afe74b56d028f33490b10e2ebcf",
+ "stations_excluded": 3,
+ "stations_used": 91,
+ "variants_registered_for_idea": 2,
+ "verdict": "PASS"
+}

@@ -1,9 +1,36 @@
 {
  "frames": {
   "16942": {
-   "last_secondary": "20261107T015017Z",
+   "footprint": [
+    [
+     -116.77,
+     37.5293
+    ],
+    [
+     -119.5453,
+     37.0198
+    ],
+    [
+     -119.1935,
+     35.512
+    ],
+    [
+     -116.4745,
+     36.0231
+    ],
+    [
+     -116.77,
+     37.5293
+    ]
+   ],
+   "geometry": {
+    "orbit_pass_direction": "Ascending",
+    "track_number": 64
+   },
+   "holes": 0,
+   "last_secondary": "20261119T015016Z",
    "products_listed": 392,
-   "products_read": 389,
+   "products_read": 392,
    "stations": [
     [
      "COSO",
@@ -118,6 +145,33 @@
    ]
   },
   "16943": {
+   "footprint": [
+    [
+     -119.506,
+     36.8395
+    ],
+    [
+     -116.7319,
+     37.35
+    ],
+    [
+     -117.0376,
+     38.8547
+    ],
+    [
+     -119.8435,
+     38.3503
+    ],
+    [
+     -119.506,
+     36.8395
+    ]
+   ],
+   "geometry": {
+    "orbit_pass_direction": "Ascending",
+    "track_number": 64
+   },
+   "holes": 0,
    "last_secondary": "20261107T015039Z",
    "products_listed": 216,
    "products_read": 216,
@@ -245,9 +299,36 @@
    ]
   },
   "18902": {
-   "last_secondary": "20261107T135107Z",
+   "footprint": [
+    [
+     -118.4762,
+     37.4276
+    ],
+    [
+     -118.7695,
+     35.9214
+    ],
+    [
+     -116.0111,
+     35.6431
+    ],
+    [
+     -115.6678,
+     37.1519
+    ],
+    [
+     -118.4762,
+     37.4276
+    ]
+   ],
+   "geometry": {
+    "orbit_pass_direction": "Descending",
+    "track_number": 71
+   },
+   "holes": 0,
+   "last_secondary": "20261119T135106Z",
    "products_listed": 412,
-   "products_read": 410,
+   "products_read": 412,
    "stations": [
     [
      "SHOS",
@@ -372,6 +453,33 @@
    ]
   },
   "38501": {
+   "footprint": [
+    [
+     -117.7998,
+     36.7599
+    ],
+    [
+     -117.4567,
+     38.2701
+    ],
+    [
+     -120.313,
+     38.5458
+    ],
+    [
+     -120.5976,
+     37.0374
+    ],
+    [
+     -117.7998,
+     36.7599
+    ]
+   ],
+   "geometry": {
+    "orbit_pass_direction": "Descending",
+    "track_number": 144
+   },
+   "holes": 0,
    "last_secondary": "20261112T135902Z",
    "products_listed": 232,
    "products_read": 232,

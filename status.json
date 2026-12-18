@@ -1,5 +1,5 @@
 {
- "code_commit": "0de05b5a18b8acd99ef5141318686068d1c6195b",
+ "code_commit": "70f7de886281924c7bc409fc8d3c889d8c80205a",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,20 +12,18 @@
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T22:18:58.852750+00:00",
+ "generated_at": "2026-12-18T22:21:35.438389+00:00",
  "loads": [
   {
-   "failures_sample": [
-    "OPERA_L3_DISP-S1_IW_F16942_VV_20180516T014959Z_20190306T015046Z_v1.0_20250618T172504Z: TypeError: cannot pickle 'BufferedReader' instances"
-   ],
+   "failures_sample": [],
    "frames": 4,
-   "megabytes_fetched": 0.0,
-   "minutes": 40.6,
+   "megabytes_fetched": 122.9,
+   "minutes": 1.1,
    "ok": true,
-   "products_failed_this_run": 1,
-   "products_left": 4,
+   "products_failed_this_run": 0,
+   "products_left": 0,
    "products_listed": 1252,
-   "products_read_this_run": 1247,
+   "products_read_this_run": 5,
    "source_id": "opera_disp_s1"
   },
   {
@@ -133,6 +131,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50393653881",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50400458342",
  "schema": 1
 }

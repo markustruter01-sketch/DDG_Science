@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "frames": [
+    16942,
+    16943,
+    18902,
+    38501
+   ],
+   "id": "p2-radar-gps-2017-2020",
+   "locked_at": "2026-12-18T21:43:31.158066+00:00",
+   "pass_bar": "PASS if at least 80% of pooled pairs are within 5 mm/yr (NASA's DISP-S1 requirement); fewer than 20 pairs = INSUFFICIENT, not a pass or a fail. Per-frame figures are reported, not judged.",
+   "pooled": {
+    "fraction_within_bar": 0.8961,
+    "median_abs_residual_mm_yr": 2.173,
+    "pairs": 433,
+    "rms_residual_mm_yr": 3.27,
+    "within_bar": 388
+   },
+   "primary_measure": "Share of station pairs (same frame, 0.1-50 km apart) whose radar and GPS relative line-of-sight velocities differ by 5 mm/yr or less",
+   "registration_url": "https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/p2-radar-gps-2017-2020.json",
+   "spec_hash": "61539c72c4ddb89769542ad755ef3ba4a2962afe74b56d028f33490b10e2ebcf",
+   "status": "done",
+   "verdict": "PASS",
+   "waiting_for": null,
+   "window": [
+    "2017-01-01",
+    "2020-12-31"
+   ]
+  },
+  {
+   "frames": [
+    16942,
+    16943,
+    18902,
+    38501
+   ],
+   "id": "p2-radar-gps-2022-2026",
+   "locked_at": "2026-12-18T21:43:31.159293+00:00",
+   "pass_bar": "PASS if at least 80% of pooled pairs are within 5 mm/yr (NASA's DISP-S1 requirement); fewer than 20 pairs = INSUFFICIENT, not a pass or a fail. Per-frame figures are reported, not judged.",
+   "pooled": {
+    "fraction_within_bar": 0.813,
+    "median_abs_residual_mm_yr": 1.496,
+    "pairs": 401,
+    "rms_residual_mm_yr": 18.671,
+    "within_bar": 326
+   },
+   "primary_measure": "Share of station pairs (same frame, 0.1-50 km apart) whose radar and GPS relative line-of-sight velocities differ by 5 mm/yr or less",
+   "registration_url": "https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/p2-radar-gps-2022-2026.json",
+   "spec_hash": "a2ccbda1733cb917e8d8d5ee44c9182ed28abec34394e1853c9bcaff32b817c3",
+   "status": "done",
+   "verdict": "PASS",
+   "waiting_for": null,
+   "window": [
+    "2022-07-01",
+    "2026-06-30"
+   ]
+  }
+ ],
+ "idea": "radar-gps-agreement",
+ "variants_registered": 2
+}
