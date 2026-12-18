@@ -1,15 +1,15 @@
 {
- "code_commit": "81975607a41ecc2204531772c7f60bd12005dd74",
+ "code_commit": "f8cc0d4ec2e20060b8a49b639263d0617e2e7237",
  "counters": {
   "labels": 11109,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 297,
+  "series": 597,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T03:11:34.046706+00:00",
+ "generated_at": "2026-12-18T03:14:24.283040+00:00",
  "loads": [
   {
    "check_reviews": [],
@@ -37,12 +37,12 @@
    "series_checked_this_run": 100,
    "source_id": "ngl_gps",
    "stations_catalogued": 23885,
-   "stations_failed_total": 1,
+   "stations_failed_total": 0,
    "stations_in_region": 1892,
-   "stations_passed_total": 99
+   "stations_passed_total": 199
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50214763686",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50215338973",
  "schema": 1
 }
