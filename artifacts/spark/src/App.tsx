@@ -16,7 +16,7 @@ function Nav() {
   return (
     <header className="topbar">
       <Link href="/" className="lockup" aria-label="DDG Kestrel home">
-        <img src={`${import.meta.env.BASE_URL}kestrel.svg`} alt="" width={26} height={26} />
+        <img src={`${import.meta.env.BASE_URL}kestrel-mark.png`} alt="" width={34} height={34} />
         <strong>DDG</strong>
         <span className="lockup-rule" aria-hidden="true" />
         <span className="lockup-product">Kestrel</span>
