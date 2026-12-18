@@ -35,11 +35,9 @@ PROBES: dict[str, list[str]] = {
         "https://its-live-data.s3.amazonaws.com/datacubes/catalog_v02.json",
         "https://stac.itslive.cloud/collections",
     ],
-    "uglc": ["https://zenodo.org/api/records/18643456"],
-    "iffi": ["https://idrogeo.isprambiente.it/app/page/open-data",
-             "https://idrogeo.isprambiente.it/api/iffi/opendata"],
-    "brazil_anm_sigbm": ["https://app.anm.gov.br/SIGBM/Publico",
-                         "https://app.anm.gov.br/SIGBM/Publico/ClassificacaoNacionalDaBarragem"],
+    "uglc": ["head:https://zenodo.org/api/records/18643456/files/UGLC_point.csv/content"],
+    "iffi": ["https://gitlab.com/api/v4/projects/isprambiente%2Fidrogeo%2Fidrogeo-web/search?scope=blobs&search=opendata"],
+    "brazil_anm_sigbm": ["head:https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao/boletim-mensal-outubro-2026.pdf"],
     "usgs_landslide_inventory": [
         "zip:https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__24%2F9f%2Fae%2F249fae3baf51aaf4c1bc9e02a6d69ac6ff276ffd",
         "https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__7b%2F29%2F8d%2F7b298dfa6147a7733f90ebb4162229b3d38f873a",
@@ -93,6 +91,19 @@ def _auth_check(url: str) -> None:
             print(label, "FAILED:", type(e).__name__, e)
 
 
+def _head(url: str) -> None:
+    """First few kilobytes of a large file, by HTTP Range, to read its header without downloading it."""
+    print(f"\n=== head :: {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "DDG-Kestrel-probe/0.0", "Range": "bytes=0-4000"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            b = r.read(4001)
+            print("status", r.status, "| type", r.headers.get("content-type"), "| range", r.headers.get("content-range"))
+            print(b[:4000].decode("utf-8", errors="replace") if not b.startswith(b"%PDF") else f"PDF, first bytes {b[:8]!r}")
+    except Exception as e:
+        print("FAILED:", type(e).__name__, e)
+
+
 def _zip_peek(url: str) -> None:
     """List a zip's members and the first lines of each text table, without keeping the file."""
     import io
@@ -116,6 +127,9 @@ def probe(source_id: str) -> None:
     if source_id not in sources:
         raise SystemExit(f"{source_id} is not in the registry")
     for url in PROBES[source_id]:
+        if url.startswith("head:"):
+            _head(url[5:])
+            continue
         if url.startswith("zip:"):
             _zip_peek(url[4:])
             continue
