@@ -21,11 +21,20 @@ def token() -> str:
     return t
 
 
-def open_h5(url: str, fs=None):
+def open_remote(url: str, block: int = BLOCK, fs=None):
+    """A seekable remote file. Its .cache keeps hit/miss and byte counts for the run report."""
     import fsspec
-    import h5py
 
     fs = fs or fsspec.filesystem("https")
-    signed = resolve_signed_url(url, token())
-    f = fs.open(signed, mode="rb", block_size=BLOCK, cache_type="blockcache")
-    return h5py.File(f, "r")
+    return fs.open(resolve_signed_url(url, token()), mode="rb", block_size=block, cache_type="blockcache")
+
+
+def open_h5(url: str, block: int = BLOCK, fs=None):
+    import h5py
+
+    return h5py.File(open_remote(url, block, fs), "r")
+
+
+def bytes_fetched(f) -> int | None:
+    c = getattr(f, "cache", None)
+    return getattr(c, "total_requested_bytes", None)
