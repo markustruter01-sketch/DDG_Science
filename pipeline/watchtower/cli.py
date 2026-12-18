@@ -61,8 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("licence-report", help="what a commercial flag would switch off")
     sub.add_parser("ledger-verify", help="verify the ledger chain and all digests")
     sub.add_parser("ledger-digest", help="write today's digest")
-    st = sub.add_parser("status", help="write the status file the dashboard reads")
-    st.add_argument("path")
+    ld = sub.add_parser("run", help="run the loaders into a data folder, then write its status file")
+    ld.add_argument("data_dir")
+    ld.add_argument("ids", nargs="*")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
@@ -87,9 +88,21 @@ def main(argv: list[str] | None = None) -> int:
         from watchtower.probe import PROBES, probe
         for sid in args.ids or PROBES:
             probe(sid)
-    elif args.cmd == "status":
-        from watchtower.status import write
-        print(json.dumps(write(Path(args.path)), indent=1))
+    elif args.cmd == "run":
+        import importlib
+        from watchtower.status import LOADERS, write
+        data = Path(args.data_dir)
+        loads, failed = [], []
+        for sid in args.ids or LOADERS:
+            try:
+                loads.append({**importlib.import_module(f"watchtower.loaders.{sid}").load(data), "ok": True})
+            except Exception as e:  # one failing source must not stop the others; it is reported, never hidden
+                loads.append({"source_id": sid, "ok": False, "error": f"{type(e).__name__}: {e}"})
+                failed.append(sid)
+        print(json.dumps(write(data / "status.json", data_dir=data, loads=loads), indent=1))
+        if failed:
+            print("FAILED:", ", ".join(failed))
+            return 1
     return 0
 
 

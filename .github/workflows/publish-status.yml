@@ -1,6 +1,6 @@
-# Publish the status file to the public `data` branch. The dashboard reads it from there.
-# No secrets: the built-in GITHUB_TOKEN can write to this repo only.
-name: Publish status
+# Daily pipeline: run the loaders, then publish results to the public `data` branch.
+# The dashboard reads from there. No secrets needed yet: the built-in GITHUB_TOKEN can write to this repo only.
+name: Pipeline
 on:
   workflow_dispatch:
   schedule:
@@ -16,29 +16,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -e pipeline
-      - name: Build status file
-        run: watchtower status "$RUNNER_TEMP/status.json"
-      - name: Commit to the data branch
+      - name: Run loaders
+        id: run
+        continue-on-error: true
+        run: watchtower run data
+      - name: Publish to the data branch
+        working-directory: data
         run: |
           git config user.name "kestrel-pipeline"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin data --depth=1 || true
-          if git rev-parse --verify -q origin/data >/dev/null; then
-            git switch -c data origin/data
-          else
-            git switch --orphan data
-            git rm -rf --quiet . || true
-          fi
-          cp "$RUNNER_TEMP/status.json" status.json
-          git add status.json
-          git commit -m "status $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "pipeline $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
           git push origin data
+      - name: Fail the run if any loader failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

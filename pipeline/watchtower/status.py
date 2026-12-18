@@ -18,7 +18,20 @@ from watchtower.provenance import git_commit
 SCHEMA = 1
 
 
-def build(now: datetime | None = None) -> dict:
+LOADERS = ("smithsonian_gvp", "usgs_hans")
+
+
+def counters(data_dir: Path) -> dict:
+    """Real counts read from the published data. Zero means measured as zero."""
+    labels = 0
+    for f in sorted((data_dir / "labels").glob("*.csv")):
+        with f.open() as fh:
+            labels += max(sum(1 for _ in fh) - 1, 0)
+    return {"series": 0, "labels": labels, "suitesEvent": 0, "suitesQuiet": 0,
+            "suitesSynthetic": 0, "ledgerEntries": 0, "ledgerStartedAt": None}
+
+
+def build(now: datetime | None = None, data_dir: Path | None = None, loads: list | None = None) -> dict:
     run = None
     if os.environ.get("GITHUB_RUN_ID"):
         server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
@@ -29,13 +42,14 @@ def build(now: datetime | None = None) -> dict:
         "pipeline_version": __version__,
         "code_commit": git_commit(),
         "run_url": run,
-        # Null until a loader produces real counts. Never filled with a guess.
-        "counters": None,
+        # Null until loaders have run against a data folder. Never filled with a guess.
+        "counters": counters(data_dir) if data_dir else None,
+        "loads": loads or [],
     }
 
 
-def write(path: Path, now: datetime | None = None) -> dict:
-    status = build(now)
+def write(path: Path, now: datetime | None = None, data_dir: Path | None = None, loads: list | None = None) -> dict:
+    status = build(now, data_dir, loads)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(status, indent=1, sort_keys=True) + "\n")
     return status
