@@ -1,0 +1,21 @@
+# Read a tiny sample from each no-login source so loaders are written from real data.
+name: Probe sources
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Source ids, space separated (blank = all)"
+        required: false
+        default: ""
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - run: watchtower probe ${{ inputs.ids }}

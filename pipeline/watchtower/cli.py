@@ -63,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("ledger-verify", help="verify the ledger chain and all digests")
     sub.add_parser("ledger-digest", help="write today's digest")
     sub.add_parser("push-dummy", help="send a dummy result to the dashboard (Phase 0 gate)")
+    pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
+    pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
 
     if args.cmd == "validate":
@@ -81,6 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ledger ok: {count} entries, head {head[:12]}, {n} digests match")
     elif args.cmd == "ledger-digest":
         print(chain.write_digest(LEDGER, DIGESTS))
+    elif args.cmd == "probe":
+        from watchtower.probe import PROBES, probe
+        for sid in args.ids or PROBES:
+            probe(sid)
     elif args.cmd == "push-dummy":
         from watchtower.push import push
         record = stamp({"type": "dummy", "note": "Phase 0 gate test; not a result"}, sources=[], how="DUMMY")
