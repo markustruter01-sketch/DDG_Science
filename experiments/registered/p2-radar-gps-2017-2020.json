@@ -1,0 +1,37 @@
+{
+ "locked_at": "2026-12-18T21:43:31.158066+00:00",
+ "result": null,
+ "spec": {
+  "description": "Radar: 3x3 good-pixel median minus the product's solid-earth-tide layer, chained across ministacks, least-squares slope. Ionospheric layer not applied (not read). GPS: daily ENU projected on the station pixel's look vector, least-squares slope. No seasonal or step terms. Stations excluded and counted when: no look vector, layover/shadow at the pixel, radar epochs below 60% of products in the window (masking or a chain break), or fewer than 1000 GPS days.",
+  "detector_version": "radar_gps/1",
+  "frames": [
+   16942,
+   16943,
+   18902,
+   38501
+  ],
+  "hazard": "all (measurement accuracy of the radar input)",
+  "held_out_split": "No model is fitted or tuned on this data. The windows below were fixed before any result existed.",
+  "id": "p2-radar-gps-2017-2020",
+  "idea": "radar-gps-agreement",
+  "pass_bar": "PASS if at least 80% of pooled pairs are within 5 mm/yr (NASA's DISP-S1 requirement); fewer than 20 pairs = INSUFFICIENT, not a pass or a fail. Per-frame figures are reported, not judged.",
+  "primary_measure": "Share of station pairs (same frame, 0.1-50 km apart) whose radar and GPS relative line-of-sight velocities differ by 5 mm/yr or less",
+  "suite_set": "OPERA DISP-S1 frames 16942, 16943, 18902, 38501 (four frames over GPS P311, two each way); Nevada Geodetic Lab IGS20 GPS stations fixed by the loader in progress.json before any result",
+  "thresholds": {
+   "min_gps_days": 1000,
+   "min_pairs": 20,
+   "min_radar_epoch_fraction": 0.6,
+   "pair_km": [
+    0.1,
+    50
+   ],
+   "pass_fraction": 0.8,
+   "residual_mm_yr": 5,
+   "window": [
+    "2017-01-01",
+    "2020-12-31"
+   ]
+  }
+ },
+ "spec_hash": "61539c72c4ddb89769542ad755ef3ba4a2962afe74b56d028f33490b10e2ebcf"
+}

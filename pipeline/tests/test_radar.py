@@ -36,3 +36,10 @@ def test_window_stats_uses_good_pixels_only():
     m = np.array([[1, 1, 0], [1, 1, 1], [0, 1, 1]])
     med, centre, n = disp.window_stats(d, m)
     assert centre == 5 and n == 6 and med == np.median([1, 2, 4, 5, 6, 8])
+
+
+def test_rebase_breaks_when_a_joining_product_is_missing():
+    out = disp.rebase(["A", "A", "C", "C"], [1.0, 2.0, 0.5, 1.0], secs=["B", "C2", "D", "E"])
+    assert out[:2] == [1.0, 2.0] and all(math.isnan(v) for v in out[2:])
+    ok = disp.rebase(["A", "A", "C", "C"], [1.0, 2.0, 0.5, 1.0], secs=["B", "C", "D", "E"])
+    assert ok == [1.0, 2.0, 2.5, 3.0]

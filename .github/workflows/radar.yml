@@ -34,6 +34,10 @@ jobs:
         run: watchtower run data opera_disp_s1
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - name: Run registered Phase 2 checks (each runs once, when its data is complete)
+        id: acc
+        continue-on-error: true
+        run: watchtower accuracy data
       - name: Publish to the data branch
         working-directory: data
         run: |
@@ -43,6 +47,6 @@ jobs:
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -m "radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
           git push origin data
-      - name: Fail the run if the loader failed
-        if: steps.run.outcome == 'failure'
+      - name: Fail the run if the loader or a check failed
+        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure'
         run: exit 1

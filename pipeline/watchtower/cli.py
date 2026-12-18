@@ -64,9 +64,22 @@ def main(argv: list[str] | None = None) -> int:
     ld = sub.add_parser("run", help="run the loaders into a data folder, then write its status file")
     ld.add_argument("data_dir")
     ld.add_argument("ids", nargs="*")
+    ac = sub.add_parser("accuracy", help="run each registered Phase 2 check once its radar data is complete")
+    ac.add_argument("data_dir")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
+
+    if args.cmd == "accuracy":
+        from watchtower.accuracy.radar_gps import run_registered
+        from watchtower.fetch import get
+        from watchtower.loaders.ngl_gps import SERIES, parse_tenv3
+        from watchtower.provenance import git_commit
+
+        out = run_registered(Path(args.data_dir), lambda sta: parse_tenv3(get(SERIES.format(sta=sta)), sta),
+                             code_commit=git_commit())
+        print(json.dumps(out, indent=1))
+        return 0
 
     if args.cmd == "validate":
         sources, platforms = registry.load()

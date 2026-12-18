@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
+import pandas as pd
 
 HALF = 1  # 3x3 window around the station's pixel
 
@@ -36,18 +37,37 @@ def window_stats(disp: np.ndarray, mask: np.ndarray | None) -> tuple[float, floa
     return (float(np.median(disp[good])) if n else math.nan), centre, n
 
 
-def rebase(refs: list[str], values: list[float]) -> list[float]:
+def rebase(refs: list[str], values: list[float], secs: list[str] | None = None) -> list[float]:
     """Chain products whose reference date moves forward into one series relative to the first date.
 
-    Same rule as NASA's opera-utils rebase_timeseries (propagate policy): when the reference date
-    changes, add the last value seen under the old reference. A gap there makes everything after it
-    missing, rather than guessing. Input must be sorted by (reference, secondary).
+    Same rule as NASA's opera-utils rebase_timeseries: when the reference date changes, add the last
+    value seen under the old reference. Checked on live data: each new reference date equals the
+    previous product's secondary date. If secs is given and that does not hold (a product is
+    missing at the join), or the joining value is missing, everything after stays missing rather
+    than guessed. Input must be sorted by (reference, secondary).
     """
-    out, offset, prev, current = [], 0.0, 0.0, refs[0] if refs else None
-    for ref, v in zip(refs, values):
+    out, offset, prev, prev_sec, current, broken = [], 0.0, 0.0, None, refs[0] if refs else None, False
+    for i, (ref, v) in enumerate(zip(refs, values)):
         if ref != current:
+            if secs is not None and ref != prev_sec:
+                broken = True
             offset += prev
             current = ref
         prev = v
-        out.append(v + offset)
+        prev_sec = secs[i] if secs is not None else None
+        out.append(math.nan if broken else v + offset)
     return out
+
+
+def station_series(df: pd.DataFrame) -> pd.DataFrame:
+    """One frame's raw product rows -> chained, tide-corrected line-of-sight series in metres, per station.
+
+    Tide correction: subtract the product's solid_earth_tide layer, as the product's own notes instruct.
+    """
+    out = []
+    for sta, g in df.sort_values(["reference", "secondary"]).groupby("sta", sort=True):
+        v = (g["disp_good_median_m"] - g["solid_earth_tide_m"]).to_list()
+        chained = rebase(g["reference"].to_list(), v, g["secondary"].to_list())
+        out.append(pd.DataFrame({"sta": sta, "date": pd.to_datetime(g["secondary"], format="%Y%m%dT%H%M%SZ"),
+                                 "los_m": chained}))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["sta", "date", "los_m"])
