@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Spark"
+description = "A web dashboard foundation for exploring data through interactive Three.js visualizations, designed to grow into a platform with many data sources."
+version = "1.0.0"
+id = "artifacts/spark"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21615
+
+[services.development]
+run = "pnpm --filter @workspace/spark run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spark", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/spark/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21615"
+BASE_PATH = "/"
