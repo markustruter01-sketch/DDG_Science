@@ -36,9 +36,9 @@ PROBES: dict[str, list[str]] = {
         "https://stac.itslive.cloud/collections",
     ],
     "uglc": ["head:https://zenodo.org/api/records/18643456/files/UGLC_point.csv/content"],
-    "iffi": ["https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer?f=json",
-             "https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer/0?f=json",
-             "https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json"],
+    "iffi": ["https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer/1?f=json",
+             "https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+             "https://sinacloud.isprambiente.it/arcgisina/rest/services/iffi/Progetto_IFFI_WMS_public/MapServer/1/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"],
     "brazil_anm_sigbm": ["head:https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao/boletim-mensal-outubro-2026.pdf"],
     "usgs_landslide_inventory": [
         "zip:https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__24%2F9f%2Fae%2F249fae3baf51aaf4c1bc9e02a6d69ac6ff276ffd",
