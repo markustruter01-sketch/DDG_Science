@@ -7,6 +7,7 @@ MAX_BYTES per URL. Only sources with no login are probed here.
 
 from __future__ import annotations
 
+import urllib.parse
 import urllib.request
 
 from watchtower.sources import registry
@@ -55,10 +56,11 @@ def _auth_check(url: str) -> None:
     if not token:
         print("EARTHDATA_TOKEN is not set in this run")
         return
-    req = urllib.request.Request(url, headers={"User-Agent": "DDG-Kestrel-probe/0.0", "Authorization": f"Bearer {token}",
-                                               "Range": "bytes=0-1023"})
+    from watchtower.fetch import earthdata_opener
+    req = urllib.request.Request(url, headers={"User-Agent": "DDG-Kestrel-probe/0.0", "Range": "bytes=0-1023"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with earthdata_opener(token).open(req, timeout=60) as r:
+            print("final host", urllib.parse.urlsplit(r.geturl()).netloc)
             head = r.read(16)
             print("status", r.status, "| type", r.headers.get("content-type"), "| range", r.headers.get("content-range"),
                   "| HDF5 signature" if head.startswith(b"\x89HDF") else f"| first bytes {head[:8]!r}")
