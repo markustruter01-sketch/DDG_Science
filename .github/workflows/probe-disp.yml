@@ -4,6 +4,7 @@ on:
     inputs:
       lon: {description: "Longitude", required: true, default: "-118.5198"}
       lat: {description: "Latitude", required: true, default: "37.1776"}
+      script: {description: "Probe script in pipeline/tools", required: true, default: "probe_disp.py"}
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -12,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -e pipeline
-      - run: python pipeline/tools/probe_disp.py ${{ inputs.lon }} ${{ inputs.lat }}
+      - run: pip install -e pipeline rasterio
+      - run: python pipeline/tools/${{ inputs.script }} ${{ inputs.lon }} ${{ inputs.lat }}
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
