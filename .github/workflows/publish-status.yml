@@ -5,8 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 20 * * *"   # 06:17 Brisbane time, daily
-  push:
-    branches: [main]
+  # Not on every push: each run downloads from free public services, so it runs once a day or by hand.
 
 permissions:
   contents: write
