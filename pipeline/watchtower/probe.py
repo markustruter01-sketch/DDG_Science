@@ -11,7 +11,7 @@ import urllib.request
 
 from watchtower.sources import registry
 
-MAX_BYTES = 9000
+MAX_BYTES = 12000
 
 # One or two small requests per source. Kept beside the probe, not in the registry,
 # because these are throwaway sample requests, not the loader's access method.
@@ -33,6 +33,10 @@ PROBES: dict[str, list[str]] = {
         "https://its-live-data.s3.amazonaws.com/datacubes/catalog_v02.json",
         "https://stac.itslive.cloud/collections",
     ],
+    "opera_disp_s1": [
+        "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=2",
+        "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=OPERA_L3_DISP-S1_V1",
+    ],
     "ngl_gps": [
         "https://geodesy.unr.edu/gps/ngl.acn.IGS20.txt",
         "https://geodesy.unr.edu/NGLStationPages/DataHoldings.txt",
@@ -41,6 +45,25 @@ PROBES: dict[str, list[str]] = {
         "https://geodesy.unr.edu/gps_timeseries/tenv3/IGS20/P311.tenv3",
     ],
 }
+
+
+def _auth_check(url: str) -> None:
+    """Fetch the first bytes of one data file with the Earthdata token, to prove the token works."""
+    import os
+    token = os.environ.get("EARTHDATA_TOKEN")
+    print(f"\n=== token check :: {url}")
+    if not token:
+        print("EARTHDATA_TOKEN is not set in this run")
+        return
+    req = urllib.request.Request(url, headers={"User-Agent": "DDG-Kestrel-probe/0.0", "Authorization": f"Bearer {token}",
+                                               "Range": "bytes=0-1023"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            head = r.read(16)
+            print("status", r.status, "| type", r.headers.get("content-type"), "| range", r.headers.get("content-range"),
+                  "| HDF5 signature" if head.startswith(b"\x89HDF") else f"| first bytes {head[:8]!r}")
+    except Exception as e:
+        print("FAILED:", type(e).__name__, e)
 
 
 def probe(source_id: str) -> None:
@@ -53,7 +76,15 @@ def probe(source_id: str) -> None:
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 body = r.read(MAX_BYTES)
-                print("status", r.status, "| type", r.headers.get("content-type"), "| length", r.headers.get("content-length"))
+                print("status", r.status, "| type", r.headers.get("content-type"), "| length", r.headers.get("content-length"),
+                      "| CMR-Hits", r.headers.get("CMR-Hits"))
                 print(body.decode("utf-8", errors="replace"))
+                if source_id == "opera_disp_s1" and "granules.json" in url:
+                    import json
+                    for e in json.loads(body).get("feed", {}).get("entry", [])[:1]:
+                        data = [l["href"] for l in e.get("links", []) if l.get("href", "").endswith((".nc", ".h5"))
+                                and l["href"].startswith("https")]
+                        if data:
+                            _auth_check(data[0])
         except Exception as e:  # a probe reports failures; it never hides them
             print("FAILED:", type(e).__name__, e)

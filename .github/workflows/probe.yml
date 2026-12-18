@@ -19,3 +19,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -e pipeline
       - run: watchtower probe ${{ inputs.ids }}
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
