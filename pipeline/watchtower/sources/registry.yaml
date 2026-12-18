@@ -108,15 +108,17 @@ sources:
     span: back to 1982; near-real-time
     access: No login; AWS open bucket; STAC API
     login_secrets: []
-    licence_class: UNKNOWN
-    licence_note: Paper is CC BY 4.0; data terms not read
+    licence_class: ANY-USE
+    licence_note: CC0 1.0 per the dataset README on its AWS bucket and the AWS registry page; citation requested (read 18 Dec 2026)
     tier: T1
     uses: [suites]
     label: VERIFIED
-    open_checks: [licence]
+    open_checks: [cube variable names and layout]
     urls:
       - https://its-live.jpl.nasa.gov/
       - https://registry.opendata.aws/its-live-data/
+      - https://its-live-data.s3.us-west-2.amazonaws.com/README.html
+      - https://stac.itslive.cloud
 
   - id: ngl_gps
     name: Nevada Geodetic Laboratory GPS
@@ -126,14 +128,14 @@ sources:
     gives: Daily position series per GPS station
     coverage: Global; 17,000 to 19,000+ stations (sources disagree)
     span: varies by station
-    access: Free; direct file URL per station
+    access: Free; direct file per station, e.g. gps_timeseries/tenv3/IGS14/<station>.tenv3 (portal page; IGS20 also exists)
     login_secrets: []
     licence_class: UNKNOWN
-    licence_note: Citation requested; terms not read
+    licence_note: No licence stated on the site (home, about and acknowledgements pages read 18 Dec 2026). Citation of Blewitt et al. 2018 requested, plus each station's own data citation
     tier: T1
     uses: [crosscheck, suites]
     label: VERIFIED
-    open_checks: [licence, station count (REVIEW), column layout]
+    open_checks: [no licence is stated - needs the owner's decision on use without one, column layout from README_tenv3]
     urls:
       - https://geodesy.unr.edu/
 
@@ -428,18 +430,19 @@ sources:
     role: labels
     hazards: [volcano]
     gives: Eruption dates, volcano list
-    coverage: Global; database version 5.4.0 (7 Aug 2026)
+    coverage: Global; database version 5.4.1 (15 Nov 2026)
     span: Holocene to present
     access: WFS web services (CSV, GeoJSON); spreadsheet download
     login_secrets: []
-    licence_class: ATTRIBUTION
-    licence_note: Citation required
+    licence_class: ANY-USE
+    licence_note: CC0 except where otherwise indicated, commercial and non-commercial use allowed; GVP asks to be acknowledged and cited (terms page read 18 Dec 2026)
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [site showed a shutdown notice and eruption search was offline when checked]
+    open_checks: [WFS field names for the eruptions layer]
     urls:
       - https://volcano.si.edu/database/webservices.cfm
+      - https://volcano.si.edu/gvp_termsofuse.cfm
 
   - id: usgs_hans
     name: USGS volcano notices (HANS API)
@@ -451,14 +454,15 @@ sources:
     span: varies
     access: Public JSON API, no key seen
     login_secrets: []
-    licence_class: UNKNOWN
-    licence_note: USGS; not read
+    licence_class: ANY-USE
+    licence_note: USGS-produced data are US public domain (USGS policy read 18 Dec 2026). API page says it is free but built for USGS apps with no guarantee of continuing support
     tier: T1
     uses: [labels, benchmark]
     label: VERIFIED
-    open_checks: [licence, whether one endpoint follows CAP (REVIEW)]
+    open_checks: [response format and fields (API page does not state them; it mentions no CAP feed)]
     urls:
       - https://volcanoes.usgs.gov/hans-public/api/volcano
+      - https://volcanoes.usgs.gov/vsc/api/hansApi
 
   - id: brazil_anm_sigbm
     name: Brazil ANM SIGBM mining dam register
@@ -490,15 +494,16 @@ sources:
     access: Free API, no key; rate-limited
     login_secrets: []
     licence_class: ANY-USE
-    licence_note: US public domain (REVIEW)
+    licence_note: USGS-produced data are US public domain; USGS asks to be acknowledged as the source (USGS policy read 18 Dec 2026)
     tier: T1
     uses: [context]
     label: VERIFIED
-    open_checks: [licence wording (REVIEW), rate limit figure]
+    open_checks: [rate limit figure]
     limits:
       - {amount: 20000, unit: events, per: query}
     urls:
       - https://earthquake.usgs.gov/fdsnws/event/1/
+      - https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
 
   - id: global_tailings_portal
     name: Global Tailings Portal

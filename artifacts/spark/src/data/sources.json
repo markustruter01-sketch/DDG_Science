@@ -271,17 +271,16 @@
    ],
    "id": "its_live",
    "label": "VERIFIED",
-   "licence_class": "UNKNOWN",
-   "licence_note": "Paper is CC BY 4.0; data terms not read",
+   "licence_class": "ANY-USE",
+   "licence_note": "CC0 1.0 per the dataset README on its AWS bucket and the AWS registry page; citation requested (read 18 Dec 2026)",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
-    "open check: licence"
+    "open check: cube variable names and layout"
    ],
    "login_secrets": [],
    "name": "ITS_LIVE glacier velocity",
    "open_checks": [
-    "licence"
+    "cube variable names and layout"
    ],
    "provider": "NASA",
    "role": "series",
@@ -289,14 +288,16 @@
    "tier": "T1",
    "urls": [
     "https://its-live.jpl.nasa.gov/",
-    "https://registry.opendata.aws/its-live-data/"
+    "https://registry.opendata.aws/its-live-data/",
+    "https://its-live-data.s3.us-west-2.amazonaws.com/README.html",
+    "https://stac.itslive.cloud"
    ],
    "uses": [
     "suites"
    ]
   },
   {
-   "access": "Free; direct file URL per station",
+   "access": "Free; direct file per station, e.g. gps_timeseries/tenv3/IGS14/<station>.tenv3 (portal page; IGS20 also exists)",
    "coverage": "Global; 17,000 to 19,000+ stations (sources disagree)",
    "gives": "Daily position series per GPS station",
    "hazards": [
@@ -307,20 +308,18 @@
    "id": "ngl_gps",
    "label": "VERIFIED",
    "licence_class": "UNKNOWN",
-   "licence_note": "Citation requested; terms not read",
+   "licence_note": "No licence stated on the site (home, about and acknowledgements pages read 18 Dec 2026). Citation of Blewitt et al. 2018 requested, plus each station's own data citation",
    "limits": [],
    "loader_blockers": [
     "licence class UNKNOWN",
-    "open check: licence",
-    "open check: station count (REVIEW)",
-    "open check: column layout"
+    "open check: no licence is stated - needs the owner's decision on use without one",
+    "open check: column layout from README_tenv3"
    ],
    "login_secrets": [],
    "name": "Nevada Geodetic Laboratory GPS",
    "open_checks": [
-    "licence",
-    "station count (REVIEW)",
-    "column layout"
+    "no licence is stated - needs the owner's decision on use without one",
+    "column layout from README_tenv3"
    ],
    "provider": "University of Nevada, Reno",
    "role": "series",
@@ -858,30 +857,31 @@
   },
   {
    "access": "WFS web services (CSV, GeoJSON); spreadsheet download",
-   "coverage": "Global; database version 5.4.0 (7 Aug 2026)",
+   "coverage": "Global; database version 5.4.1 (15 Nov 2026)",
    "gives": "Eruption dates, volcano list",
    "hazards": [
     "volcano"
    ],
    "id": "smithsonian_gvp",
    "label": "VERIFIED",
-   "licence_class": "ATTRIBUTION",
-   "licence_note": "Citation required",
+   "licence_class": "ANY-USE",
+   "licence_note": "CC0 except where otherwise indicated, commercial and non-commercial use allowed; GVP asks to be acknowledged and cited (terms page read 18 Dec 2026)",
    "limits": [],
    "loader_blockers": [
-    "open check: site showed a shutdown notice and eruption search was offline when checked"
+    "open check: WFS field names for the eruptions layer"
    ],
    "login_secrets": [],
    "name": "Smithsonian Global Volcanism Program",
    "open_checks": [
-    "site showed a shutdown notice and eruption search was offline when checked"
+    "WFS field names for the eruptions layer"
    ],
    "provider": "Smithsonian Institution",
    "role": "labels",
    "span": "Holocene to present",
    "tier": "T1",
    "urls": [
-    "https://volcano.si.edu/database/webservices.cfm"
+    "https://volcano.si.edu/database/webservices.cfm",
+    "https://volcano.si.edu/gvp_termsofuse.cfm"
    ],
    "uses": [
     "labels"
@@ -896,26 +896,24 @@
    ],
    "id": "usgs_hans",
    "label": "VERIFIED",
-   "licence_class": "UNKNOWN",
-   "licence_note": "USGS; not read",
+   "licence_class": "ANY-USE",
+   "licence_note": "USGS-produced data are US public domain (USGS policy read 18 Dec 2026). API page says it is free but built for USGS apps with no guarantee of continuing support",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
-    "open check: licence",
-    "open check: whether one endpoint follows CAP (REVIEW)"
+    "open check: response format and fields (API page does not state them; it mentions no CAP feed)"
    ],
    "login_secrets": [],
    "name": "USGS volcano notices (HANS API)",
    "open_checks": [
-    "licence",
-    "whether one endpoint follows CAP (REVIEW)"
+    "response format and fields (API page does not state them; it mentions no CAP feed)"
    ],
    "provider": "USGS",
    "role": "labels",
    "span": "varies",
    "tier": "T1",
    "urls": [
-    "https://volcanoes.usgs.gov/hans-public/api/volcano"
+    "https://volcanoes.usgs.gov/hans-public/api/volcano",
+    "https://volcanoes.usgs.gov/vsc/api/hansApi"
    ],
    "uses": [
     "labels",
@@ -964,7 +962,7 @@
    "id": "usgs_earthquakes",
    "label": "VERIFIED",
    "licence_class": "ANY-USE",
-   "licence_note": "US public domain (REVIEW)",
+   "licence_note": "USGS-produced data are US public domain; USGS asks to be acknowledged as the source (USGS policy read 18 Dec 2026)",
    "limits": [
     {
      "amount": 20000.0,
@@ -973,13 +971,11 @@
     }
    ],
    "loader_blockers": [
-    "open check: licence wording (REVIEW)",
     "open check: rate limit figure"
    ],
    "login_secrets": [],
    "name": "USGS earthquake catalogue",
    "open_checks": [
-    "licence wording (REVIEW)",
     "rate limit figure"
    ],
    "provider": "USGS",
@@ -987,7 +983,8 @@
    "span": "whole catalogue",
    "tier": "T1",
    "urls": [
-    "https://earthquake.usgs.gov/fdsnws/event/1/"
+    "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
    ],
    "uses": [
     "context"

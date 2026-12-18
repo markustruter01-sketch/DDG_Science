@@ -16,13 +16,11 @@ VERIFIED, has a licence class, and has no open checks.
   - licence class UNKNOWN
   - open check: licence
 - **its_live** (ITS_LIVE glacier velocity)
-  - licence class UNKNOWN
-  - open check: licence
+  - open check: cube variable names and layout
 - **ngl_gps** (Nevada Geodetic Laboratory GPS)
   - licence class UNKNOWN
-  - open check: licence
-  - open check: station count (REVIEW)
-  - open check: column layout
+  - open check: no licence is stated - needs the owner's decision on use without one
+  - open check: column layout from README_tenv3
 - **uglc** (Unified Global Landslide Catalogue (UGLC))
   - licence class UNKNOWN
   - open check: licence
@@ -39,15 +37,12 @@ VERIFIED, has a licence class, and has no open checks.
   - licence class UNKNOWN
   - open check: licence
 - **smithsonian_gvp** (Smithsonian Global Volcanism Program)
-  - open check: site showed a shutdown notice and eruption search was offline when checked
+  - open check: WFS field names for the eruptions layer
 - **usgs_hans** (USGS volcano notices (HANS API))
-  - licence class UNKNOWN
-  - open check: licence
-  - open check: whether one endpoint follows CAP (REVIEW)
+  - open check: response format and fields (API page does not state them; it mentions no CAP feed)
 - **brazil_anm_sigbm** (Brazil ANM SIGBM mining dam register)
   - open check: machine-readable access to the register
 - **usgs_earthquakes** (USGS earthquake catalogue)
-  - open check: licence wording (REVIEW)
   - open check: rate limit figure
 - **nasa_lhasa** (NASA LHASA 2.0 landslide nowcast)
   - open check: archive start date
