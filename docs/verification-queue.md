@@ -23,10 +23,6 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: licence
 - **iffi** (IFFI Italian landslide inventory)
   - open check: date precision per record
-- **usgs_landslide_inventory** (USGS Landslide Inventories v3)
-  - licence class UNKNOWN and no owner decision recorded
-  - open check: licence
-  - open check: record count
 - **nasa_coolr** (NASA COOLR / Global Landslide Catalog)
   - licence class UNKNOWN and no owner decision recorded
   - open check: licence
@@ -130,6 +126,7 @@ VERIFIED, has a licence class, and has no open checks.
 
 ## Ready for a loader
 - ngl_gps
+- usgs_landslide_inventory
 - smithsonian_gvp
 - usgs_hans
 - open_meteo

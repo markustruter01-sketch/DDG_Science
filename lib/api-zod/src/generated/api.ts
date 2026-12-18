@@ -31,6 +31,7 @@ export const GetStatusResponse = zod.object({
   "counters": zod.union([zod.object({
   "series": zod.int(),
   "labels": zod.int(),
+  "labelsGradeA": zod.int(),
   "suitesEvent": zod.int(),
   "suitesQuiet": zod.int(),
   "suitesSynthetic": zod.int(),

@@ -380,12 +380,13 @@ sources:
     span: Feb 2025 release
     access: USGS data release (CSV, GeoPackage)
     login_secrets: []
-    licence_class: UNKNOWN
-    licence_note: USGS; not read
+    licence_class: ANY-USE
+    licence_note: CC0 1.0 per the release page; USGS asks to be credited; cite doi:10.5066/P14AJF8I (read 18 Dec 2026)
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [licence, record count]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026. CSV zip (24 MB) holds us_ls_v3_point.csv and us_ls_v3_poly.csv (centroids); 13 columns; Lon_W holds signed degrees.
     urls:
       - https://usgs.gov/data/landslide-inventories-across-united-states-ver-30-february-2025
 

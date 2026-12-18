@@ -31,7 +31,8 @@ export default function Overview() {
           <Figure label="Sources catalogued" value={sources.length} note={`Source registry, read ${registryVersion}`} />
           <Figure label="Sources cleared to load" value={cleared.length} note="Licence and details read at the source" />
           <Figure label="Signal series" value={c?.series} note={fromPipeline} />
-          <Figure label="Event labels" value={c?.labels} note={fromPipeline} />
+          <Figure label="Event labels" value={c?.labels} note={c ? 'All grades. Every label keeps its source and date precision.' : fromPipeline} />
+          <Figure label="Grade A labels" value={c?.labelsGradeA} note={c ? 'Confirmed, dated to the day. Only these count in headline results.' : fromPipeline} />
           <Figure label="Real-event suites" value={c?.suitesEvent} note={fromPipeline} />
           <Figure label="Quiet suites" value={c?.suitesQuiet} note={fromPipeline} />
           <Figure label="Synthetic suites" value={c?.suitesSynthetic} note={fromPipeline} />

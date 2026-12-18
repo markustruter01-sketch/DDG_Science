@@ -69,11 +69,13 @@ components:
           type: [string, "null"]
     Counters:
       type: object
-      required: [series, labels, suitesEvent, suitesQuiet, suitesSynthetic, ledgerEntries, ledgerStartedAt]
+      required: [series, labels, labelsGradeA, suitesEvent, suitesQuiet, suitesSynthetic, ledgerEntries, ledgerStartedAt]
       properties:
         series:
           type: integer
         labels:
+          type: integer
+        labelsGradeA:
           type: integer
         suitesEvent:
           type: integer

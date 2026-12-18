@@ -9,6 +9,7 @@
 export interface Counters {
   series: number;
   labels: number;
+  labelsGradeA: number;
   suitesEvent: number;
   suitesQuiet: number;
   suitesSynthetic: number;

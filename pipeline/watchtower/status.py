@@ -12,27 +12,29 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
+
 from watchtower import __version__
 from watchtower.provenance import git_commit
 
 SCHEMA = 1
 
 
-LOADERS = ("smithsonian_gvp", "usgs_hans", "ngl_gps")
+LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "ngl_gps")
 
 
 def counters(data_dir: Path) -> dict:
     """Real counts read from the published data. Zero means measured as zero."""
-    labels = 0
-    for f in sorted((data_dir / "labels").glob("*.csv")):
-        with f.open() as fh:
-            labels += max(sum(1 for _ in fh) - 1, 0)
+    labels = labels_a = 0
+    for f in sorted((data_dir / "labels").glob("*.csv*")):
+        g = pd.read_csv(f, usecols=["grade"])["grade"]
+        labels += len(g)
+        labels_a += int((g == "A").sum())
     series = 0
     gps = data_dir / "summaries" / "ngl_gps_series_checks.csv"
     if gps.exists():
-        import pandas as pd
         series = 3 * int(pd.read_csv(gps)["passed"].astype(bool).sum())  # east, north, up per station
-    return {"series": series, "labels": labels, "suitesEvent": 0, "suitesQuiet": 0,
+    return {"series": series, "labels": labels, "labelsGradeA": labels_a, "suitesEvent": 0, "suitesQuiet": 0,
             "suitesSynthetic": 0, "ledgerEntries": 0, "ledgerStartedAt": None}
 
 

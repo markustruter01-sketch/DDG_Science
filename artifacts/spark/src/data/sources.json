@@ -797,20 +797,13 @@
    ],
    "id": "usgs_landslide_inventory",
    "label": "VERIFIED",
-   "licence_class": "UNKNOWN",
-   "licence_note": "USGS; not read",
+   "licence_class": "ANY-USE",
+   "licence_note": "CC0 1.0 per the release page; USGS asks to be credited; cite doi:10.5066/P14AJF8I (read 18 Dec 2026)",
    "limits": [],
-   "loader_blockers": [
-    "licence class UNKNOWN and no owner decision recorded",
-    "open check: licence",
-    "open check: record count"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "USGS Landslide Inventories v3",
-   "open_checks": [
-    "licence",
-    "record count"
-   ],
+   "open_checks": [],
    "owner_terms": "",
    "provider": "USGS",
    "raw_redistribution": true,
