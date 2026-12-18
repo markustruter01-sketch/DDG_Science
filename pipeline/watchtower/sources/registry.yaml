@@ -54,7 +54,7 @@ sources:
     tier: T1
     uses: [suites, crosscheck]
     label: VERIFIED
-    open_checks: [whether point products are full radar resolution (REVIEW), column names and sign convention from product manual]
+    open_checks: [whether point products are full radar resolution (REVIEW), column names and sign convention from product manual, site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later]
     urls:
       - https://land.copernicus.eu/en/products/european-ground-motion-service/egms-basic
       - https://github.com/copernicus-land/egms-api

@@ -9,6 +9,7 @@ VERIFIED, has a licence class, and has no open checks.
 - **egms** (European Ground Motion Service (EGMS))
   - open check: whether point products are full radar resolution (REVIEW)
   - open check: column names and sign convention from product manual
+  - open check: site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later
 - **comet_licsar** (COMET LiCSAR + LiCSBAS)
   - licence class UNKNOWN
   - open check: licence

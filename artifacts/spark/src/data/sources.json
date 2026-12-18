@@ -171,7 +171,8 @@
    "limits": [],
    "loader_blockers": [
     "open check: whether point products are full radar resolution (REVIEW)",
-    "open check: column names and sign convention from product manual"
+    "open check: column names and sign convention from product manual",
+    "open check: site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later"
    ],
    "login_secrets": [
     "EGMS_TOKEN"
@@ -179,7 +180,8 @@
    "name": "European Ground Motion Service (EGMS)",
    "open_checks": [
     "whether point products are full radar resolution (REVIEW)",
-    "column names and sign convention from product manual"
+    "column names and sign convention from product manual",
+    "site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later"
    ],
    "provider": "Copernicus Land",
    "role": "series",
