@@ -34,7 +34,7 @@ PROBES: dict[str, list[str]] = {
         "https://stac.itslive.cloud/collections",
     ],
     "opera_disp_s1": [
-        "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=2",
+        "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=1",
         "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=OPERA_L3_DISP-S1_V1",
     ],
     "ngl_gps": [
@@ -75,13 +75,14 @@ def probe(source_id: str) -> None:
         req = urllib.request.Request(url, headers={"User-Agent": "DDG-Science-probe/0.0 (github.com/markustruter01-sketch/DDG_Science)"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                body = r.read(MAX_BYTES)
+                full = r.read()
+                body = full[:MAX_BYTES]
                 print("status", r.status, "| type", r.headers.get("content-type"), "| length", r.headers.get("content-length"),
                       "| CMR-Hits", r.headers.get("CMR-Hits"))
                 print(body.decode("utf-8", errors="replace"))
                 if source_id == "opera_disp_s1" and "granules.json" in url:
                     import json
-                    for e in json.loads(body).get("feed", {}).get("entry", [])[:1]:
+                    for e in json.loads(full).get("feed", {}).get("entry", [])[:1]:
                         data = [l["href"] for l in e.get("links", []) if l.get("href", "").endswith((".nc", ".h5"))
                                 and l["href"].startswith("https")]
                         if data:
