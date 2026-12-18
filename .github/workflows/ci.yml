@@ -21,3 +21,6 @@ jobs:
       - name: Ledger chain and digests
         working-directory: .
         run: watchtower ledger-verify
+      - name: Dashboard sources file is in step with the registry
+        working-directory: .
+        run: watchtower sources-json | diff - artifacts/spark/src/data/sources.json

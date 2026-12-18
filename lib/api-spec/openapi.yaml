@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: status
+    description: What the pipeline has sent
 paths:
   /healthz:
     get:
@@ -24,8 +26,64 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /status:
+    get:
+      operationId: getStatus
+      tags: [status]
+      summary: Pipeline link and headline counters
+      description: >
+        What the dashboard has received from the pipeline. Counters are null
+        until the pipeline has sent some; nothing is ever filled in.
+        (POST /ingest is machine-only, signed, and deliberately not in this spec.)
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Status"
 components:
   schemas:
+    Status:
+      type: object
+      required: [ingest, counters]
+      properties:
+        ingest:
+          type: object
+          required: [configured, records, lastReceivedAt, lastType]
+          properties:
+            configured:
+              type: boolean
+            records:
+              type: integer
+            lastReceivedAt:
+              type: [string, "null"]
+            lastType:
+              type: [string, "null"]
+        counters:
+          oneOf:
+            - $ref: "#/components/schemas/Counters"
+            - type: "null"
+    Counters:
+      type: object
+      required: [series, labels, suitesEvent, suitesQuiet, suitesSynthetic, ledgerEntries, ledgerStartedAt, receivedAt]
+      properties:
+        series:
+          type: integer
+        labels:
+          type: integer
+        suitesEvent:
+          type: integer
+        suitesQuiet:
+          type: integer
+        suitesSynthetic:
+          type: integer
+        ledgerEntries:
+          type: integer
+        ledgerStartedAt:
+          type: [string, "null"]
+        receivedAt:
+          type: string
     HealthStatus:
       type: object
       properties:

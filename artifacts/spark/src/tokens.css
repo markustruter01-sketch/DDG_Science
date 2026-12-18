@@ -1,0 +1,47 @@
+/* Night Glass tokens. Values copied from DDG_Control/artifacts/ddg-control/src/tokens.css (commit f3240b5, 18 Dec 2026). Only this header line differs. Do not edit here. */
+:root {
+  --ng-night: #07080b;
+  --ng-graphite: #141518;
+  --ng-glass-photo: rgba(16, 18, 24, 0.52);
+  --ng-glass-plain: rgba(255, 255, 255, 0.05);
+  --ng-edge: rgba(255, 255, 255, 0.10);
+  --ng-hairline: rgba(255, 255, 255, 0.08);
+  --ng-text: #ffffff;
+  --ng-text-2: rgba(255, 255, 255, 0.72);
+  --ng-text-3: rgba(255, 255, 255, 0.62);
+  /* The four brand colours (Markus 31 Oct, option A "Bright"). White does most of the work.
+     Ice = main, Mint = gains and good, Violet = second, Amber = losses, debt and problems only.
+     No red anywhere. Late = an amber ring; a problem = a filled amber dot. */
+  --ng-ice: #6cc7f0;
+  --ng-mint: #3ddc97;
+  --ng-violet: #a78bfa;
+  --ng-amber: #f5a524;
+  --ng-problem: var(--ng-amber);
+  --ng-sans: Geist, system-ui, sans-serif;
+  --ng-mono: 'Geist Mono', ui-monospace, monospace;
+  /* The one landscape photo: full on home pages, blurred "dusk" at the top of every other page. */
+  --ng-photo: url('/backgrounds/david-becker.webp');
+  /* Motion (docs/brand/night-glass.md, section 10). Use these; no new timings inside components. */
+  --ng-dur-instant: 120ms;
+  --ng-dur-quick: 200ms;
+  --ng-dur-base: 320ms;
+  --ng-dur-slow: 520ms;
+  --ng-dur-story: 900ms;
+  --ng-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ng-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ng-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ng-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* A soft damped spring: about 12% overshoot, settled by the end. Browsers without linear() fall back to "ease". */
+  --ng-ease-elastic: linear(0, 0.087, 0.285, 0.518, 0.735, 0.907, 1.026, 1.093, 1.118, 1.115, 1.094, 1.067, 1.04, 1.017, 1.001, 0.991, 0.986, 0.986, 0.988, 0.991, 1);
+  --ng-stagger: 40ms;      /* delay between items in a group (chart bars, list rows) */
+  --ng-loop-spin: 1.2s;    /* one turn of a spinner */
+  --ng-loop-fade: 1s;      /* one cycle of the three-bar loader */
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Motion off: every state still shows, it just arrives without travel. */
+  :root {
+    --ng-dur-instant: 1ms; --ng-dur-quick: 1ms; --ng-dur-base: 1ms; --ng-dur-slow: 1ms; --ng-dur-story: 1ms;
+    --ng-ease-spring: linear; --ng-ease-elastic: linear; --ng-stagger: 0ms;
+  }
+}

@@ -8,7 +8,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from watchtower import __version__, project_flags
+from watchtower import project_flags
 from watchtower.ledger import chain
 from watchtower.provenance import stamp
 from watchtower.sources import registry
@@ -22,7 +22,7 @@ def sources_export() -> dict:
     sources, platforms = registry.load()
     commercial = bool(project_flags()["commercial"])
     return {
-        "registry_version": __version__,
+        "registry_date": registry.registry_date(),
         "commercial": commercial,
         "sources": [{**asdict(s), "loader_blockers": s.loader_blockers(commercial)} for s in sources.values()],
         "platforms": [{**p, "limits": [asdict(x) for x in p["limits"]]} for p in platforms.values()],
@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "queue":
         print(verification_queue())
     elif args.cmd == "sources-json":
-        print(json.dumps(sources_export(), indent=1))
+        print(json.dumps(sources_export(), indent=1, sort_keys=True))
     elif args.cmd == "licence-report":
         lost = registry.commercial_loss_report(registry.load()[0])
         print("If the project is marked commercial, these sources switch off:", ", ".join(lost) or "none")

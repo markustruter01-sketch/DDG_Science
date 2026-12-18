@@ -1,0 +1,1472 @@
+{
+ "commercial": false,
+ "platforms": [
+  {
+   "id": "github_actions",
+   "label": "VERIFIED",
+   "licence_note": "n/a",
+   "limits": [
+    {
+     "amount": 6.0,
+     "per": "job",
+     "unit": "hours"
+    },
+    {
+     "amount": 20.0,
+     "per": "account",
+     "unit": "concurrent jobs"
+    },
+    {
+     "amount": 256.0,
+     "per": "matrix",
+     "unit": "jobs"
+    }
+   ],
+   "name": "GitHub Actions",
+   "note": "Standard runners free in public repos; private repos get a monthly allowance (form REVIEW)"
+  },
+  {
+   "id": "asf_hyp3",
+   "label": "VERIFIED",
+   "licence_note": "Outputs follow Sentinel-1 terms",
+   "limits": [
+    {
+     "amount": 8000.0,
+     "per": "month",
+     "unit": "credits"
+    }
+   ],
+   "name": "ASF HyP3 on-demand processing",
+   "note": "An 80 m InSAR job costs 10 credits"
+  },
+  {
+   "id": "google_earth_engine",
+   "label": "VERIFIED",
+   "licence_note": "NON-COMMERCIAL",
+   "limits": [],
+   "name": "Google Earth Engine",
+   "note": "Since 27 Apr 2026 a monthly compute quota per non-commercial project in three tiers; slows when used up, not billed"
+  },
+  {
+   "id": "planetary_computer",
+   "label": "VERIFIED",
+   "licence_note": "Data licences vary per collection",
+   "limits": [],
+   "name": "Microsoft Planetary Computer",
+   "note": "Search API public and anonymous; anonymous downloads throttled"
+  },
+  {
+   "id": "copernicus_data_space",
+   "label": "VERIFIED",
+   "licence_note": "Portal extras non-commercial",
+   "limits": [],
+   "name": "Copernicus Data Space",
+   "note": "Free with registration inside published quotas"
+  },
+  {
+   "id": "nasa_earthdata",
+   "label": "VERIFIED",
+   "licence_note": "n/a",
+   "limits": [],
+   "name": "NASA Earthdata login",
+   "note": "One free login for NASA data centres"
+  },
+  {
+   "id": "aws_open_data",
+   "label": "VERIFIED",
+   "licence_note": "Per dataset",
+   "limits": [],
+   "name": "AWS open data",
+   "note": "ITS_LIVE, ALOS-2 backscatter, OPERA listing without an account"
+  },
+  {
+   "id": "openrouter_free",
+   "label": "VERIFIED",
+   "licence_note": "n/a",
+   "limits": [
+    {
+     "amount": 20.0,
+     "per": "minute",
+     "unit": "requests"
+    },
+    {
+     "amount": 50.0,
+     "per": "day",
+     "unit": "requests"
+    }
+   ],
+   "name": "OpenRouter free models",
+   "note": "1,000 a day after US$10 lifetime purchases (not paid; P3)"
+  },
+  {
+   "id": "google_3d_tiles",
+   "label": "VERIFIED",
+   "licence_note": "Google Maps terms",
+   "limits": [
+    {
+     "amount": 1000.0,
+     "per": "month",
+     "unit": "events"
+    }
+   ],
+   "name": "Google Photorealistic 3D Tiles",
+   "note": "Then US$6 per 1,000; billing required; hard cap must be set and confirmed by Markus"
+  }
+ ],
+ "registry_date": "2026-12-18",
+ "sources": [
+  {
+   "access": "ASF; also listed on AWS open data",
+   "coverage": "North America",
+   "gives": "Ground-movement time series at 30 m",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence",
+    "dam"
+   ],
+   "id": "opera_disp_s1",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "CC BY 4.0",
+   "limits": [],
+   "loader_blockers": [
+    "open check: exact file layout and variable names"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "OPERA DISP-S1",
+   "open_checks": [
+    "exact file layout and variable names"
+   ],
+   "provider": "NASA JPL",
+   "role": "series",
+   "span": "July 2016 to ongoing",
+   "tier": "T1",
+   "urls": [
+    "https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/",
+    "https://registry.opendata.aws/nasa-operal3disp-s1v1/"
+   ],
+   "uses": [
+    "suites",
+    "crosscheck"
+   ]
+  },
+  {
+   "access": "Free with login; machine API (copernicus-land/egms-api)",
+   "coverage": "Europe",
+   "gives": "Movement series per measurement point, both viewing directions; 100 m vertical and east-west grid",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence",
+    "dam"
+   ],
+   "id": "egms",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "Free, full and open, with attribution conditions",
+   "limits": [],
+   "loader_blockers": [
+    "open check: whether point products are full radar resolution (REVIEW)",
+    "open check: column names and sign convention from product manual"
+   ],
+   "login_secrets": [
+    "EGMS_TOKEN"
+   ],
+   "name": "European Ground Motion Service (EGMS)",
+   "open_checks": [
+    "whether point products are full radar resolution (REVIEW)",
+    "column names and sign convention from product manual"
+   ],
+   "provider": "Copernicus Land",
+   "role": "series",
+   "span": "current product Jan 2020 - Dec 2024; yearly update; older periods archived",
+   "tier": "T1",
+   "urls": [
+    "https://land.copernicus.eu/en/products/european-ground-motion-service/egms-basic",
+    "https://github.com/copernicus-land/egms-api"
+   ],
+   "uses": [
+    "suites",
+    "crosscheck"
+   ]
+  },
+  {
+   "access": "Portal and CEDA archive",
+   "coverage": "Tectonic and volcanic zones worldwide; 1,024 volcanoes",
+   "gives": "Auto-processed Sentinel-1 interferograms; open tool to turn them into series",
+   "hazards": [
+    "volcano",
+    "landslide"
+   ],
+   "id": "comet_licsar",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not yet read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "COMET LiCSAR + LiCSBAS",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "COMET (UK)",
+   "role": "series",
+   "span": "from Oct 2014",
+   "tier": "T1",
+   "urls": [
+    "https://comet.nerc.ac.uk/comet-lics-portal",
+    "https://github.com/comet-licsar/LiCSBAS"
+   ],
+   "uses": [
+    "suites",
+    "benchmark"
+   ]
+  },
+  {
+   "access": "data.cnra.ca.gov; ArcGIS services",
+   "coverage": "200+ California groundwater basins",
+   "gives": "Vertical movement, point series (CSV) and 100 m rasters, with accuracy reports against GPS",
+   "hazards": [
+    "subsidence"
+   ],
+   "id": "california_dwr_insar",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "One listing says \"not specified\"",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "California DWR InSAR (TRE Altamira)",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "California Department of Water Resources",
+   "role": "series",
+   "span": "Jan 2015 onward, quarterly; older 2003-2015 also provided",
+   "tier": "T1",
+   "urls": [
+    "https://catalog.data.gov/dataset/tre-altamira-insar-subsidence-data"
+   ],
+   "uses": [
+    "suites",
+    "crosscheck"
+   ]
+  },
+  {
+   "access": "No login; AWS open bucket; STAC API",
+   "coverage": "Global glaciers; 36 million+ image pairs",
+   "gives": "Glacier surface speed, image pairs and time-series cubes",
+   "hazards": [
+    "glacier"
+   ],
+   "id": "its_live",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Paper is CC BY 4.0; data terms not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "ITS_LIVE glacier velocity",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "NASA",
+   "role": "series",
+   "span": "back to 1982; near-real-time",
+   "tier": "T1",
+   "urls": [
+    "https://its-live.jpl.nasa.gov/",
+    "https://registry.opendata.aws/its-live-data/"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "Free; direct file URL per station",
+   "coverage": "Global; 17,000 to 19,000+ stations (sources disagree)",
+   "gives": "Daily position series per GPS station",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence"
+   ],
+   "id": "ngl_gps",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Citation requested; terms not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: station count (REVIEW)",
+    "open check: column layout"
+   ],
+   "login_secrets": [],
+   "name": "Nevada Geodetic Laboratory GPS",
+   "open_checks": [
+    "licence",
+    "station count (REVIEW)",
+    "column layout"
+   ],
+   "provider": "University of Nevada, Reno",
+   "role": "series",
+   "span": "varies by station",
+   "tier": "T1",
+   "urls": [
+    "https://geodesy.unr.edu/"
+   ],
+   "uses": [
+    "crosscheck",
+    "suites"
+   ]
+  },
+  {
+   "access": "Free and open portal; bulk method to check",
+   "coverage": "Norway",
+   "gives": "National ground-movement points at full resolution",
+   "hazards": [
+    "landslide",
+    "subsidence"
+   ],
+   "id": "insar_norway",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: bulk download method"
+   ],
+   "login_secrets": [],
+   "name": "InSAR Norway",
+   "open_checks": [
+    "licence",
+    "bulk download method"
+   ],
+   "provider": "Norwegian Geological Survey",
+   "role": "series",
+   "span": "launched Nov 2018",
+   "tier": "T2",
+   "urls": [
+    "https://www.esa.int/ESA_Multimedia/Images/2019/01/InSAR_Norway"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "Free WebGIS; fixed-area download; larger on request",
+   "coverage": "Germany",
+   "gives": "National Sentinel-1 point product",
+   "hazards": [
+    "landslide",
+    "subsidence"
+   ],
+   "id": "germany_bbd",
+   "label": "REVIEW",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is REVIEW, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: download terms (2020 source)"
+   ],
+   "login_secrets": [],
+   "name": "Germany BodenBewegungsdienst (BBD)",
+   "open_checks": [
+    "licence",
+    "download terms (2020 source)"
+   ],
+   "provider": "BGR",
+   "role": "series",
+   "span": "datasets for 2015-2021 and 2019-2023",
+   "tier": "T2",
+   "urls": [
+    "https://bgr.bund.de/EN/Themen/GG_Fernerkundung/BodenBewegungsdienst_Deutschland/bodenbewegungsdienst_deutschland_inhalt_en.html"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "GSI map site; data download UNCHECKED",
+   "coverage": "Japan",
+   "gives": "Nationwide movement map from ALOS-2 L-band time series",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence"
+   ],
+   "id": "japan_gsi",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: whether data can be downloaded"
+   ],
+   "login_secrets": [],
+   "name": "Japan GSI nationwide movement map",
+   "open_checks": [
+    "licence",
+    "whether data can be downloaded"
+   ],
+   "provider": "Geospatial Information Authority of Japan",
+   "role": "series",
+   "span": "public since 28 Mar 2023",
+   "tier": "T2",
+   "urls": [
+    "https://www.gsi.go.jp/uchusokuchi/uchusokuchi20230328.html"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "Varies",
+   "coverage": "As named",
+   "gives": "Regional or national ground-motion services",
+   "hazards": [
+    "landslide",
+    "subsidence"
+   ],
+   "id": "regional_eu_services",
+   "label": "REVIEW",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is REVIEW, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: existence and access per service",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Denmark and Italian regional ground-motion services (Tuscany, Valle d'Aosta, Veneto)",
+   "open_checks": [
+    "existence and access per service",
+    "licence"
+   ],
+   "provider": "Various",
+   "role": "series",
+   "span": "varies",
+   "tier": "T2",
+   "urls": [],
+   "uses": [
+    "suites",
+    "benchmark"
+   ]
+  },
+  {
+   "access": "data.gov.au records",
+   "coverage": "Australia, selected regions",
+   "gives": "Regional InSAR studies (Sydney Basin, Great Artesian Basin, Surat Basin)",
+   "hazards": [
+    "subsidence"
+   ],
+   "id": "geoscience_australia_insar",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: no national service found (REVIEW)"
+   ],
+   "login_secrets": [],
+   "name": "Geoscience Australia regional InSAR studies",
+   "open_checks": [
+    "licence",
+    "no national service found (REVIEW)"
+   ],
+   "provider": "Geoscience Australia",
+   "role": "series",
+   "span": "varies",
+   "tier": "T2",
+   "urls": [
+    "https://data.gov.au/data/dataset/?tags=InSAR"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "GitHub (Orion-AI-Lab/Hephaestus)",
+   "coverage": "Global volcanoes",
+   "gives": "19,919 expert-labelled frames of 110,573 interferograms; Minicubes follow-up (38 cubes, 44 volcanoes, 7 years)",
+   "hazards": [
+    "volcano"
+   ],
+   "id": "hephaestus",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Hephaestus volcano InSAR dataset",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "Orion AI Lab",
+   "role": "labels",
+   "span": "varies",
+   "tier": "T2",
+   "urls": [
+    "https://github.com/Orion-AI-Lab/Hephaestus"
+   ],
+   "uses": [
+    "labels",
+    "suites"
+   ]
+  },
+  {
+   "access": "ASF; Earthdata login",
+   "coverage": "Global",
+   "gives": "Radar interferogram pairs at 80 m (not a series)",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence",
+    "glacier"
+   ],
+   "id": "nisar_gunw",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "NASA open data",
+   "limits": [],
+   "loader_blockers": [
+    "open check: record too short for back-testing; forward ledger only"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "NISAR GUNW",
+   "open_checks": [
+    "record too short for back-testing; forward ledger only"
+   ],
+   "provider": "NASA / ISRO",
+   "role": "series",
+   "span": "calibrated from 17 Jun 2026, validated from 21 Oct 2026",
+   "tier": "T3",
+   "urls": [
+    "https://nisar-docs.asf.alaska.edu/products-overview/"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "When released",
+   "coverage": "North America",
+   "gives": "Movement series from NISAR",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence"
+   ],
+   "id": "opera_disp_ni",
+   "label": "REVIEW",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not released",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is REVIEW, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: release status"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "OPERA DISP-NI",
+   "open_checks": [
+    "release status"
+   ],
+   "provider": "NASA JPL",
+   "role": "series",
+   "span": "release date unknown (sources give Sept 2026 and Feb 2027)",
+   "tier": "T3",
+   "urls": [],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "ASF, JAXA, AWS",
+   "coverage": "Partial global, growing; 25 m backscatter on AWS without an account",
+   "gives": "L-band radar images since 2014; sees through vegetation better than Sentinel-1",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence"
+   ],
+   "id": "alos2_palsar2",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "JAXA terms not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: scene size (one report of 60 GB",
+    "open check: REVIEW)"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "ALOS-2 PALSAR-2 ScanSAR",
+   "open_checks": [
+    "licence",
+    "scene size (one report of 60 GB",
+    "REVIEW)"
+   ],
+   "provider": "JAXA",
+   "role": "series",
+   "span": "from 2014",
+   "tier": "T3",
+   "urls": [
+    "https://www.earthdata.nasa.gov/data/catalog/asf-alos2-l1-psr2-1"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "Free with registration; quotas; burst search API",
+   "coverage": "Global",
+   "gives": "Raw radar scenes and single bursts",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence",
+    "glacier",
+    "dam"
+   ],
+   "id": "sentinel1_cdse",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "Sentinel data free, full and open; other portal content non-commercial",
+   "limits": [],
+   "loader_blockers": [
+    "open check: quota figures"
+   ],
+   "login_secrets": [
+    "CDSE_USERNAME",
+    "CDSE_PASSWORD"
+   ],
+   "name": "Sentinel-1 raw via Copernicus Data Space",
+   "open_checks": [
+    "quota figures"
+   ],
+   "provider": "ESA / Copernicus",
+   "role": "series",
+   "span": "from 2014",
+   "tier": "T3",
+   "urls": [
+    "https://documentation.dataspace.copernicus.eu/Quotas.html"
+   ],
+   "uses": [
+    "suites"
+   ]
+  },
+  {
+   "access": "Open",
+   "coverage": "Global; 1 million+ events",
+   "gives": "Landslide points and polygons, trigger, trustworthiness per record",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "uglc",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Open; exact terms to read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Unified Global Landslide Catalogue (UGLC)",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "ESSD data paper, July 2026",
+   "role": "labels",
+   "span": "about 1700-2023",
+   "tier": "T1",
+   "urls": [
+    "https://essd.copernicus.org/articles/18/4697/2026/"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "IdroGEO platform; open data; REST services",
+   "coverage": "Italy; 635,000+ landslides",
+   "gives": "National landslide inventory to a common standard",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "iffi",
+   "label": "VERIFIED",
+   "licence_class": "SHARE-ALIKE",
+   "licence_note": "CC-BY-SA",
+   "limits": [],
+   "loader_blockers": [
+    "open check: date precision per record"
+   ],
+   "login_secrets": [],
+   "name": "IFFI Italian landslide inventory",
+   "open_checks": [
+    "date precision per record"
+   ],
+   "provider": "ISPRA",
+   "role": "labels",
+   "span": "historical to present",
+   "tier": "T1",
+   "urls": [
+    "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/le-frane-1/iffi"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "USGS data release (CSV, GeoPackage)",
+   "coverage": "United States",
+   "gives": "US landslides, points and polygons, confidence attribute, machine-readable dates",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "usgs_landslide_inventory",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "USGS; not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: record count"
+   ],
+   "login_secrets": [],
+   "name": "USGS Landslide Inventories v3",
+   "open_checks": [
+    "licence",
+    "record count"
+   ],
+   "provider": "USGS",
+   "role": "labels",
+   "span": "Feb 2025 release",
+   "tier": "T1",
+   "urls": [
+    "https://usgs.gov/data/landslide-inventories-across-united-states-ver-30-february-2025"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "NASA map services",
+   "coverage": "Global; 11,000+ reports",
+   "gives": "Landslide reports",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "nasa_coolr",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "NASA COOLR / Global Landslide Catalog",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "NASA",
+   "role": "labels",
+   "span": "since 2007",
+   "tier": "T1",
+   "urls": [
+    "https://gpm.nasa.gov/landslides/data.html"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "Zenodo; website",
+   "coverage": "3,151 events in 27 countries",
+   "gives": "Glacial lake outburst floods",
+   "hazards": [
+    "glacier"
+   ],
+   "id": "glof_database",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Paper CC BY 4.0; data terms not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Global GLOF database",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "University of Potsdam",
+   "role": "labels",
+   "span": "850-2022",
+   "tier": "T1",
+   "urls": [
+    "https://doi.org/10.5281/zenodo.7330344"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "WFS web services (CSV, GeoJSON); spreadsheet download",
+   "coverage": "Global; database version 5.4.0 (7 Aug 2026)",
+   "gives": "Eruption dates, volcano list",
+   "hazards": [
+    "volcano"
+   ],
+   "id": "smithsonian_gvp",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "Citation required",
+   "limits": [],
+   "loader_blockers": [
+    "open check: site showed a shutdown notice and eruption search was offline when checked"
+   ],
+   "login_secrets": [],
+   "name": "Smithsonian Global Volcanism Program",
+   "open_checks": [
+    "site showed a shutdown notice and eruption search was offline when checked"
+   ],
+   "provider": "Smithsonian Institution",
+   "role": "labels",
+   "span": "Holocene to present",
+   "tier": "T1",
+   "urls": [
+    "https://volcano.si.edu/database/webservices.cfm"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "Public JSON API, no key seen",
+   "coverage": "US volcanoes",
+   "gives": "Official alert levels, notices, elevated volcanoes",
+   "hazards": [
+    "volcano"
+   ],
+   "id": "usgs_hans",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "USGS; not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: whether one endpoint follows CAP (REVIEW)"
+   ],
+   "login_secrets": [],
+   "name": "USGS volcano notices (HANS API)",
+   "open_checks": [
+    "licence",
+    "whether one endpoint follows CAP (REVIEW)"
+   ],
+   "provider": "USGS",
+   "role": "labels",
+   "span": "varies",
+   "tier": "T1",
+   "urls": [
+    "https://volcanoes.usgs.gov/hans-public/api/volcano"
+   ],
+   "uses": [
+    "labels",
+    "benchmark"
+   ]
+  },
+  {
+   "access": "Public web app and PDF bulletins (Portuguese)",
+   "coverage": "Brazil; 908 dams at 1 Feb 2026; 87 in alert or emergency (Jan 2026 bulletin)",
+   "gives": "Mining dam register with risk category and emergency level; monthly bulletins of level changes",
+   "hazards": [
+    "dam"
+   ],
+   "id": "brazil_anm_sigbm",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "Reuse allowed with source cited (per bulletin)",
+   "limits": [],
+   "loader_blockers": [
+    "open check: machine-readable access to the register"
+   ],
+   "login_secrets": [],
+   "name": "Brazil ANM SIGBM mining dam register",
+   "open_checks": [
+    "machine-readable access to the register"
+   ],
+   "provider": "Agencia Nacional de Mineracao",
+   "role": "labels",
+   "span": "real-time register; monthly bulletins",
+   "tier": "T1",
+   "urls": [
+    "https://app.anm.gov.br/SIGBM/Publico"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "Free API, no key; rate-limited",
+   "coverage": "Global",
+   "gives": "Global earthquakes (context only; no earthquake prediction)",
+   "hazards": [
+    "volcano",
+    "landslide"
+   ],
+   "id": "usgs_earthquakes",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "US public domain (REVIEW)",
+   "limits": [
+    {
+     "amount": 20000.0,
+     "per": "query",
+     "unit": "events"
+    }
+   ],
+   "loader_blockers": [
+    "open check: licence wording (REVIEW)",
+    "open check: rate limit figure"
+   ],
+   "login_secrets": [],
+   "name": "USGS earthquake catalogue",
+   "open_checks": [
+    "licence wording (REVIEW)",
+    "rate limit figure"
+   ],
+   "provider": "USGS",
+   "role": "labels",
+   "span": "whole catalogue",
+   "tier": "T1",
+   "urls": [
+    "https://earthquake.usgs.gov/fdsnws/event/1/"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Web; download terms disputed",
+   "coverage": "1,800+ dams",
+   "gives": "Tailings dams with company disclosures",
+   "hazards": [
+    "dam"
+   ],
+   "id": "global_tailings_portal",
+   "label": "REVIEW",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Sources disagree",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is REVIEW, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: download terms"
+   ],
+   "login_secrets": [],
+   "name": "Global Tailings Portal",
+   "open_checks": [
+    "licence",
+    "download terms"
+   ],
+   "provider": "GRID-Arendal",
+   "role": "labels",
+   "span": "disclosures",
+   "tier": "T2",
+   "urls": [
+    "https://tailing.grida.no/about"
+   ],
+   "uses": [
+    "labels",
+    "context"
+   ]
+  },
+  {
+   "access": "Documented public API",
+   "coverage": "US; 91,468 records in a 2018 copy (REVIEW)",
+   "gives": "US dams with hazard class",
+   "hazards": [
+    "dam"
+   ],
+   "id": "us_nid",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "USACE; not read",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence",
+    "open check: record count"
+   ],
+   "login_secrets": [],
+   "name": "US National Inventory of Dams",
+   "open_checks": [
+    "licence",
+    "record count"
+   ],
+   "provider": "USACE",
+   "role": "labels",
+   "span": "current",
+   "tier": "T2",
+   "urls": [
+    "https://nid.sec.usace.army.mil/api/developer/static/index.html"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Download; ArcGIS service",
+   "coverage": "Florida; 3,997 records in a June 2019 copy",
+   "gives": "Reported subsidence incidents; most not field-verified (low grade)",
+   "hazards": [
+    "subsidence"
+   ],
+   "id": "florida_sinkholes",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Disclaimer applies",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Florida subsidence incident reports",
+   "open_checks": [
+    "licence"
+   ],
+   "provider": "Florida Geological Survey",
+   "role": "labels",
+   "span": "historical",
+   "tier": "T2",
+   "urls": [
+    "https://floridadep.gov/fgs/sinkholes/content/subsidence-incident-reports"
+   ],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "varies",
+   "coverage": "varies",
+   "gives": "Further event lists",
+   "hazards": [
+    "landslide",
+    "dam"
+   ],
+   "id": "other_event_lists",
+   "label": "UNCHECKED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Some are non-commercial",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is UNCHECKED, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: split into one row per list",
+    "open check: existence",
+    "open check: access",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Other event lists (World Mine Tailings Failures, EM-DAT, GDACS, Global Fatal Landslide Database, NZ/UK/Norway landslide databases, US dam incidents)",
+   "open_checks": [
+    "split into one row per list",
+    "existence",
+    "access",
+    "licence"
+   ],
+   "provider": "Various",
+   "role": "labels",
+   "span": "varies",
+   "tier": "T2",
+   "urls": [],
+   "uses": [
+    "labels"
+   ]
+  },
+  {
+   "access": "Earthdata login; model code on GitHub (nasa/LHASA)",
+   "coverage": "60N-60S, 1 km",
+   "gives": "Daily probability map of rain-triggered landslides",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "nasa_lhasa",
+   "label": "VERIFIED",
+   "licence_class": "ATTRIBUTION",
+   "licence_note": "CC BY 4.0",
+   "limits": [],
+   "loader_blockers": [
+    "open check: archive start date"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "NASA LHASA 2.0 landslide nowcast",
+   "open_checks": [
+    "archive start date"
+   ],
+   "provider": "NASA",
+   "role": "signal",
+   "span": "daily archive",
+   "tier": "T1",
+   "urls": [
+    "https://www.earthdata.nasa.gov/data/catalog/ges-disc-global-landslide-nowcast-2.0.0"
+   ],
+   "uses": [
+    "benchmark",
+    "context"
+   ]
+  },
+  {
+   "access": "Earthdata",
+   "coverage": "UNCHECKED",
+   "gives": "Satellite rainfall (LHASA's input)",
+   "hazards": [
+    "landslide",
+    "dam"
+   ],
+   "id": "gpm_imerg",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "NASA open data",
+   "limits": [],
+   "loader_blockers": [
+    "open check: span and grid"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "NASA GPM IMERG rainfall",
+   "open_checks": [
+    "span and grid"
+   ],
+   "provider": "NASA",
+   "role": "signal",
+   "span": "UNCHECKED",
+   "tier": "T1",
+   "urls": [
+    "https://gpm.nasa.gov/landslides/data.html"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Free key by email",
+   "coverage": "Global",
+   "gives": "Heat detections (fires, lava, hot vents); MODIS 1 km, VIIRS 375 m",
+   "hazards": [
+    "volcano"
+   ],
+   "id": "nasa_firms",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "NASA open data",
+   "limits": [
+    {
+     "amount": 5000.0,
+     "per": "10 minutes",
+     "unit": "transactions"
+    }
+   ],
+   "loader_blockers": [
+    "open check: service health (one source notes limited updates since Oct 2025",
+    "open check: REVIEW)"
+   ],
+   "login_secrets": [
+    "FIRMS_MAP_KEY"
+   ],
+   "name": "NASA FIRMS heat detections",
+   "open_checks": [
+    "service health (one source notes limited updates since Oct 2025",
+    "REVIEW)"
+   ],
+   "provider": "NASA",
+   "role": "signal",
+   "span": "varies by sensor",
+   "tier": "T1",
+   "urls": [
+    "https://firms.modaps.eosdis.nasa.gov/api"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "NASA Earthdata listings",
+   "coverage": "Global",
+   "gives": "Volcanic gas; OMI global daily; TROPOMI global daily at 7 x 3.5 km",
+   "hazards": [
+    "volcano"
+   ],
+   "id": "so2_space",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "Open",
+   "limits": [],
+   "loader_blockers": [
+    "open check: exact product names"
+   ],
+   "login_secrets": [
+    "EARTHDATA_USERNAME",
+    "EARTHDATA_PASSWORD"
+   ],
+   "name": "Sulfur dioxide from space (OMI, TROPOMI)",
+   "open_checks": [
+    "exact product names"
+   ],
+   "provider": "NASA / ESA",
+   "role": "signal",
+   "span": "OMI 2004-present; TROPOMI 2017-present",
+   "tier": "T1",
+   "urls": [
+    "https://www.earthdata.nasa.gov/topics/atmosphere/sulfur-dioxide/data-access-tools"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Varies; Global Water Watch API \"in development\" (REVIEW)",
+   "coverage": "Global, varies",
+   "gives": "Water level, area and storage of lakes and reservoirs",
+   "hazards": [
+    "dam"
+   ],
+   "id": "reservoir_levels",
+   "label": "VERIFIED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Check each",
+   "limits": [],
+   "loader_blockers": [
+    "licence class UNKNOWN",
+    "open check: split into one row per product",
+    "open check: licence each"
+   ],
+   "login_secrets": [],
+   "name": "Reservoir levels and storage (NASA, G-REALM, Hydroweb, DAHITI, Global Water Watch)",
+   "open_checks": [
+    "split into one row per product",
+    "licence each"
+   ],
+   "provider": "Various",
+   "role": "signal",
+   "span": "NASA storage series 1992-2019; others vary",
+   "tier": "T2",
+   "urls": [
+    "https://www.wri.org/initiatives/global-water-watch",
+    "https://podaac.jpl.nasa.gov/dataset/PRESWOT_HYDRO_L4_LAKE_STORAGE_TIME_SERIES_V2"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Free API",
+   "coverage": "Global",
+   "gives": "Weather and rainfall history back to 1940, no key",
+   "hazards": [
+    "landslide",
+    "glacier",
+    "dam"
+   ],
+   "id": "open_meteo",
+   "label": "VERIFIED",
+   "licence_class": "NON-COMMERCIAL",
+   "licence_note": "Free API is non-commercial only",
+   "limits": [
+    {
+     "amount": 10000.0,
+     "per": "day",
+     "unit": "calls"
+    },
+    {
+     "amount": 5000.0,
+     "per": "hour",
+     "unit": "calls"
+    },
+    {
+     "amount": 600.0,
+     "per": "minute",
+     "unit": "calls"
+    }
+   ],
+   "loader_blockers": [],
+   "login_secrets": [],
+   "name": "Open-Meteo weather history",
+   "open_checks": [],
+   "provider": "Open-Meteo",
+   "role": "signal",
+   "span": "1940-present",
+   "tier": "T2",
+   "urls": [
+    "https://open-meteo.com/en/terms"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Via free platforms",
+   "coverage": "Global",
+   "gives": "Slope and aspect for observability; who lives near a site",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence",
+    "glacier",
+    "dam"
+   ],
+   "id": "terrain_landcover_population",
+   "label": "UNCHECKED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Check each",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is UNCHECKED, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: split into one row per layer",
+    "open check: access",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Terrain, land cover, population (Copernicus 30 m DEM, land cover, WorldPop, GHSL)",
+   "open_checks": [
+    "split into one row per layer",
+    "access",
+    "licence"
+   ],
+   "provider": "Various",
+   "role": "signal",
+   "span": "static layers",
+   "tier": "T2",
+   "urls": [],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "Via free platforms",
+   "coverage": "Global",
+   "gives": "Before-and-after pictures to confirm an event",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "glacier",
+    "dam"
+   ],
+   "id": "optical_imagery",
+   "label": "UNCHECKED",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Roadmap says open; terms not read",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is UNCHECKED, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: access details",
+    "open check: licence"
+   ],
+   "login_secrets": [],
+   "name": "Optical satellite photos (Sentinel-2, Landsat)",
+   "open_checks": [
+    "access details",
+    "licence"
+   ],
+   "provider": "ESA / USGS",
+   "role": "signal",
+   "span": "varies",
+   "tier": "T2",
+   "urls": [],
+   "uses": [
+    "context"
+   ]
+  },
+  {
+   "access": "varies",
+   "coverage": "varies",
+   "gives": "Weather-noise correction for radar",
+   "hazards": [
+    "landslide",
+    "volcano",
+    "subsidence"
+   ],
+   "id": "atmos_corrections",
+   "label": "REVIEW",
+   "licence_class": "UNKNOWN",
+   "licence_note": "Not read",
+   "limits": [],
+   "loader_blockers": [
+    "catalogue label is REVIEW, not VERIFIED",
+    "licence class UNKNOWN",
+    "open check: OPERA TROPO access",
+    "open check: GACOS existence and terms"
+   ],
+   "login_secrets": [],
+   "name": "Atmospheric correction aids (OPERA TROPO, GACOS)",
+   "open_checks": [
+    "OPERA TROPO access",
+    "GACOS existence and terms"
+   ],
+   "provider": "NASA JPL / others",
+   "role": "signal",
+   "span": "varies",
+   "tier": "T3",
+   "urls": [],
+   "uses": [
+    "context"
+   ]
+  }
+ ]
+}

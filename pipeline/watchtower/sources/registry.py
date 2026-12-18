@@ -111,6 +111,11 @@ def load(path: Path = REGISTRY_PATH) -> tuple[dict[str, Source], dict[str, dict]
     return sources, platforms
 
 
+def registry_date(path: Path = REGISTRY_PATH) -> str:
+    """The date the catalogue facts were last read, as written in registry.yaml."""
+    return str(yaml.safe_load(path.read_text())["version"])
+
+
 def require_loadable(source_id: str, sources: dict[str, Source] | None = None) -> Source:
     """Licence and verification guard. Call at the top of every loader."""
     sources = sources if sources is not None else load()[0]

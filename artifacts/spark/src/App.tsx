@@ -1,26 +1,58 @@
-import { Route, Switch, Router as WouterRouter, Link } from 'wouter';
-import { AppShell } from './components/AppShell';
+import { Link, Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import Overview from './pages/Overview';
 import Sources from './pages/Sources';
+import Scoreboard from './pages/Scoreboard';
+import Ledger from './pages/Ledger';
 
-function NotFound() {
-  return <div className="not-found"><div><div className="page-kicker">Nothing on this feed</div><h1>404</h1><p className="page-description">That page is outside this workspace.</p><Link className="framework-link" href="/" data-testid="link-not-found-home">Back to overview</Link></div></div>;
-}
+const PAGES = [
+  { href: '/', label: 'Overview' },
+  { href: '/sources', label: 'Sources' },
+  { href: '/scoreboard', label: 'Scoreboard' },
+  { href: '/ledger', label: 'Ledger' },
+];
 
-function RoutedView() {
+function Nav() {
+  const [location] = useLocation();
   return (
-    <AppShell>
-      <Switch>
-        <Route path="/" component={Overview} />
-        <Route path="/sources" component={Sources} />
-        <Route component={NotFound} />
-      </Switch>
-    </AppShell>
+    <header className="topbar">
+      <Link href="/" className="lockup" aria-label="DDG Science home">
+        <img src={`${import.meta.env.BASE_URL}ddg-mark-white-256.png`} alt="" width={22} height={22} />
+        <strong>DDG</strong>
+        <span className="lockup-rule" aria-hidden="true" />
+        <span className="lockup-product">Science</span>
+      </Link>
+      <nav className="nav" aria-label="Pages">
+        {PAGES.map((p) => (
+          <Link key={p.href} href={p.href} aria-current={location === p.href ? 'page' : undefined}>
+            {p.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
 
-function App() {
-  return <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><RoutedView /></WouterRouter>;
+function NotFound() {
+  return (
+    <main className="page dusk">
+      <p className="label">Not found</p>
+      <h1>That page does not exist.</h1>
+      <Link className="btn" href="/">Back to overview</Link>
+    </main>
+  );
 }
 
-export default App;
+export default function App() {
+  return (
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Nav />
+      <Switch>
+        <Route path="/" component={Overview} />
+        <Route path="/sources" component={Sources} />
+        <Route path="/scoreboard" component={Scoreboard} />
+        <Route path="/ledger" component={Ledger} />
+        <Route component={NotFound} />
+      </Switch>
+    </WouterRouter>
+  );
+}
