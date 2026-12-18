@@ -24,9 +24,9 @@ export default function Overview() {
     <main className="home">
       <Globe />
       <section className="home-panel glass-photo" aria-label="Headline figures">
-        <p className="label">Phase 0 · Foundations</p>
+        <p className="label">Phase 1 · Collecting the data</p>
         <h1>Watching slow ground hazards from space, and keeping score in the open.</h1>
-        <p className="note">Nothing has been tested yet. These figures fill in as the pipeline runs.</p>
+        <p className="note">Data is being loaded and checked. No detector has been tested yet, so there are no results.</p>
         <div className="figures">
           <Figure label="Sources catalogued" value={sources.length} note={`Source registry, read ${registryVersion}`} />
           <Figure label="Sources cleared to load" value={cleared.length} note="Licence and details read at the source" />
