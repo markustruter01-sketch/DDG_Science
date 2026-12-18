@@ -7,6 +7,7 @@ MAX_BYTES per URL. Only sources with no login are probed here.
 
 from __future__ import annotations
 
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -64,8 +65,19 @@ def _auth_check(url: str) -> None:
             head = r.read(16)
             print("status", r.status, "| type", r.headers.get("content-type"), "| range", r.headers.get("content-range"),
                   "| HDF5 signature" if head.startswith(b"\x89HDF") else f"| first bytes {head[:8]!r}")
+    except urllib.error.HTTPError as e:
+        print("FAILED:", e.code, "| server", e.headers.get("server"), "| body", e.read(300))
     except Exception as e:
         print("FAILED:", type(e).__name__, e)
+    # same file with no Range header, and without a token (to tell a token fault from a server fault)
+    for label, hdrs, opener in (("no range", {}, earthdata_opener(token)), ("no token", {}, urllib.request.build_opener())):
+        try:
+            with opener.open(urllib.request.Request(url, headers={"User-Agent": "DDG-Kestrel-probe/0.0", **hdrs}), timeout=60) as r:
+                print(label, "status", r.status, "host", urllib.parse.urlsplit(r.geturl()).netloc, r.read(4))
+        except urllib.error.HTTPError as e:
+            print(label, "FAILED:", e.code, "| server", e.headers.get("server"), "| body", e.read(200))
+        except Exception as e:
+            print(label, "FAILED:", type(e).__name__, e)
 
 
 def probe(source_id: str) -> None:
