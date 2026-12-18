@@ -11,31 +11,29 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: column names and sign convention from product manual
   - open check: site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later
 - **comet_licsar** (COMET LiCSAR + LiCSBAS)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **california_dwr_insar** (California DWR InSAR (TRE Altamira))
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **its_live** (ITS_LIVE glacier velocity)
   - open check: cube variable names and layout
 - **ngl_gps** (Nevada Geodetic Laboratory GPS)
-  - licence class UNKNOWN
-  - open check: no licence is stated - needs the owner's decision on use without one
-  - open check: column layout from README_tenv3
+  - open check: IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)
 - **uglc** (Unified Global Landslide Catalogue (UGLC))
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **iffi** (IFFI Italian landslide inventory)
   - open check: date precision per record
 - **usgs_landslide_inventory** (USGS Landslide Inventories v3)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: record count
 - **nasa_coolr** (NASA COOLR / Global Landslide Catalog)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **glof_database** (Global GLOF database)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **brazil_anm_sigbm** (Brazil ANM SIGBM mining dam register)
   - open check: machine-readable access to the register
@@ -53,62 +51,62 @@ VERIFIED, has a licence class, and has no open checks.
 
 ## T2
 - **insar_norway** (InSAR Norway)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: bulk download method
 - **germany_bbd** (Germany BodenBewegungsdienst (BBD))
   - catalogue label is REVIEW, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: download terms (2020 source)
 - **japan_gsi** (Japan GSI nationwide movement map)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: whether data can be downloaded
 - **regional_eu_services** (Denmark and Italian regional ground-motion services (Tuscany, Valle d'Aosta, Veneto))
   - catalogue label is REVIEW, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: existence and access per service
   - open check: licence
 - **geoscience_australia_insar** (Geoscience Australia regional InSAR studies)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: no national service found (REVIEW)
 - **hephaestus** (Hephaestus volcano InSAR dataset)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **global_tailings_portal** (Global Tailings Portal)
   - catalogue label is REVIEW, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: download terms
 - **us_nid** (US National Inventory of Dams)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: record count
 - **florida_sinkholes** (Florida subsidence incident reports)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
 - **other_event_lists** (Other event lists (World Mine Tailings Failures, EM-DAT, GDACS, Global Fatal Landslide Database, NZ/UK/Norway landslide databases, US dam incidents))
   - catalogue label is UNCHECKED, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: split into one row per list
   - open check: existence
   - open check: access
   - open check: licence
 - **reservoir_levels** (Reservoir levels and storage (NASA, G-REALM, Hydroweb, DAHITI, Global Water Watch))
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: split into one row per product
   - open check: licence each
 - **terrain_landcover_population** (Terrain, land cover, population (Copernicus 30 m DEM, land cover, WorldPop, GHSL))
   - catalogue label is UNCHECKED, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: split into one row per layer
   - open check: access
   - open check: licence
 - **optical_imagery** (Optical satellite photos (Sentinel-2, Landsat))
   - catalogue label is UNCHECKED, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: access details
   - open check: licence
 
@@ -117,10 +115,10 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: record too short for back-testing; forward ledger only
 - **opera_disp_ni** (OPERA DISP-NI)
   - catalogue label is REVIEW, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: release status
 - **alos2_palsar2** (ALOS-2 PALSAR-2 ScanSAR)
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: licence
   - open check: scene size (one report of 60 GB
   - open check: REVIEW)
@@ -128,7 +126,7 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: quota figures
 - **atmos_corrections** (Atmospheric correction aids (OPERA TROPO, GACOS))
   - catalogue label is REVIEW, not VERIFIED
-  - licence class UNKNOWN
+  - licence class UNKNOWN and no owner decision recorded
   - open check: OPERA TROPO access
   - open check: GACOS existence and terms
 

@@ -135,7 +135,9 @@ sources:
     tier: T1
     uses: [crosscheck, suites]
     label: VERIFIED
-    open_checks: [no licence is stated - needs the owner's decision on use without one, column layout from README_tenv3]
+    open_checks: [IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)]
+    owner_terms: "Owner decision 18 Dec 2026: use for analysis; cite Blewitt et al. 2018 and each station's own citation; never re-share raw series (publish counts and summaries only)."
+    raw_redistribution: false
     urls:
       - https://geodesy.unr.edu/
 

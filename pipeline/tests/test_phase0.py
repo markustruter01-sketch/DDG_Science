@@ -30,6 +30,12 @@ def test_unknown_licence_blocks_loader():
         require_loadable(unknown, sources)
 
 
+def test_owner_decision_unblocks_unknown_licence_only():
+    s = registry.load()[0]["ngl_gps"]
+    assert s.licence_class == "UNKNOWN" and s.owner_terms and s.raw_redistribution is False
+    assert not any("licence" in b for b in s.loader_blockers(commercial=False))
+
+
 def test_unlisted_source_blocked():
     with pytest.raises(LicenceBlocked):
         require_loadable("not_a_source")

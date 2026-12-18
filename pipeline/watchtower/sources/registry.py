@@ -56,14 +56,17 @@ class Source:
     open_checks: tuple[str, ...]
     urls: tuple[str, ...]
     limits: tuple[Limit, ...] = field(default=())
+    owner_terms: str = ""            # owner's written decision where the source states no licence
+    raw_redistribution: bool = True  # False = never publish this source's raw values
+
 
     def loader_blockers(self, commercial: bool) -> list[str]:
         """Every reason a loader may not be written or run for this source. Empty = allowed."""
         reasons = []
         if self.label != "VERIFIED":
             reasons.append(f"catalogue label is {self.label}, not VERIFIED")
-        if self.licence_class == "UNKNOWN":
-            reasons.append("licence class UNKNOWN")
+        if self.licence_class == "UNKNOWN" and not self.owner_terms:
+            reasons.append("licence class UNKNOWN and no owner decision recorded")
         if commercial and self.licence_class == "NON-COMMERCIAL":
             reasons.append("project is commercial and source is NON-COMMERCIAL")
         reasons += [f"open check: {c}" for c in self.open_checks]
@@ -102,6 +105,8 @@ def load(path: Path = REGISTRY_PATH) -> tuple[dict[str, Source], dict[str, dict]
         sources[sid] = Source(
             **{k: (tuple(row[k]) if isinstance(row[k], list) else row[k]) for k in REQUIRED},
             limits=_limits(row.get("limits")),
+            owner_terms=str(row.get("owner_terms", "")),
+            raw_redistribution=bool(row.get("raw_redistribution", True)),
         )
     platforms = {}
     for p in raw.get("platforms", []):

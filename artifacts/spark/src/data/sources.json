@@ -141,7 +141,9 @@
    "open_checks": [
     "exact file layout and variable names"
    ],
+   "owner_terms": "",
    "provider": "NASA JPL",
+   "raw_redistribution": true,
    "role": "series",
    "span": "July 2016 to ongoing",
    "tier": "T1",
@@ -183,7 +185,9 @@
     "column names and sign convention from product manual",
     "site notice 18 Dec 2026 says the EGMS API and a map layer are under maintenance and EU Login sign-in looped for the owner; recheck access later"
    ],
+   "owner_terms": "",
    "provider": "Copernicus Land",
+   "raw_redistribution": true,
    "role": "series",
    "span": "current product Jan 2020 - Dec 2024; yearly update; older periods archived",
    "tier": "T1",
@@ -210,7 +214,7 @@
    "licence_note": "Not yet read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -218,7 +222,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "COMET (UK)",
+   "raw_redistribution": true,
    "role": "series",
    "span": "from Oct 2014",
    "tier": "T1",
@@ -244,7 +250,7 @@
    "licence_note": "One listing says \"not specified\"",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -252,7 +258,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "California Department of Water Resources",
+   "raw_redistribution": true,
    "role": "series",
    "span": "Jan 2015 onward, quarterly; older 2003-2015 also provided",
    "tier": "T1",
@@ -284,7 +292,9 @@
    "open_checks": [
     "cube variable names and layout"
    ],
+   "owner_terms": "",
    "provider": "NASA",
+   "raw_redistribution": true,
    "role": "series",
    "span": "back to 1982; near-real-time",
    "tier": "T1",
@@ -313,17 +323,16 @@
    "licence_note": "No licence stated on the site (home, about and acknowledgements pages read 18 Dec 2026). Citation of Blewitt et al. 2018 requested, plus each station's own data citation",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
-    "open check: no licence is stated - needs the owner's decision on use without one",
-    "open check: column layout from README_tenv3"
+    "open check: IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)"
    ],
    "login_secrets": [],
    "name": "Nevada Geodetic Laboratory GPS",
    "open_checks": [
-    "no licence is stated - needs the owner's decision on use without one",
-    "column layout from README_tenv3"
+    "IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)"
    ],
+   "owner_terms": "Owner decision 18 Dec 2026: use for analysis; cite Blewitt et al. 2018 and each station's own citation; never re-share raw series (publish counts and summaries only).",
    "provider": "University of Nevada, Reno",
+   "raw_redistribution": false,
    "role": "series",
    "span": "varies by station",
    "tier": "T1",
@@ -349,7 +358,7 @@
    "licence_note": "Not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: bulk download method"
    ],
@@ -359,7 +368,9 @@
     "licence",
     "bulk download method"
    ],
+   "owner_terms": "",
    "provider": "Norwegian Geological Survey",
+   "raw_redistribution": true,
    "role": "series",
    "span": "launched Nov 2018",
    "tier": "T2",
@@ -385,7 +396,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is REVIEW, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: download terms (2020 source)"
    ],
@@ -395,7 +406,9 @@
     "licence",
     "download terms (2020 source)"
    ],
+   "owner_terms": "",
    "provider": "BGR",
+   "raw_redistribution": true,
    "role": "series",
    "span": "datasets for 2015-2021 and 2019-2023",
    "tier": "T2",
@@ -421,7 +434,7 @@
    "licence_note": "Not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: whether data can be downloaded"
    ],
@@ -431,7 +444,9 @@
     "licence",
     "whether data can be downloaded"
    ],
+   "owner_terms": "",
    "provider": "Geospatial Information Authority of Japan",
+   "raw_redistribution": true,
    "role": "series",
    "span": "public since 28 Mar 2023",
    "tier": "T2",
@@ -457,7 +472,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is REVIEW, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: existence and access per service",
     "open check: licence"
    ],
@@ -467,7 +482,9 @@
     "existence and access per service",
     "licence"
    ],
+   "owner_terms": "",
    "provider": "Various",
+   "raw_redistribution": true,
    "role": "series",
    "span": "varies",
    "tier": "T2",
@@ -490,7 +507,7 @@
    "licence_note": "Not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: no national service found (REVIEW)"
    ],
@@ -500,7 +517,9 @@
     "licence",
     "no national service found (REVIEW)"
    ],
+   "owner_terms": "",
    "provider": "Geoscience Australia",
+   "raw_redistribution": true,
    "role": "series",
    "span": "varies",
    "tier": "T2",
@@ -524,7 +543,7 @@
    "licence_note": "Not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -532,7 +551,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "Orion AI Lab",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "varies",
    "tier": "T2",
@@ -570,7 +591,9 @@
    "open_checks": [
     "record too short for back-testing; forward ledger only"
    ],
+   "owner_terms": "",
    "provider": "NASA / ISRO",
+   "raw_redistribution": true,
    "role": "series",
    "span": "calibrated from 17 Jun 2026, validated from 21 Oct 2026",
    "tier": "T3",
@@ -597,7 +620,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is REVIEW, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: release status"
    ],
    "login_secrets": [
@@ -608,7 +631,9 @@
    "open_checks": [
     "release status"
    ],
+   "owner_terms": "",
    "provider": "NASA JPL",
+   "raw_redistribution": true,
    "role": "series",
    "span": "release date unknown (sources give Sept 2026 and Feb 2027)",
    "tier": "T3",
@@ -632,7 +657,7 @@
    "licence_note": "JAXA terms not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: scene size (one report of 60 GB",
     "open check: REVIEW)"
@@ -647,7 +672,9 @@
     "scene size (one report of 60 GB",
     "REVIEW)"
    ],
+   "owner_terms": "",
    "provider": "JAXA",
+   "raw_redistribution": true,
    "role": "series",
    "span": "from 2014",
    "tier": "T3",
@@ -685,7 +712,9 @@
    "open_checks": [
     "quota figures"
    ],
+   "owner_terms": "",
    "provider": "ESA / Copernicus",
+   "raw_redistribution": true,
    "role": "series",
    "span": "from 2014",
    "tier": "T3",
@@ -709,7 +738,7 @@
    "licence_note": "Open; exact terms to read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -717,7 +746,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "ESSD data paper, July 2026",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "about 1700-2023",
    "tier": "T1",
@@ -748,7 +779,9 @@
    "open_checks": [
     "date precision per record"
    ],
+   "owner_terms": "",
    "provider": "ISPRA",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "historical to present",
    "tier": "T1",
@@ -772,7 +805,7 @@
    "licence_note": "USGS; not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: record count"
    ],
@@ -782,7 +815,9 @@
     "licence",
     "record count"
    ],
+   "owner_terms": "",
    "provider": "USGS",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "Feb 2025 release",
    "tier": "T1",
@@ -806,7 +841,7 @@
    "licence_note": "Not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -814,7 +849,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "NASA",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "since 2007",
    "tier": "T1",
@@ -838,7 +875,7 @@
    "licence_note": "Paper CC BY 4.0; data terms not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -846,7 +883,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "University of Potsdam",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "850-2022",
    "tier": "T1",
@@ -873,7 +912,9 @@
    "login_secrets": [],
    "name": "Smithsonian Global Volcanism Program",
    "open_checks": [],
+   "owner_terms": "",
    "provider": "Smithsonian Institution",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "Holocene to present",
    "tier": "T1",
@@ -901,7 +942,9 @@
    "login_secrets": [],
    "name": "USGS volcano notices (HANS API)",
    "open_checks": [],
+   "owner_terms": "",
    "provider": "USGS",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "varies",
    "tier": "T1",
@@ -934,7 +977,9 @@
    "open_checks": [
     "machine-readable access to the register"
    ],
+   "owner_terms": "",
    "provider": "Agencia Nacional de Mineracao",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "real-time register; monthly bulletins",
    "tier": "T1",
@@ -972,7 +1017,9 @@
    "open_checks": [
     "rate limit figure"
    ],
+   "owner_terms": "",
    "provider": "USGS",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "whole catalogue",
    "tier": "T1",
@@ -998,7 +1045,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is REVIEW, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: download terms"
    ],
@@ -1008,7 +1055,9 @@
     "licence",
     "download terms"
    ],
+   "owner_terms": "",
    "provider": "GRID-Arendal",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "disclosures",
    "tier": "T2",
@@ -1033,7 +1082,7 @@
    "licence_note": "USACE; not read",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence",
     "open check: record count"
    ],
@@ -1043,7 +1092,9 @@
     "licence",
     "record count"
    ],
+   "owner_terms": "",
    "provider": "USACE",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "current",
    "tier": "T2",
@@ -1067,7 +1118,7 @@
    "licence_note": "Disclaimer applies",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: licence"
    ],
    "login_secrets": [],
@@ -1075,7 +1126,9 @@
    "open_checks": [
     "licence"
    ],
+   "owner_terms": "",
    "provider": "Florida Geological Survey",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "historical",
    "tier": "T2",
@@ -1101,7 +1154,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is UNCHECKED, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: split into one row per list",
     "open check: existence",
     "open check: access",
@@ -1115,7 +1168,9 @@
     "access",
     "licence"
    ],
+   "owner_terms": "",
    "provider": "Various",
+   "raw_redistribution": true,
    "role": "labels",
    "span": "varies",
    "tier": "T2",
@@ -1147,7 +1202,9 @@
    "open_checks": [
     "archive start date"
    ],
+   "owner_terms": "",
    "provider": "NASA",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "daily archive",
    "tier": "T1",
@@ -1183,7 +1240,9 @@
    "open_checks": [
     "span and grid"
    ],
+   "owner_terms": "",
    "provider": "NASA",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "UNCHECKED",
    "tier": "T1",
@@ -1224,7 +1283,9 @@
     "service health (one source notes limited updates since Oct 2025",
     "REVIEW)"
    ],
+   "owner_terms": "",
    "provider": "NASA",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "varies by sensor",
    "tier": "T1",
@@ -1258,7 +1319,9 @@
    "open_checks": [
     "exact product names"
    ],
+   "owner_terms": "",
    "provider": "NASA / ESA",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "OMI 2004-present; TROPOMI 2017-present",
    "tier": "T1",
@@ -1282,7 +1345,7 @@
    "licence_note": "Check each",
    "limits": [],
    "loader_blockers": [
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: split into one row per product",
     "open check: licence each"
    ],
@@ -1292,7 +1355,9 @@
     "split into one row per product",
     "licence each"
    ],
+   "owner_terms": "",
    "provider": "Various",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "NASA storage series 1992-2019; others vary",
    "tier": "T2",
@@ -1338,7 +1403,9 @@
    "login_secrets": [],
    "name": "Open-Meteo weather history",
    "open_checks": [],
+   "owner_terms": "",
    "provider": "Open-Meteo",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "1940-present",
    "tier": "T2",
@@ -1367,7 +1434,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is UNCHECKED, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: split into one row per layer",
     "open check: access",
     "open check: licence"
@@ -1379,7 +1446,9 @@
     "access",
     "licence"
    ],
+   "owner_terms": "",
    "provider": "Various",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "static layers",
    "tier": "T2",
@@ -1405,7 +1474,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is UNCHECKED, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: access details",
     "open check: licence"
    ],
@@ -1415,7 +1484,9 @@
     "access details",
     "licence"
    ],
+   "owner_terms": "",
    "provider": "ESA / USGS",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "varies",
    "tier": "T2",
@@ -1440,7 +1511,7 @@
    "limits": [],
    "loader_blockers": [
     "catalogue label is REVIEW, not VERIFIED",
-    "licence class UNKNOWN",
+    "licence class UNKNOWN and no owner decision recorded",
     "open check: OPERA TROPO access",
     "open check: GACOS existence and terms"
    ],
@@ -1450,7 +1521,9 @@
     "OPERA TROPO access",
     "GACOS existence and terms"
    ],
+   "owner_terms": "",
    "provider": "NASA JPL / others",
+   "raw_redistribution": true,
    "role": "signal",
    "span": "varies",
    "tier": "T3",

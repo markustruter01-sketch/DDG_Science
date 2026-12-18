@@ -41,7 +41,6 @@ PROBES: dict[str, list[str]] = {
         "https://geodesy.unr.edu/gps_timeseries/tenv3/IGS20/P311.tenv3",
     ],
 }
-}
 
 
 def probe(source_id: str) -> None:
