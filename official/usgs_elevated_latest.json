@@ -1,0 +1,32 @@
+{
+ "fetched_at": "2026-12-18T03:01:24.964993+00:00",
+ "volcanoes": [
+  {
+   "alert_level": "ADVISORY",
+   "color_code": "YELLOW",
+   "notice_identifier": "DOI-USGS-NMI-2026-12-17T23:56:05+00:00",
+   "obs_abbr": "nmi",
+   "sent_utc": "2026-12-18 00:31:13",
+   "vnum": "284141",
+   "volcano_name": "Ahyi Seamount"
+  },
+  {
+   "alert_level": "WATCH",
+   "color_code": "ORANGE",
+   "notice_identifier": "DOI-USGS-AVO-2026-12-11T19:31:12+00:00",
+   "obs_abbr": "avo",
+   "sent_utc": "2026-12-11 20:56:26",
+   "vnum": "311120",
+   "volcano_name": "Great Sitkin"
+  },
+  {
+   "alert_level": "ADVISORY",
+   "color_code": "YELLOW",
+   "notice_identifier": "DOI-USGS-HVO-2026-12-17T18:32:21+00:00",
+   "obs_abbr": "hvo",
+   "sent_utc": "2026-12-17 18:49:49",
+   "vnum": "332010",
+   "volcano_name": "Kilauea"
+  }
+ ]
+}

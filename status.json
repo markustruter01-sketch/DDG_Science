@@ -1,8 +1,39 @@
 {
- "code_commit": "630d7372441b4f537ac5545b917551001f94792e",
- "counters": null,
- "generated_at": "2026-12-18T02:51:13.749429+00:00",
+ "code_commit": "bfb3ccfb92a34fc0b9c52cc2dab915e16e3f97d5",
+ "counters": {
+  "labels": 11109,
+  "ledgerEntries": 0,
+  "ledgerStartedAt": null,
+  "series": 0,
+  "suitesEvent": 0,
+  "suitesQuiet": 0,
+  "suitesSynthetic": 0
+ },
+ "generated_at": "2026-12-18T03:01:25.064597+00:00",
+ "loads": [
+  {
+   "check_reviews": [],
+   "labels_by_grade": {
+    "A": 5778,
+    "B": 153,
+    "C": 476,
+    "D": 4702
+   },
+   "labels_out": 11109,
+   "ok": true,
+   "rows_in": 11109,
+   "source_id": "smithsonian_gvp",
+   "without_place": 46
+  },
+  {
+   "check_reviews": [],
+   "elevated_now": 3,
+   "new_notices_recorded": 3,
+   "ok": true,
+   "source_id": "usgs_hans"
+  }
+ ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50212574533",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50213705692",
  "schema": 1
 }
