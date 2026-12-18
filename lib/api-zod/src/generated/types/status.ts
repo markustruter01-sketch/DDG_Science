@@ -6,9 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Counters } from './counters';
-import type { StatusIngest } from './statusIngest';
+import type { PipelineRun } from './pipelineRun';
 
 export interface Status {
-  ingest: StatusIngest;
+  source: string;
+  pipeline: PipelineRun | null;
   counters: Counters | null;
 }

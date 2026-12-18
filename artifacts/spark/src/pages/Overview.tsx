@@ -16,7 +16,8 @@ function Figure({ label, value, note }: { label: string; value: number | null | 
 export default function Overview() {
   const { data, isError } = useGetStatus();
   const c = data?.counters;
-  const fromPipeline = c ? `Sent by the pipeline, ${new Date(c.receivedAt).toLocaleString('en-AU')}` : 'Sent by the pipeline once it runs';
+  const run = data?.pipeline;
+  const fromPipeline = c && run ? `Published by the pipeline, ${new Date(run.lastRunAt).toLocaleString('en-AU')}` : 'Filled in once a loader has run';
   const ledgerDays = c?.ledgerStartedAt ? Math.floor((Date.now() - Date.parse(c.ledgerStartedAt)) / 86_400_000) : null;
 
   return (
@@ -37,11 +38,14 @@ export default function Overview() {
           <Figure label="Days on the forward ledger" value={ledgerDays} note={fromPipeline} />
         </div>
         <div className="row">
-          <span className="label">Pipeline link</span>
-          {isError ? <Status kind="problem">Dashboard server not answering</Status>
+          <span className="label">Last pipeline run</span>
+          {isError ? <Status kind="problem">Could not read the pipeline's published status</Status>
             : !data ? <Status kind="none">Checking</Status>
-            : data.ingest.lastReceivedAt ? <Status kind="working">Last result received {new Date(data.ingest.lastReceivedAt).toLocaleString('en-AU')}</Status>
-            : <Status kind="none">Nothing received yet</Status>}
+            : run ? (
+              <Status kind="working">
+                {run.runUrl ? <a href={run.runUrl} target="_blank" rel="noreferrer">{new Date(run.lastRunAt).toLocaleString('en-AU')}</a> : new Date(run.lastRunAt).toLocaleString('en-AU')}
+              </Status>
+            ) : <Status kind="none">The pipeline has not published yet</Status>}
         </div>
       </section>
       <p className="globe-note note">Land outline: Natural Earth. Orbits are illustrative: not live positions, not to scale.</p>

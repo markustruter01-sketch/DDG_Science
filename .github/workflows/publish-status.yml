@@ -1,0 +1,44 @@
+# Publish the status file to the public `data` branch. The dashboard reads it from there.
+# No secrets: the built-in GITHUB_TOKEN can write to this repo only.
+name: Publish status
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 20 * * *"   # 06:17 Brisbane time, daily
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - name: Build status file
+        run: watchtower status "$RUNNER_TEMP/status.json"
+      - name: Commit to the data branch
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin data --depth=1 || true
+          if git rev-parse --verify -q origin/data >/dev/null; then
+            git switch -c data origin/data
+          else
+            git switch --orphan data
+            git rm -rf --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/status.json" status.json
+          git add status.json
+          git commit -m "status $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data

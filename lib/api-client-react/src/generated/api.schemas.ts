@@ -5,14 +5,12 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-export type StatusIngest = {
-  configured: boolean;
-  records: number;
+export interface PipelineRun {
+  lastRunAt: string;
+  codeCommit: string;
   /** @nullable */
-  lastReceivedAt: string | null;
-  /** @nullable */
-  lastType: string | null;
-};
+  runUrl: string | null;
+}
 
 export interface Counters {
   series: number;
@@ -23,11 +21,11 @@ export interface Counters {
   ledgerEntries: number;
   /** @nullable */
   ledgerStartedAt: string | null;
-  receivedAt: string;
 }
 
 export interface Status {
-  ingest: StatusIngest;
+  source: string;
+  pipeline: PipelineRun | null;
   counters: Counters | null;
 }
 

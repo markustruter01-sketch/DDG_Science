@@ -11,7 +11,7 @@ from watchtower.experiments import RegistrationError, record_result, register, v
 from watchtower.experiments import load as load_reg
 from watchtower.ledger import LedgerError, append, verify, verify_against_digests, write_digest
 from watchtower.provenance import stamp
-from watchtower.push import build_request, verify as verify_sig
+from watchtower.status import write as write_status
 from watchtower.series import SignalSeries
 from watchtower.sources import LicenceBlocked, registry, require_loadable
 
@@ -193,16 +193,20 @@ def test_registration_edit_after_lock_detected(tmp_path):
         load_reg(tmp_path, "reg-0001")
 
 
-# ---------- provenance and signed push ----------
+# ---------- provenance and status file ----------
 
-def test_stamp_and_signature():
+def test_stamp():
     rec = stamp({"type": "dummy"}, sources=[], how="DUMMY")
     assert rec["provenance"]["how"] == "DUMMY"
     with pytest.raises(ValueError):
         stamp({}, sources=[], how="GUESS")
-    req = build_request("https://example.test/ingest", rec, "k", now=1000)
-    ts, sig = req.get_header("X-watchtower-timestamp"), req.get_header("X-watchtower-signature")
-    assert verify_sig(req.data, ts, sig, "k", now=1000)
-    assert not verify_sig(req.data, ts, sig, "wrong", now=1000)
-    assert not verify_sig(req.data + b" ", ts, sig, "k", now=1000)
-    assert not verify_sig(req.data, ts, sig, "k", now=5000)   # too old: replay refused
+
+
+def test_status_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    out = write_status(tmp_path / "s" / "status.json", datetime(2026, 12, 18, tzinfo=timezone.utc))
+    on_disk = json.loads((tmp_path / "s" / "status.json").read_text())
+    assert on_disk == out
+    assert out["counters"] is None and out["run_url"] == "https://github.com/o/r/actions/runs/42"
+    assert out["generated_at"].startswith("2026-12-18")

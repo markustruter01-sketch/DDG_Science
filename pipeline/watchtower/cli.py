@@ -10,7 +10,6 @@ from pathlib import Path
 
 from watchtower import project_flags
 from watchtower.ledger import chain
-from watchtower.provenance import stamp
 from watchtower.sources import registry
 
 LEDGER = Path("ledger/forward.jsonl")
@@ -62,7 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("licence-report", help="what a commercial flag would switch off")
     sub.add_parser("ledger-verify", help="verify the ledger chain and all digests")
     sub.add_parser("ledger-digest", help="write today's digest")
-    sub.add_parser("push-dummy", help="send a dummy result to the dashboard (Phase 0 gate)")
+    st = sub.add_parser("status", help="write the status file the dashboard reads")
+    st.add_argument("path")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
@@ -87,10 +87,9 @@ def main(argv: list[str] | None = None) -> int:
         from watchtower.probe import PROBES, probe
         for sid in args.ids or PROBES:
             probe(sid)
-    elif args.cmd == "push-dummy":
-        from watchtower.push import push
-        record = stamp({"type": "dummy", "note": "Phase 0 gate test; not a result"}, sources=[], how="DUMMY")
-        print("dashboard answered", push(record))
+    elif args.cmd == "status":
+        from watchtower.status import write
+        print(json.dumps(write(Path(args.path)), indent=1))
     return 0
 
 

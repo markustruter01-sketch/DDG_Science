@@ -8,5 +8,5 @@
 
 export * from './counters';
 export * from './healthStatus';
+export * from './pipelineRun';
 export * from './status';
-export * from './statusIngest';

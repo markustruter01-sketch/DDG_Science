@@ -30,11 +30,10 @@ paths:
     get:
       operationId: getStatus
       tags: [status]
-      summary: Pipeline link and headline counters
+      summary: What the pipeline last published
       description: >
-        What the dashboard has received from the pipeline. Counters are null
-        until the pipeline has sent some; nothing is ever filled in.
-        (POST /ingest is machine-only, signed, and deliberately not in this spec.)
+        Read from status.json on the repo's public `data` branch. Counters stay
+        null until a loader has produced real counts; nothing is filled in.
       responses:
         "200":
           description: Status
@@ -46,27 +45,31 @@ components:
   schemas:
     Status:
       type: object
-      required: [ingest, counters]
+      required: [source, pipeline, counters]
       properties:
-        ingest:
-          type: object
-          required: [configured, records, lastReceivedAt, lastType]
-          properties:
-            configured:
-              type: boolean
-            records:
-              type: integer
-            lastReceivedAt:
-              type: [string, "null"]
-            lastType:
-              type: [string, "null"]
+        source:
+          type: string
+        pipeline:
+          oneOf:
+            - $ref: "#/components/schemas/PipelineRun"
+            - type: "null"
         counters:
           oneOf:
             - $ref: "#/components/schemas/Counters"
             - type: "null"
+    PipelineRun:
+      type: object
+      required: [lastRunAt, codeCommit, runUrl]
+      properties:
+        lastRunAt:
+          type: string
+        codeCommit:
+          type: string
+        runUrl:
+          type: [string, "null"]
     Counters:
       type: object
-      required: [series, labels, suitesEvent, suitesQuiet, suitesSynthetic, ledgerEntries, ledgerStartedAt, receivedAt]
+      required: [series, labels, suitesEvent, suitesQuiet, suitesSynthetic, ledgerEntries, ledgerStartedAt]
       properties:
         series:
           type: integer
@@ -82,8 +85,6 @@ components:
           type: integer
         ledgerStartedAt:
           type: [string, "null"]
-        receivedAt:
-          type: string
     HealthStatus:
       type: object
       properties:

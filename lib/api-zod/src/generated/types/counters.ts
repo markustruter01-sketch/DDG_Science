@@ -15,5 +15,4 @@ export interface Counters {
   ledgerEntries: number;
   /** @nullable */
   ledgerStartedAt: string | null;
-  receivedAt: string;
 }

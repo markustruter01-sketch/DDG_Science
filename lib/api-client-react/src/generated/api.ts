@@ -175,8 +175,8 @@ export const getGetStatusUrl = () => {
 }
 
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export const getStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<Status> => {
 
@@ -223,8 +223,8 @@ export type GetStatusQueryError = ErrorType<unknown>
 
 
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TError = ErrorType<unknown>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatus>>, TError, TData>> & Pick<
@@ -237,8 +237,8 @@ export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TErr
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatus>>, TError, TData>> & Pick<
@@ -251,16 +251,16 @@ export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TErr
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export function useGetStatus<TData = Awaited<ReturnType<typeof getStatus>>, TError = ErrorType<unknown>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}

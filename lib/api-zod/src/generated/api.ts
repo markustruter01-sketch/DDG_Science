@@ -18,16 +18,16 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
- * What the dashboard has received from the pipeline. Counters are null until the pipeline has sent some; nothing is ever filled in. (POST /ingest is machine-only, signed, and deliberately not in this spec.)
- * @summary Pipeline link and headline counters
+ * Read from status.json on the repo's public `data` branch. Counters stay null until a loader has produced real counts; nothing is filled in.
+ * @summary What the pipeline last published
  */
 export const GetStatusResponse = zod.object({
-  "ingest": zod.object({
-  "configured": zod.boolean(),
-  "records": zod.int(),
-  "lastReceivedAt": zod.string().nullable(),
-  "lastType": zod.string().nullable()
-}),
+  "source": zod.string(),
+  "pipeline": zod.union([zod.object({
+  "lastRunAt": zod.string(),
+  "codeCommit": zod.string(),
+  "runUrl": zod.string().nullable()
+}),zod.null()]),
   "counters": zod.union([zod.object({
   "series": zod.int(),
   "labels": zod.int(),
@@ -35,8 +35,7 @@ export const GetStatusResponse = zod.object({
   "suitesQuiet": zod.int(),
   "suitesSynthetic": zod.int(),
   "ledgerEntries": zod.int(),
-  "ledgerStartedAt": zod.string().nullable(),
-  "receivedAt": zod.string()
+  "ledgerStartedAt": zod.string().nullable()
 }),zod.null()])
 })
 
