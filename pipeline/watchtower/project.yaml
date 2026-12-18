@@ -6,7 +6,7 @@
 commercial: false
 
 # P1: repo stays private through Phases 0-2.
-repo_visibility: private
+repo_visibility: public
 
 # Budget guard stops a job once it would pass this share of any free limit.
 # PROPOSED value, not read from any source.

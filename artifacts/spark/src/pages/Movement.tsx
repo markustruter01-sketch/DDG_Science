@@ -149,10 +149,12 @@ export default function Movement() {
               </p>
             </section>
           </div>
-          <section className="panel">
-            <h2>Reading progress</h2>
-            <RadarProgress progress={progress.data} />
-          </section>
+          {progress.data && (
+            <section className="panel">
+              <h2>Reading progress</h2>
+              <RadarProgress progress={progress.data} />
+            </section>
+          )}
         </>
       )}
     </main>

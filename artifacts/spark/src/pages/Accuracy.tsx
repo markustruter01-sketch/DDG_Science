@@ -95,7 +95,7 @@ export default function Accuracy() {
         </section>
       ))}
       {idx.data && <p className="note">Checks registered for this question: {idx.data.variants_registered}. All are shown.</p>}
-      <section className="panel"><h2>Radar reading progress</h2><RadarProgress progress={progress.data} /></section>
+      {progress.data && <section className="panel"><h2>Radar reading progress</h2><RadarProgress progress={progress.data} /></section>}
     </main>
   );
 }
