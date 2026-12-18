@@ -20,7 +20,7 @@ from watchtower.provenance import git_commit
 SCHEMA = 1
 
 
-LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "ngl_gps")
+LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "ngl_gps")
 
 
 def counters(data_dir: Path) -> dict:

@@ -504,7 +504,8 @@ sources:
     tier: T1
     uses: [context]
     label: VERIFIED
-    open_checks: [rate limit figure]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026 (CSV, header row). Loaded one year per query to stay under the 20,000-event cap.
     limits:
       - {amount: 20000, unit: events, per: query}
     urls:

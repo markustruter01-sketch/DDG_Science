@@ -998,14 +998,10 @@
      "unit": "events"
     }
    ],
-   "loader_blockers": [
-    "open check: rate limit figure"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "USGS earthquake catalogue",
-   "open_checks": [
-    "rate limit figure"
-   ],
+   "open_checks": [],
    "owner_terms": "",
    "provider": "USGS",
    "raw_redistribution": true,

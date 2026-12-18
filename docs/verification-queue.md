@@ -31,8 +31,6 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: licence
 - **brazil_anm_sigbm** (Brazil ANM SIGBM mining dam register)
   - open check: machine-readable access to the register
-- **usgs_earthquakes** (USGS earthquake catalogue)
-  - open check: rate limit figure
 - **nasa_lhasa** (NASA LHASA 2.0 landslide nowcast)
   - open check: archive start date
 - **gpm_imerg** (NASA GPM IMERG rainfall)
@@ -129,5 +127,6 @@ VERIFIED, has a licence class, and has no open checks.
 - usgs_landslide_inventory
 - smithsonian_gvp
 - usgs_hans
+- usgs_earthquakes
 - open_meteo
 
