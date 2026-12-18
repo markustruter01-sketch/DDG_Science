@@ -1,0 +1,46 @@
+# Weekly pipeline for slow sources (IFFI pages through 620k records). Publishes to the `data` branch.
+# The dashboard reads from there. No secrets needed yet: the built-in GITHUB_TOKEN can write to this repo only.
+name: Weekly sources
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 18 * * 6"   # 04:43 Brisbane time, Sundays
+  # Not on every push: each run downloads from free public services, so it runs once a day or by hand.
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - name: Run loaders
+        id: run
+        continue-on-error: true
+        run: watchtower run data iffi
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "pipeline $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data
+      - name: Fail the run if any loader failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

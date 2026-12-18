@@ -20,7 +20,9 @@ from watchtower.provenance import git_commit
 SCHEMA = 1
 
 
-LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "iffi", "ngl_gps")
+# Daily loaders. Slow, weekly sources run in their own workflow (see .github/workflows/weekly.yml).
+LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "ngl_gps")
+WEEKLY = ("iffi",)
 
 
 def counters(data_dir: Path) -> dict:

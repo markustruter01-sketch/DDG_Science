@@ -99,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as e:  # one failing source must not stop the others; it is reported, never hidden
                 loads.append({"source_id": sid, "ok": False, "error": f"{type(e).__name__}: {e}"})
                 failed.append(sid)
+        # Keep the last report of loaders that did not run this time, so the status file stays complete.
+        prev = json.loads((data / "status.json").read_text()).get("loads", []) if (data / "status.json").exists() else []
+        ran = {l["source_id"] for l in loads}
+        loads += [l for l in prev if l.get("source_id") not in ran]
         print(json.dumps(write(data / "status.json", data_dir=data, loads=loads), indent=1))
         if failed:
             print("FAILED:", ", ".join(failed))
