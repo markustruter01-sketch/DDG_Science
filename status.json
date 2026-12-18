@@ -1,16 +1,16 @@
 {
- "code_commit": "2d4abbb2adb0789d4a4078429f163bb6a1dc30a9",
+ "code_commit": "20cd9fb20e4f7f32434232fe0bd297e0870729b8",
  "counters": {
   "labels": 1002380,
   "labelsGradeA": 59354,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 1194,
+  "series": 1491,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T06:01:20.017646+00:00",
+ "generated_at": "2026-12-18T06:08:46.974493+00:00",
  "loads": [
   {
    "check_reviews": [],
@@ -57,16 +57,39 @@
    "source_id": "usgs_landslide_inventory"
   },
   {
+   "by_year": {
+    "2014": 8333,
+    "2015": 7153,
+    "2016": 7440,
+    "2017": 6372,
+    "2018": 7571,
+    "2019": 7211,
+    "2020": 6510,
+    "2021": 8959,
+    "2022": 7766,
+    "2023": 7651,
+    "2024": 6397,
+    "2025": 8560,
+    "2026": 7620
+   },
+   "check_reviews": [],
+   "events": 97543,
+   "first": "2014-01-01T00:01:16.610000+00:00",
+   "last": "2026-12-18T04:21:35.403000+00:00",
+   "ok": true,
+   "source_id": "usgs_earthquakes"
+  },
+  {
    "ok": true,
    "series_checked_this_run": 100,
    "source_id": "ngl_gps",
    "stations_catalogued": 23885,
    "stations_failed_total": 1,
    "stations_in_region": 1892,
-   "stations_passed_total": 398
+   "stations_passed_total": 497
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50236130399",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50236802479",
  "schema": 1
 }
