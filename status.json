@@ -5,27 +5,13 @@
   "labelsGradeA": 65209,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 1791,
+  "series": 2091,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T08:00:14.824911+00:00",
+ "generated_at": "2026-12-18T21:08:42.130379+00:00",
  "loads": [
-  {
-   "labels": 623671,
-   "labels_by_grade": {
-    "A": 5855,
-    "B": 1291,
-    "C": 3966,
-    "D": 612559
-   },
-   "landslides": 620796,
-   "ok": true,
-   "outside_italy_box": 0,
-   "slow_and_active": 40391,
-   "source_id": "iffi"
-  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -43,7 +29,7 @@
   {
    "check_reviews": [],
    "elevated_now": 3,
-   "new_notices_recorded": 0,
+   "new_notices_recorded": 2,
    "ok": true,
    "source_id": "usgs_hans"
   },
@@ -84,12 +70,12 @@
     "2023": 7651,
     "2024": 6397,
     "2025": 8560,
-    "2026": 7620
+    "2026": 7632
    },
    "check_reviews": [],
-   "events": 97543,
+   "events": 97555,
    "first": "2014-01-01T00:01:16.610000+00:00",
-   "last": "2026-12-18T04:21:35.403000+00:00",
+   "last": "2026-12-18T19:42:55.555000+00:00",
    "ok": true,
    "source_id": "usgs_earthquakes"
   },
@@ -113,10 +99,24 @@
    "stations_catalogued": 23885,
    "stations_failed_total": 0,
    "stations_in_region": 1892,
-   "stations_passed_total": 597
+   "stations_passed_total": 697
+  },
+  {
+   "labels": 623671,
+   "labels_by_grade": {
+    "A": 5855,
+    "B": 1291,
+    "C": 3966,
+    "D": 612559
+   },
+   "landslides": 620796,
+   "ok": true,
+   "outside_italy_box": 0,
+   "slow_and_active": 40391,
+   "source_id": "iffi"
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50248458271",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50388148868",
  "schema": 1
 }

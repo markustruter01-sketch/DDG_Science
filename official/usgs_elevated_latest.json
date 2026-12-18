@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T06:57:47.288029+00:00",
+ "fetched_at": "2026-12-18T21:05:30.301046+00:00",
  "volcanoes": [
   {
    "alert_level": "ADVISORY",
@@ -13,18 +13,18 @@
   {
    "alert_level": "WATCH",
    "color_code": "ORANGE",
-   "notice_identifier": "DOI-USGS-AVO-2026-12-11T19:31:12+00:00",
+   "notice_identifier": "DOI-USGS-AVO-2026-12-18T19:46:58+00:00",
    "obs_abbr": "avo",
-   "sent_utc": "2026-12-11 20:56:26",
+   "sent_utc": "2026-12-18 20:19:40",
    "vnum": "311120",
    "volcano_name": "Great Sitkin"
   },
   {
    "alert_level": "ADVISORY",
    "color_code": "YELLOW",
-   "notice_identifier": "DOI-USGS-HVO-2026-12-17T18:32:21+00:00",
+   "notice_identifier": "DOI-USGS-HVO-2026-12-18T18:27:33+00:00",
    "obs_abbr": "hvo",
-   "sent_utc": "2026-12-17 18:49:49",
+   "sent_utc": "2026-12-18 19:33:28",
    "vnum": "332010",
    "volcano_name": "Kilauea"
   }
