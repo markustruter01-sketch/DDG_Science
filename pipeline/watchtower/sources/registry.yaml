@@ -368,7 +368,8 @@ sources:
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [download address and format, date precision per record]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026. National ArcGIS service sinacloud.isprambiente.it .../iffi/Progetto_IFFI_WMS_public/MapServer, layer 1 = 620,796 identification points, 1,000 per request; 'data' holds comma-separated dates, '--' marks unknown month or day.
     raw_redistribution: false
     urls:
       - https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/le-frane-1/iffi

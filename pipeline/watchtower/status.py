@@ -20,7 +20,7 @@ from watchtower.provenance import git_commit
 SCHEMA = 1
 
 
-LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "ngl_gps")
+LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "iffi", "ngl_gps")
 
 
 def counters(data_dir: Path) -> dict:
@@ -30,6 +30,13 @@ def counters(data_dir: Path) -> dict:
         g = pd.read_csv(f, usecols=["grade"])["grade"]
         labels += len(g)
         labels_a += int((g == "A").sum())
+    # Sources whose raw records may not be re-shared publish label counts in a summary instead.
+    for name in ("iffi_points.json",):
+        f = data_dir / "summaries" / name
+        if f.exists():
+            d = json.loads(f.read_text())
+            labels += d["labels"]
+            labels_a += d["labels_by_grade"]["A"]
     series = 0
     gps = data_dir / "summaries" / "ngl_gps_series_checks.csv"
     if gps.exists():

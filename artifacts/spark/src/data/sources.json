@@ -762,16 +762,10 @@
    "licence_class": "SHARE-ALIKE",
    "licence_note": "CC-BY-SA 4.0 per the national INSPIRE metadata record (read 18 Dec 2026); cite ISPRA and regions, idrogeo.isprambiente.it. Derived data must carry the same licence",
    "limits": [],
-   "loader_blockers": [
-    "open check: download address and format",
-    "open check: date precision per record"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "IFFI Italian landslide inventory",
-   "open_checks": [
-    "download address and format",
-    "date precision per record"
-   ],
+   "open_checks": [],
    "owner_terms": "",
    "provider": "ISPRA",
    "raw_redistribution": false,

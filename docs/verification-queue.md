@@ -18,9 +18,6 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: licence
 - **its_live** (ITS_LIVE glacier velocity)
   - open check: cube variable names and layout
-- **iffi** (IFFI Italian landslide inventory)
-  - open check: download address and format
-  - open check: date precision per record
 - **nasa_coolr** (NASA COOLR / Global Landslide Catalog)
   - licence class UNKNOWN and no owner decision recorded
   - open check: licence
@@ -123,6 +120,7 @@ VERIFIED, has a licence class, and has no open checks.
 ## Ready for a loader
 - ngl_gps
 - uglc
+- iffi
 - usgs_landslide_inventory
 - smithsonian_gvp
 - usgs_hans
