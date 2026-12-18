@@ -93,9 +93,12 @@ def read_product(g: dict, stations: list[tuple[str, float, float]]) -> dict:
                              "temporal_coherence": _r(v["temporal_coherence"][disp.HALF, disp.HALF]),
                              "solid_earth_tide_m": _r(v["corrections/solid_earth_tide"][disp.HALF, disp.HALF]),
                              "ref_row": ref_row, "ref_col": ref_col})
+    except Exception as e:  # an exception holding the open file cannot travel back to the parent process
+        raise RuntimeError(f"{type(e).__name__}: {e}") from None
     finally:
+        nbytes = bytes_fetched(f)  # read before close, which drops the cache
         f.close()
-    return {"name": g["name"], "frame": g["frame"], "meta": meta, "rows": rows, "bytes": bytes_fetched(f),
+    return {"name": g["name"], "frame": g["frame"], "meta": meta, "rows": rows, "bytes": nbytes,
             "seconds": time.time() - t0}
 
 
@@ -209,6 +212,8 @@ def load(out_dir: Path, search=cmr.search, reader=read_product, los_reader=read_
         fp["footprint"] = [[round(x, 4), round(y, 4)] for x, y in gs[0]["polygon"]]  # lon, lat outline, for maps
         if not stations:  # no checked GPS station in this frame yet: nothing to read
             continue
+        if not fp.get("geometry"):  # read once from a product's metadata
+            fp["geometry"] = reader(gs[-1], [])["meta"]
         tasks += [(g, stations) for g in gs if (g["ref"], g["sec"]) not in have]
     los_path = base / "los.csv"
     los = pd.read_csv(los_path, dtype={"sta": str}) if los_path.exists() else pd.DataFrame(columns=LOS_COLUMNS)
