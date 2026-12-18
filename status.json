@@ -1,16 +1,16 @@
 {
- "code_commit": "20cd9fb20e4f7f32434232fe0bd297e0870729b8",
+ "code_commit": "3887526116a10326cf9a2ae2e9c0f894803f2600",
  "counters": {
   "labels": 1002380,
   "labelsGradeA": 59354,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 1491,
+  "series": 1791,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T06:08:46.974493+00:00",
+ "generated_at": "2026-12-18T07:04:10.802815+00:00",
  "loads": [
   {
    "check_reviews": [],
@@ -80,16 +80,29 @@
    "source_id": "usgs_earthquakes"
   },
   {
+   "by_grade": {
+    "A": 170666,
+    "B": 85331,
+    "C": 25557,
+    "D": 778949
+   },
+   "datasets": 17,
+   "in_headline_count": false,
+   "ok": true,
+   "rows": 1060503,
+   "source_id": "uglc"
+  },
+  {
    "ok": true,
    "series_checked_this_run": 100,
    "source_id": "ngl_gps",
    "stations_catalogued": 23885,
-   "stations_failed_total": 1,
+   "stations_failed_total": 0,
    "stations_in_region": 1892,
-   "stations_passed_total": 497
+   "stations_passed_total": 597
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50236802479",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50244077018",
  "schema": 1
 }
