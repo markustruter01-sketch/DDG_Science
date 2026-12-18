@@ -1,15 +1,16 @@
 {
- "code_commit": "ba930a65ace5e20210fb239889e21f3b3f515854",
+ "code_commit": "2d4abbb2adb0789d4a4078429f163bb6a1dc30a9",
  "counters": {
-  "labels": 11109,
+  "labels": 1002380,
+  "labelsGradeA": 59354,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 897,
+  "series": 1194,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T05:09:45.108417+00:00",
+ "generated_at": "2026-12-18T06:01:20.017646+00:00",
  "loads": [
   {
    "check_reviews": [],
@@ -33,16 +34,39 @@
    "source_id": "usgs_hans"
   },
   {
+   "labels_out": 991271,
+   "ok": true,
+   "point_by_grade": {
+    "A": 19027,
+    "B": 15909,
+    "C": 84631,
+    "D": 191207
+   },
+   "point_east_of_greenwich": 0,
+   "point_labels_out": 310774,
+   "point_rows_in": 310774,
+   "polygon_by_grade": {
+    "A": 34549,
+    "B": 9462,
+    "C": 18743,
+    "D": 617743
+   },
+   "polygon_east_of_greenwich": 0,
+   "polygon_labels_out": 680497,
+   "polygon_rows_in": 680497,
+   "source_id": "usgs_landslide_inventory"
+  },
+  {
    "ok": true,
    "series_checked_this_run": 100,
    "source_id": "ngl_gps",
    "stations_catalogued": 23885,
-   "stations_failed_total": 0,
+   "stations_failed_total": 1,
    "stations_in_region": 1892,
-   "stations_passed_total": 299
+   "stations_passed_total": 398
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50229254516",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50236130399",
  "schema": 1
 }

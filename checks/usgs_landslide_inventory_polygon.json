@@ -1,0 +1,43 @@
+{
+ "columns": [
+  "fid",
+  "USGS_ID",
+  "Date_Min",
+  "Date_Max",
+  "Fatalities",
+  "Confidence",
+  "LS_Type",
+  "Inventory",
+  "Inv_URL",
+  "Info_Source",
+  "Notes",
+  "Lat_N",
+  "Lon_W"
+ ],
+ "date_max": null,
+ "date_min": null,
+ "duplicate_keys": 0,
+ "duplicate_rows": 0,
+ "encoding_problems": 0,
+ "failures": [],
+ "null_rates": {
+  "Confidence": 0.0,
+  "Date_Max": 0.9513399765171632,
+  "Date_Min": 0.9042346990508408,
+  "Fatalities": 0.9999764877729072,
+  "Info_Source": 0.10904970925661686,
+  "Inv_URL": 0.0,
+  "Inventory": 0.0,
+  "LS_Type": 0.2755030514462224,
+  "Lat_N": 0.0,
+  "Lon_W": 0.0,
+  "Notes": 0.0,
+  "USGS_ID": 0.0,
+  "fid": 0.0
+ },
+ "passed": true,
+ "reviews": [],
+ "rows": 680497,
+ "source_id": "usgs_landslide_inventory",
+ "type_problems": {}
+}
