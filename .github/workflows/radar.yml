@@ -1,0 +1,48 @@
+# Radar: reads small windows of NASA OPERA DISP-S1 files at checked GPS stations, then publishes
+# the values to the public `data` branch. Uses the EARTHDATA_TOKEN secret only to get NASA's
+# short-lived storage links. Each run reads what is new and stops starting files after 40 minutes.
+name: Radar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 21 * * *"   # 07:37 Brisbane time, daily, after the main pipeline
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - name: Run radar loader
+        id: run
+        continue-on-error: true
+        run: watchtower run data opera_disp_s1
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data
+      - name: Fail the run if the loader failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

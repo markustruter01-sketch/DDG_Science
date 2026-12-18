@@ -23,6 +23,8 @@ SCHEMA = 1
 # Daily loaders. Slow, weekly sources run in their own workflow (see .github/workflows/weekly.yml).
 LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "ngl_gps")
 WEEKLY = ("iffi",)
+# Radar reads remote NASA files with a token; its own workflow (see .github/workflows/radar.yml).
+RADAR = ("opera_disp_s1",)
 
 
 def counters(data_dir: Path) -> dict:
@@ -39,11 +41,13 @@ def counters(data_dir: Path) -> dict:
             d = json.loads(f.read_text())
             labels += d["labels"]
             labels_a += d["labels_by_grade"]["A"]
-    series = 0
+    gps_series = radar_series = 0
     gps = data_dir / "summaries" / "ngl_gps_series_checks.csv"
     if gps.exists():
-        series = 3 * int(pd.read_csv(gps)["passed"].astype(bool).sum())  # east, north, up per station
-    return {"series": series, "labels": labels, "labelsGradeA": labels_a, "suitesEvent": 0, "suitesQuiet": 0,
+        gps_series = 3 * int(pd.read_csv(gps)["passed"].astype(bool).sum())  # east, north, up per station
+    for f in sorted((data_dir / "radar" / "opera_disp_s1").glob("F*.csv.gz")):
+        radar_series += pd.read_csv(f, usecols=["sta"])["sta"].nunique()  # one line-of-sight series per station per frame
+    return {"series": gps_series + radar_series, "seriesGps": gps_series, "seriesRadar": radar_series, "labels": labels, "labelsGradeA": labels_a, "suitesEvent": 0, "suitesQuiet": 0,
             "suitesSynthetic": 0, "ledgerEntries": 0, "ledgerStartedAt": None}
 
 

@@ -128,19 +128,14 @@
    "id": "opera_disp_s1",
    "label": "VERIFIED",
    "licence_class": "ATTRIBUTION",
-   "licence_note": "CC BY 4.0",
+   "licence_note": "CC BY 4.0 (read on the AWS open data page, 19 Dec 2026); contains modified Copernicus Sentinel data",
    "limits": [],
-   "loader_blockers": [
-    "open check: exact file layout and variable names"
-   ],
+   "loader_blockers": [],
    "login_secrets": [
-    "EARTHDATA_USERNAME",
-    "EARTHDATA_PASSWORD"
+    "EARTHDATA_TOKEN"
    ],
    "name": "OPERA DISP-S1",
-   "open_checks": [
-    "exact file layout and variable names"
-   ],
+   "open_checks": [],
    "owner_terms": "",
    "provider": "NASA JPL",
    "raw_redistribution": true,
@@ -149,7 +144,8 @@
    "tier": "T1",
    "urls": [
     "https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/",
-    "https://registry.opendata.aws/nasa-operal3disp-s1v1/"
+    "https://registry.opendata.aws/nasa-operal3disp-s1v1/",
+    "https://doi.org/10.5067/SNWG/OPL3DISPS1-V1"
    ],
    "uses": [
     "suites",
