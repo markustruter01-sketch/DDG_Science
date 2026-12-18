@@ -14,11 +14,13 @@ items = umm["items"]
 frames = {}
 for it in items:
     name = it["umm"]["GranuleUR"]
-    frames.setdefault(name.split("_")[3], []).append(it)
+    frames.setdefault(name.split("_")[4], []).append(it)
 print("granules at point:", len(items), "| frames:", {k: len(v) for k, v in frames.items()})
 it = items[0]["umm"]
 print("example name:", it["GranuleUR"])
-urls = [u["URL"] for u in it["RelatedUrls"] if u["URL"].startswith("https") and u["URL"].endswith(".nc")]
+all_nc = [u["URL"] for u in it["RelatedUrls"] if u["URL"].startswith("https") and u["URL"].endswith(".nc")]
+print("all https .nc urls:", all_nc)
+urls = [u for u in all_nc if "earthdatacloud.nasa.gov" in u]
 print("data urls:", urls[:2])
 print("other related types:", sorted({(u.get("Type"), u["URL"].rsplit(".", 1)[-1]) for u in it["RelatedUrls"]}))
 fs = https_fs()
