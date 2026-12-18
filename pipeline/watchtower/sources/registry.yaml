@@ -342,12 +342,13 @@ sources:
     span: about 1700-2023
     access: Open
     login_secrets: []
-    licence_class: UNKNOWN
-    licence_note: Open; exact terms to read
+    licence_class: NON-COMMERCIAL
+    licence_note: CC BY-NC 4.0 per the data paper (read 18 Dec 2026); cite the Zenodo DOI 10.5281/zenodo.18643456. Extra only, never core (handoff D18)
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [licence]
+    open_checks: [file names and sizes on Zenodo]
+    raw_redistribution: false
     urls:
       - https://essd.copernicus.org/articles/18/4697/2026/
 
@@ -362,11 +363,12 @@ sources:
     access: IdroGEO platform; open data; REST services
     login_secrets: []
     licence_class: SHARE-ALIKE
-    licence_note: CC-BY-SA
+    licence_note: CC-BY-SA 4.0 per the national INSPIRE metadata record (read 18 Dec 2026); cite ISPRA and regions, idrogeo.isprambiente.it. Derived data must carry the same licence
     tier: T1
     uses: [labels]
     label: VERIFIED
-    open_checks: [date precision per record]
+    open_checks: [download address and format, date precision per record]
+    raw_redistribution: false
     urls:
       - https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/le-frane-1/iffi
 
@@ -481,7 +483,7 @@ sources:
     access: Public web app and PDF bulletins (Portuguese)
     login_secrets: []
     licence_class: ATTRIBUTION
-    licence_note: Reuse allowed with source cited (per bulletin)
+    licence_note: Reproduction of data allowed with the source cited (ANM bulletins, read 18 Dec 2026)
     tier: T1
     uses: [labels]
     label: VERIFIED

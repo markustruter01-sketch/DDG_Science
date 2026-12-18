@@ -35,6 +35,11 @@ PROBES: dict[str, list[str]] = {
         "https://its-live-data.s3.amazonaws.com/datacubes/catalog_v02.json",
         "https://stac.itslive.cloud/collections",
     ],
+    "uglc": ["https://zenodo.org/api/records/18643456"],
+    "iffi": ["https://idrogeo.isprambiente.it/app/page/open-data",
+             "https://idrogeo.isprambiente.it/api/iffi/opendata"],
+    "brazil_anm_sigbm": ["https://app.anm.gov.br/SIGBM/Publico",
+                         "https://app.anm.gov.br/SIGBM/Publico/ClassificacaoNacionalDaBarragem"],
     "usgs_landslide_inventory": [
         "zip:https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__24%2F9f%2Fae%2F249fae3baf51aaf4c1bc9e02a6d69ac6ff276ffd",
         "https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__7b%2F29%2F8d%2F7b298dfa6147a7733f90ebb4162229b3d38f873a",

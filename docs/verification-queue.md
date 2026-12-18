@@ -19,9 +19,9 @@ VERIFIED, has a licence class, and has no open checks.
 - **its_live** (ITS_LIVE glacier velocity)
   - open check: cube variable names and layout
 - **uglc** (Unified Global Landslide Catalogue (UGLC))
-  - licence class UNKNOWN and no owner decision recorded
-  - open check: licence
+  - open check: file names and sizes on Zenodo
 - **iffi** (IFFI Italian landslide inventory)
+  - open check: download address and format
   - open check: date precision per record
 - **nasa_coolr** (NASA COOLR / Global Landslide Catalog)
   - licence class UNKNOWN and no owner decision recorded
