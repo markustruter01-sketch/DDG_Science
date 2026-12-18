@@ -322,14 +322,10 @@
    "licence_class": "UNKNOWN",
    "licence_note": "No licence stated on the site (home, about and acknowledgements pages read 18 Dec 2026). Citation of Blewitt et al. 2018 requested, plus each station's own data citation",
    "limits": [],
-   "loader_blockers": [
-    "open check: IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)"
-   ],
+   "loader_blockers": [],
    "login_secrets": [],
    "name": "Nevada Geodetic Laboratory GPS",
-   "open_checks": [
-    "IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)"
-   ],
+   "open_checks": [],
    "owner_terms": "Owner decision 18 Dec 2026: use for analysis; cite Blewitt et al. 2018 and each station's own citation; never re-share raw series (publish counts and summaries only).",
    "provider": "University of Nevada, Reno",
    "raw_redistribution": false,

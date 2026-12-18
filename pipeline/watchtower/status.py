@@ -18,7 +18,7 @@ from watchtower.provenance import git_commit
 SCHEMA = 1
 
 
-LOADERS = ("smithsonian_gvp", "usgs_hans")
+LOADERS = ("smithsonian_gvp", "usgs_hans", "ngl_gps")
 
 
 def counters(data_dir: Path) -> dict:
@@ -27,7 +27,12 @@ def counters(data_dir: Path) -> dict:
     for f in sorted((data_dir / "labels").glob("*.csv")):
         with f.open() as fh:
             labels += max(sum(1 for _ in fh) - 1, 0)
-    return {"series": 0, "labels": labels, "suitesEvent": 0, "suitesQuiet": 0,
+    series = 0
+    gps = data_dir / "summaries" / "ngl_gps_series_checks.csv"
+    if gps.exists():
+        import pandas as pd
+        series = 3 * int(pd.read_csv(gps)["passed"].astype(bool).sum())  # east, north, up per station
+    return {"series": series, "labels": labels, "suitesEvent": 0, "suitesQuiet": 0,
             "suitesSynthetic": 0, "ledgerEntries": 0, "ledgerStartedAt": None}
 
 

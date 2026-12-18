@@ -18,8 +18,6 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: licence
 - **its_live** (ITS_LIVE glacier velocity)
   - open check: cube variable names and layout
-- **ngl_gps** (Nevada Geodetic Laboratory GPS)
-  - open check: IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)
 - **uglc** (Unified Global Landslide Catalogue (UGLC))
   - licence class UNKNOWN and no owner decision recorded
   - open check: licence
@@ -131,6 +129,7 @@ VERIFIED, has a licence class, and has no open checks.
   - open check: GACOS existence and terms
 
 ## Ready for a loader
+- ngl_gps
 - smithsonian_gvp
 - usgs_hans
 - open_meteo

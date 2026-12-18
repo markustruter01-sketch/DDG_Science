@@ -135,7 +135,8 @@ sources:
     tier: T1
     uses: [crosscheck, suites]
     label: VERIFIED
-    open_checks: [IGS20 file paths and station list (IGS14 paths are legacy; last IGS14 finals Aug 2024)]
+    open_checks: []
+    probe_note: Probed 18 Dec 2026. Station list NGLStationPages/DataHoldings.txt; daily series gps_timeseries/IGS20/tenv3/IGS20/<STA>.tenv3 with one header line (IGS14 paths are legacy).
     owner_terms: "Owner decision 18 Dec 2026: use for analysis; cite Blewitt et al. 2018 and each station's own citation; never re-share raw series (publish counts and summaries only)."
     raw_redistribution: false
     urls:
