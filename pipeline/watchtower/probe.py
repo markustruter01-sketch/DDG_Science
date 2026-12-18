@@ -11,7 +11,7 @@ import urllib.request
 
 from watchtower.sources import registry
 
-MAX_BYTES = 6000
+MAX_BYTES = 9000
 
 # One or two small requests per source. Kept beside the probe, not in the registry,
 # because these are throwaway sample requests, not the loader's access method.
@@ -34,9 +34,13 @@ PROBES: dict[str, list[str]] = {
         "https://stac.itslive.cloud/collections",
     ],
     "ngl_gps": [
-        "https://geodesy.unr.edu/gps_timeseries/readmes/README_tenv3.txt",
-        "https://geodesy.unr.edu/gps_timeseries/tenv3/IGS14/P311.tenv3",
+        "https://geodesy.unr.edu/gps/ngl.acn.IGS20.txt",
+        "https://geodesy.unr.edu/NGLStationPages/DataHoldings.txt",
+        "https://geodesy.unr.edu/NGLStationPages/llh.out",
+        "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/P311.tenv3",
+        "https://geodesy.unr.edu/gps_timeseries/tenv3/IGS20/P311.tenv3",
     ],
+}
 }
 
 
