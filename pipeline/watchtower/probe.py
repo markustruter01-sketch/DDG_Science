@@ -52,8 +52,12 @@ PROBES: dict[str, list[str]] = {
 def _auth_check(url: str) -> None:
     """Fetch the first bytes of one data file with the Earthdata token, to prove the token works."""
     import os
-    token = os.environ.get("EARTHDATA_TOKEN")
+    from watchtower.fetch import clean_token, token_shape
+    raw = os.environ.get("EARTHDATA_TOKEN")
+    token = clean_token(raw)
     print(f"\n=== token check :: {url}")
+    print("token as stored:", token_shape(raw), "| after cleaning:", token_shape(token),
+          "| cleaning changed it" if raw and token != raw else "| no cleaning needed")
     if not token:
         print("EARTHDATA_TOKEN is not set in this run")
         return

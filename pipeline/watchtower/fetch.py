@@ -37,3 +37,20 @@ def earthdata_opener(token: str) -> urllib.request.OpenerDirector:
         https_request = http_request
 
     return urllib.request.build_opener(_Auth(), _DropAuthOnHostChange())
+
+
+def clean_token(raw: str | None) -> str | None:
+    """Tolerate the usual paste slips: spaces, line breaks, quotes, or a leading 'Bearer'."""
+    if not raw:
+        return None
+    t = raw.strip().strip('"').strip("'").strip()
+    if t.lower().startswith("bearer "):
+        t = t[7:].strip()
+    return t or None
+
+
+def token_shape(t: str | None) -> str:
+    """Describe a token without revealing it (Earthdata tokens are JWTs: three dot-separated parts)."""
+    if not t:
+        return "missing"
+    return f"length {len(t)}, {t.count('.') + 1} parts, {'looks like a JWT' if t.startswith('eyJ') and t.count('.') == 2 else 'NOT JWT-shaped'}"
