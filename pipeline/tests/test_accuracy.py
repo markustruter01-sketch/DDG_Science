@@ -74,3 +74,10 @@ def test_registrations_are_locked_and_unedited():
     assert ids == ["p2-radar-gps-2017-2020", "p2-radar-gps-2022-2026"]
     for i in ids:
         assert registry.load(A.REG_DIR, i)["result"] is None
+
+
+def test_index_lists_locked_checks_and_waiting_state(tmp_path):
+    out = A.run_registered(tmp_path, gps)
+    idx = json.loads((tmp_path / "results" / "index.json").read_text())
+    assert idx["variants_registered"] == 2 and [c["status"] for c in idx["checks"]] == ["waiting", "waiting"]
+    assert idx["checks"][0]["waiting_for"] == "no radar data yet" and len(out) == 2

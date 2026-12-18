@@ -178,4 +178,30 @@ def run_registered(data_dir: Path, gps_fetch, reg_dir: Path = REG_DIR, code_comm
         pd.DataFrame(res["stations"]).to_csv(res_path.with_suffix(".stations.csv"), index=False)
         pd.DataFrame(res["pair_rows"]).to_csv(res_path.with_suffix(".pairs.csv"), index=False)
         out.append({"id": spec["id"], "status": "result recorded", "verdict": res["verdict"], "pooled": res["pooled"]})
+    write_index(data_dir, reg_dir, out)
     return out
+
+
+def write_index(data_dir: Path, reg_dir: Path, statuses: list[dict]) -> None:
+    """results/index.json: what was locked, when, and where each check stands. No timestamp of its own:
+    the data branch commit that changed it is the record of when."""
+    by_id = {s["id"]: s for s in statuses}
+    checks = []
+    for p in sorted(reg_dir.glob("*.json")):
+        reg = experiments.load(reg_dir, p.stem)
+        spec = reg["spec"]
+        if spec["idea"] != IDEA:
+            continue
+        res_path = data_dir / "results" / f"{spec['id']}.json"
+        done = json.loads(res_path.read_text()) if res_path.exists() else None
+        st = by_id.get(spec["id"], {})
+        checks.append({"id": spec["id"], "window": spec["thresholds"]["window"], "frames": spec["frames"],
+                       "primary_measure": spec["primary_measure"], "pass_bar": spec["pass_bar"],
+                       "locked_at": reg["locked_at"], "spec_hash": reg["spec_hash"],
+                       "registration_url": f"https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/{p.name}",
+                       "status": "done" if done else st.get("status", "waiting"), "waiting_for": st.get("detail"),
+                       "verdict": done["verdict"] if done else None, "pooled": done["pooled"] if done else None})
+    out = data_dir / "results" / "index.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"idea": IDEA, "variants_registered": experiments.variant_count(reg_dir, IDEA),
+                               "checks": checks}, indent=1, sort_keys=True) + "\n")
