@@ -24,13 +24,14 @@ export default function Overview() {
     <main className="home">
       <Globe />
       <section className="home-panel glass-photo" aria-label="Headline figures">
-        <p className="label">Phase 1 · Collecting the data</p>
+        <p className="label">Phase 2 · Checking the radar against GPS</p>
         <h1>Watching slow ground hazards from space, and keeping score in the open.</h1>
-        <p className="note">Data is being loaded and checked. No detector has been tested yet, so there are no results.</p>
+        <p className="note">Data is loaded and checked, and NASA radar is being compared with GPS on the ground. No detector has been tested yet, so there are no detection results.</p>
         <div className="figures">
           <Figure label="Sources catalogued" value={sources.length} note={`Source registry, read ${registryVersion}`} />
           <Figure label="Sources cleared to load" value={cleared.length} note="Licence and details read at the source" />
-          <Figure label="Signal series" value={c?.series} note={fromPipeline} />
+          <Figure label="Signal series" value={c?.series}
+            note={c?.seriesGps != null ? `${(c.seriesGps ?? 0).toLocaleString('en-AU')} GPS (east, north, up), ${(c.seriesRadar ?? 0).toLocaleString('en-AU')} radar line-of-sight` : fromPipeline} />
           <Figure label="Event labels" value={c?.labels} note={c ? 'All grades. Every label keeps its source and date precision.' : fromPipeline} />
           <Figure label="Grade A labels" value={c?.labelsGradeA} note={c ? 'Confirmed, dated to the day. Only these count in headline results.' : fromPipeline} />
           <Figure label="Real-event suites" value={c?.suitesEvent} note={fromPipeline} />

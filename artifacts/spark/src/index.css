@@ -81,3 +81,58 @@ ul { margin: 0; padding-left: 18px; }
 /* Dusk runs the full width of the window, not just the text column. */
 .page.dusk::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 body { overflow-x: hidden; }
+
+/* Movement and Accuracy */
+.page.wide { max-width: 1280px; }
+.ice { color: var(--ng-ice); font-weight: 500; }
+.violet { color: var(--ng-violet); font-weight: 500; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--ng-edge); background: var(--ng-glass-plain); color: var(--ng-text-2); font: 500 13px var(--ng-sans); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.chip[aria-selected='true'] { background: var(--ng-edge); color: var(--ng-text); }
+.movement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; }
+.movement .panel { margin-top: 16px; }
+.region-map, .chart { width: 100%; height: auto; display: block; }
+.chart.square { max-width: 460px; }
+.grid { stroke: var(--ng-hairline); stroke-width: 1; }
+.axis-zero { stroke: var(--ng-edge); stroke-width: 1.2; }
+.tick, .map-label { font: 10.5px var(--ng-mono); fill: var(--ng-text-3); }
+.map-label { fill: var(--ng-text); }
+.cursor { stroke: var(--ng-text-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.footprint { fill: none; stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.45; }
+.footprint.asc { stroke: var(--ng-ice); }
+.footprint.desc { stroke: var(--ng-violet); }
+.footprint.active { stroke-dasharray: none; opacity: 0.9; stroke-width: 1.5; }
+.station { cursor: pointer; }
+.station circle { transition: r var(--ng-dur-quick) var(--ng-ease-out), fill-opacity var(--ng-dur-quick) var(--ng-ease-out); }
+.scrubber { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.scrubber input[type='range'] { flex: 1; min-height: 44px; accent-color: var(--ng-ice); }
+.btn.small { margin: 0; min-width: 72px; justify-content: center; background: var(--ng-glass-plain); cursor: pointer; font-family: var(--ng-sans); }
+.field { display: grid; gap: 4px; }
+.field select { min-height: 44px; min-width: 140px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ng-edge); background: var(--ng-graphite); color: var(--ng-text); font: 13.5px var(--ng-sans); }
+.row.tight { border-top: none; padding-top: 0; justify-content: flex-start; margin-bottom: 8px; }
+.row.top { align-items: flex-start; border-top: none; padding-top: 0; }
+.figures.three { grid-template-columns: repeat(3, 1fr); }
+.figures.four { grid-template-columns: repeat(4, 1fr); }
+.progress-list { display: grid; gap: 10px; margin-top: 6px; }
+.progress-row { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr minmax(260px, 1.6fr); gap: 12px; align-items: center; }
+.meter { height: 6px; border-radius: 3px; background: var(--ng-hairline); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--ng-ice); transition: width var(--ng-dur-slow) var(--ng-ease-out); }
+.two-up { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; margin-top: 12px; }
+.band { fill: var(--ng-ice); fill-opacity: 0.08; }
+.one-to-one { stroke: var(--ng-text-2); stroke-width: 1; }
+.pt { fill: var(--ng-text); fill-opacity: 0.85; }
+.pt-out { fill: var(--ng-amber); }
+.bar { fill: var(--ng-ice); fill-opacity: 0.75; }
+.bar-out { fill: var(--ng-amber); }
+.table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+.table th { text-align: left; font: 11px var(--ng-mono); text-transform: uppercase; letter-spacing: 1px; color: var(--ng-text-3); font-weight: 400; padding: 6px 8px 6px 0; }
+.table td { border-top: 1px solid var(--ng-hairline); padding: 7px 8px 7px 0; color: var(--ng-text-2); }
+@media (max-width: 959px) {
+  .movement, .two-up { grid-template-columns: 1fr; }
+  .progress-row { grid-template-columns: 1fr; gap: 4px; }
+  .figures.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 759px) {
+  .nav a { font-size: 11px; padding: 0 2px; }
+  .figures.three { grid-template-columns: 1fr 1fr; }
+}

@@ -206,6 +206,7 @@ def load(out_dir: Path, search=cmr.search, reader=read_product, los_reader=read_
         have = set(zip(tables[frame].reference, tables[frame].secondary))
         stations = [tuple(s) for s in fp["stations"]]
         fp["products_listed"] = len(gs)
+        fp["footprint"] = [[round(x, 4), round(y, 4)] for x, y in gs[0]["polygon"]]  # lon, lat outline, for maps
         if not stations:  # no checked GPS station in this frame yet: nothing to read
             continue
         tasks += [(g, stations) for g in gs if (g["ref"], g["sec"]) not in have]

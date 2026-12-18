@@ -3,9 +3,13 @@ import Overview from './pages/Overview';
 import Sources from './pages/Sources';
 import Scoreboard from './pages/Scoreboard';
 import Ledger from './pages/Ledger';
+import Movement from './pages/Movement';
+import Accuracy from './pages/Accuracy';
 
 const PAGES = [
   { href: '/', label: 'Overview' },
+  { href: '/movement', label: 'Movement' },
+  { href: '/accuracy', label: 'Accuracy' },
   { href: '/sources', label: 'Sources' },
   { href: '/scoreboard', label: 'Scoreboard' },
   { href: '/ledger', label: 'Ledger' },
@@ -48,6 +52,8 @@ export default function App() {
       <Nav />
       <Switch>
         <Route path="/" component={Overview} />
+        <Route path="/movement" component={Movement} />
+        <Route path="/accuracy" component={Accuracy} />
         <Route path="/sources" component={Sources} />
         <Route path="/scoreboard" component={Scoreboard} />
         <Route path="/ledger" component={Ledger} />

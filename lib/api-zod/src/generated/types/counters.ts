@@ -8,6 +8,10 @@
 
 export interface Counters {
   series: number;
+  /** GPS series (east, north, up per checked station) */
+  seriesGps?: number;
+  /** Radar line-of-sight series (one per station per radar frame) */
+  seriesRadar?: number;
   labels: number;
   labelsGradeA: number;
   suitesEvent: number;

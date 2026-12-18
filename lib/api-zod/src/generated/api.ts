@@ -30,6 +30,8 @@ export const GetStatusResponse = zod.object({
 }),zod.null()]),
   "counters": zod.union([zod.object({
   "series": zod.int(),
+  "seriesGps": zod.int().optional().describe('GPS series (east, north, up per checked station)'),
+  "seriesRadar": zod.int().optional().describe('Radar line-of-sight series (one per station per radar frame)'),
   "labels": zod.int(),
   "labelsGradeA": zod.int(),
   "suitesEvent": zod.int(),

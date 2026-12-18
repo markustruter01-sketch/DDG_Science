@@ -73,6 +73,12 @@ components:
       properties:
         series:
           type: integer
+        seriesGps:
+          type: integer
+          description: GPS series (east, north, up per checked station)
+        seriesRadar:
+          type: integer
+          description: Radar line-of-sight series (one per station per radar frame)
         labels:
           type: integer
         labelsGradeA:
