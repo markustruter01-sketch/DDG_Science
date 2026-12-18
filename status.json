@@ -1,17 +1,33 @@
 {
- "code_commit": "6429182adb6190ed82785c1b6f8e112941a1b884",
+ "code_commit": "0de05b5a18b8acd99ef5141318686068d1c6195b",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
   "ledgerEntries": 0,
   "ledgerStartedAt": null,
-  "series": 2091,
+  "series": 2185,
+  "seriesGps": 2091,
+  "seriesRadar": 94,
   "suitesEvent": 0,
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T21:08:42.130379+00:00",
+ "generated_at": "2026-12-18T22:18:58.852750+00:00",
  "loads": [
+  {
+   "failures_sample": [
+    "OPERA_L3_DISP-S1_IW_F16942_VV_20180516T014959Z_20190306T015046Z_v1.0_20250618T172504Z: TypeError: cannot pickle 'BufferedReader' instances"
+   ],
+   "frames": 4,
+   "megabytes_fetched": 0.0,
+   "minutes": 40.6,
+   "ok": true,
+   "products_failed_this_run": 1,
+   "products_left": 4,
+   "products_listed": 1252,
+   "products_read_this_run": 1247,
+   "source_id": "opera_disp_s1"
+  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -117,6 +133,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50388148868",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50393653881",
  "schema": 1
 }
