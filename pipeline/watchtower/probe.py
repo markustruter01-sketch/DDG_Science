@@ -13,7 +13,7 @@ import urllib.request
 
 from watchtower.sources import registry
 
-MAX_BYTES = 12000
+MAX_BYTES = 20000
 
 # One or two small requests per source. Kept beside the probe, not in the registry,
 # because these are throwaway sample requests, not the loader's access method.
@@ -36,8 +36,7 @@ PROBES: dict[str, list[str]] = {
         "https://stac.itslive.cloud/collections",
     ],
     "usgs_landslide_inventory": [
-        "https://doi.org/10.5066/P14AJF8I",
-        "https://www.sciencebase.gov/catalog/items?q=US_Landslide_v3&format=json&fields=title,files,id",
+        "https://www.sciencebase.gov/catalog/item/671eef1fd34ed0f827ea9f12?format=json&fields=title,files,dates",
     ],
     "opera_disp_s1": [
         "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=1",
