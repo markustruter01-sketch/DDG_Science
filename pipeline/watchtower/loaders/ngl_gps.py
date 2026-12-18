@@ -89,7 +89,7 @@ def load(out_dir: Path, fetch=get) -> dict:
 
     summ_path = out_dir / "summaries" / f"{SOURCE_ID}_series_checks.csv"
     done = pd.read_csv(summ_path, dtype={"sta": str}) if summ_path.exists() else pd.DataFrame()
-    seen = set(done["sta"]) if len(done) else set()
+    seen = set(done.loc[done["passed"].astype(bool), "sta"]) if len(done) else set()  # failures are retried
     todo = in_region(stations)
     todo = todo[~todo.sta.isin(seen)].sort_values("num_solutions", ascending=False).head(MAX_SERIES_PER_RUN)
 
@@ -109,8 +109,8 @@ def load(out_dir: Path, fetch=get) -> dict:
             rows.append({"sta": sta, "region": REGION["name"], "passed": False, "problem": f"{type(e).__name__}: {e}"})
     new = pd.DataFrame(rows)
     summ_path.parent.mkdir(parents=True, exist_ok=True)
-    pd.concat([done, new]).to_csv(summ_path, index=False)
-    total = pd.concat([done, new])
+    total = pd.concat([done, new]).drop_duplicates("sta", keep="last").sort_values("sta")
+    total.to_csv(summ_path, index=False)
     return {"source_id": SOURCE_ID, "stations_catalogued": len(stations),
             "stations_in_region": len(in_region(stations)), "series_checked_this_run": len(new),
             "stations_passed_total": int(total["passed"].sum()) if len(total) else 0,

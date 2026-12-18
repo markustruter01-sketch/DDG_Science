@@ -126,7 +126,7 @@ sources:
     role: series
     hazards: [landslide, volcano, subsidence]
     gives: Daily position series per GPS station
-    coverage: Global; 17,000 to 19,000+ stations (sources disagree)
+    coverage: Global; 23,885 stations in the lab's station list (counted by our loader, 18 Dec 2026)
     span: varies by station
     access: Free; direct file per station, e.g. gps_timeseries/tenv3/IGS14/<station>.tenv3 (portal page; IGS20 also exists)
     login_secrets: []

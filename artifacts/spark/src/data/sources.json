@@ -310,7 +310,7 @@
   },
   {
    "access": "Free; direct file per station, e.g. gps_timeseries/tenv3/IGS14/<station>.tenv3 (portal page; IGS20 also exists)",
-   "coverage": "Global; 17,000 to 19,000+ stations (sources disagree)",
+   "coverage": "Global; 23,885 stations in the lab's station list (counted by our loader, 18 Dec 2026)",
    "gives": "Daily position series per GPS station",
    "hazards": [
     "landslide",

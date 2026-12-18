@@ -39,4 +39,5 @@ def test_load_publishes_summaries_not_values(tmp_path, monkeypatch):
     assert "up" not in summ.columns and "east" not in summ.columns  # no raw values published
     assert counters(tmp_path)["series"] == 3
     again = ngl_gps.load(tmp_path, fetch=lambda url: fake[url] if url in fake else (_ for _ in ()).throw(OSError("404")))
-    assert again["series_checked_this_run"] == 0                      # done stations are not re-fetched
+    assert again["series_checked_this_run"] == 1                      # passed stations skipped; the failure is retried
+    assert len(pd.read_csv(tmp_path / "summaries" / "ngl_gps_series_checks.csv")) == 2  # one row per station
