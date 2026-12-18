@@ -505,7 +505,7 @@ sources:
     uses: [context]
     label: VERIFIED
     open_checks: []
-    probe_note: Probed 18 Dec 2026 (CSV, header row). Loaded one year per query to stay under the 20,000-event cap.
+    probe_note: Probed 18 Dec 2026 (CSV, header row). Loaded one year per query to stay under the 20,000-event cap. Rate-limit figure not read; the daily run makes one query per year since 2014.
     limits:
       - {amount: 20000, unit: events, per: query}
     urls:
