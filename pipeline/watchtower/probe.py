@@ -36,7 +36,8 @@ PROBES: dict[str, list[str]] = {
         "https://stac.itslive.cloud/collections",
     ],
     "usgs_landslide_inventory": [
-        "https://www.sciencebase.gov/catalog/item/671eef1fd34ed0f827ea9f12?format=json&fields=title,files,dates",
+        "zip:https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__24%2F9f%2Fae%2F249fae3baf51aaf4c1bc9e02a6d69ac6ff276ffd",
+        "https://www.sciencebase.gov/catalog/file/get/671eef1fd34ed0f827ea9f12?f=__disk__7b%2F29%2F8d%2F7b298dfa6147a7733f90ebb4162229b3d38f873a",
     ],
     "opera_disp_s1": [
         "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=OPERA_L3_DISP-S1_V1&bounding_box=-124.5,32.5,-114,42&page_size=1",
@@ -87,11 +88,32 @@ def _auth_check(url: str) -> None:
             print(label, "FAILED:", type(e).__name__, e)
 
 
+def _zip_peek(url: str) -> None:
+    """List a zip's members and the first lines of each text table, without keeping the file."""
+    import io
+    import zipfile
+    print(f"\n=== zip :: {url}")
+    try:
+        from watchtower.fetch import get
+        z = zipfile.ZipFile(io.BytesIO(get(url, timeout=300)))
+        for info in z.infolist():
+            print("member", info.filename, info.file_size)
+            if info.filename.lower().endswith((".csv", ".txt")):
+                with z.open(info) as f:
+                    for _ in range(3):
+                        print("   ", f.readline()[:600].decode("utf-8", errors="replace").rstrip())
+    except Exception as e:
+        print("FAILED:", type(e).__name__, e)
+
+
 def probe(source_id: str) -> None:
     sources, _ = registry.load()
     if source_id not in sources:
         raise SystemExit(f"{source_id} is not in the registry")
     for url in PROBES[source_id]:
+        if url.startswith("zip:"):
+            _zip_peek(url[4:])
+            continue
         print(f"\n=== {source_id} :: {url}")
         req = urllib.request.Request(url, headers={"User-Agent": "DDG-Science-probe/0.0 (github.com/markustruter01-sketch/DDG_Science)"})
         try:
