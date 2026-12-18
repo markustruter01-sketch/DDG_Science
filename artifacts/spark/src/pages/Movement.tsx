@@ -41,8 +41,21 @@ export default function Movement() {
   const [playing, setPlaying] = useState(false);
   const names = fr ? Object.keys(fr.stations).sort() : [];
   const [sel, setSel] = useState<string>();
-  const [cmp, setCmp] = useState<string>('');
+  const [cmpChoice, setCmp] = useState<string | null>(null); // null = default: the nearest other station
   const a = sel && fr?.stations[sel] ? sel : names[0];
+  const nearest = useMemo(() => {
+    if (!fr || !a) return '';
+    const p = fr.stations[a];
+    const k = Math.cos((p.lat * Math.PI) / 180);
+    let best = '', d0 = Infinity;
+    for (const n of names) {
+      if (n === a) continue;
+      const q = fr.stations[n], d = ((q.lon - p.lon) * k) ** 2 + (q.lat - p.lat) ** 2;
+      if (d < d0) { d0 = d; best = n; }
+    }
+    return best;
+  }, [fr, a, names.join()]);
+  const cmp = cmpChoice ?? nearest;
 
   useEffect(() => {
     if (!playing) return;
@@ -98,7 +111,7 @@ export default function Movement() {
           <div className="chips" role="tablist" aria-label="Radar frame">
             {ids.map((id) => (
               <button key={id} role="tab" aria-selected={id === fid} className="chip"
-                onClick={() => { setFrameId(id); setIdx(null); setCmp(''); setPlaying(false); }}>
+                onClick={() => { setFrameId(id); setIdx(null); setCmp(null); setPlaying(false); }}>
                 {frameName(id, frames[id].geometry)} <span className="mono">F{id}</span>
               </button>
             ))}
@@ -106,7 +119,7 @@ export default function Movement() {
           <div className="movement">
             <section className="panel map-panel">
               <RegionMap frames={mapFrames} stations={mapStations} scale={scale} selected={a} compare={cmp || undefined}
-                onSelect={(s) => setSel(s)} />
+                onSelect={(s) => { setSel(s); setCmp(null); }} />
               <div className="scrubber">
                 <button className="btn small" onClick={() => { if (at >= dates.length - 1) setIdx(0); setPlaying((p) => !p); }}
                   aria-label={playing ? 'Pause' : 'Play through time'}>{playing ? 'Pause' : 'Play'}</button>
@@ -120,10 +133,10 @@ export default function Movement() {
               <div className="row tight">
                 <label className="field">
                   <span className="label">Station</span>
-                  <select value={a} onChange={(e) => setSel(e.target.value)}>{names.map((n) => <option key={n}>{n}</option>)}</select>
+                  <select value={a} onChange={(e) => { setSel(e.target.value); setCmp(null); }}>{names.map((n) => <option key={n}>{n}</option>)}</select>
                 </label>
                 <label className="field">
-                  <span className="label">Minus station</span>
+                  <span className="label">Minus station (nearest by default)</span>
                   <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
                     <option value="">None</option>
                     {names.filter((n) => n !== a).map((n) => <option key={n}>{n}</option>)}
