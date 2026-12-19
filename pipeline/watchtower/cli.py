@@ -75,9 +75,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "lab":
-        from watchtower.lab import batch1
-        doc = batch1.run(Path(args.data_dir))
-        print(json.dumps({k: m["headline"] for k, m in doc["measurements"].items()}, indent=1))
+        from watchtower.lab import batch1, batch2
+        heads = {}
+        for b in (batch1, batch2):
+            heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
+        print(json.dumps(heads, indent=1))
         return 0
 
     if args.cmd == "phase3":
@@ -90,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
         from watchtower.detectors.registered import run_registered as run_p3
         from watchtower.provenance import git_commit
         tests = run_p3(data, code_commit=git_commit())
+        from watchtower.detectors.registered import write_track
+        write_track(data)
         print(json.dumps({"suites": ex["suites"], "detectors": ex["detectors"], **led, "registered_tests": tests}, indent=1, default=float))
         return 0
 

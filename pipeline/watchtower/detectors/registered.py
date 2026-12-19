@@ -74,3 +74,35 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
         res_path.write_text(json.dumps(doc, indent=1, sort_keys=True, default=float) + "\n")
         out.append({"id": spec["id"], "status": "result recorded", "verdict": doc["verdict"]})
     return out
+
+
+def write_track(data_dir: Path, reg_dir: Path = REG_DIR) -> dict:
+    """results/track.json: every registered detector test in the order it ran, first one marked as day zero.
+
+    Built only from the stored result files, so no number here is typed by hand. This is the record
+    of where the system started and each step since.
+    """
+    rows = []
+    for p in sorted(reg_dir.glob("*.json")):
+        reg = experiments.load(reg_dir, p.stem)
+        spec = reg["spec"]
+        res_path = data_dir / "results" / f"{spec['id']}.json"
+        if "detector_version" not in spec or spec["thresholds"].get("baseline") is None or not res_path.exists():
+            continue
+        r = json.loads(res_path.read_text())
+        ho = r["detectors"][spec["detector_version"]]["held_out"]
+        base = r["detectors"][spec["thresholds"]["baseline"]]["held_out"]
+        rows.append({"id": spec["id"], "detector": spec["detector_version"], "locked_at": reg["locked_at"], "verdict": r["verdict"],
+                     "real_events_caught": ho["event"]["hits"], "real_events": ho["event"]["suites"], "range_95": ho["event"].get("hit_rate_95"),
+                     "baseline_caught": base["event"]["hits"], "false_alarms_per_site_year": ho["quiet"]["alarms_per_site_year"],
+                     "false_alarm_budget": spec["thresholds"]["budget_false_alarms_per_site_year"],
+                     "synthetic": ho["synthetic"], "code_commit": r.get("code_commit"),
+                     "registration_url": f"https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/{p.name}"})
+    rows.sort(key=lambda x: x["locked_at"])
+    for i, x in enumerate(rows):
+        x["day_zero"] = i == 0
+    doc = {"note": "Every registered detector test, in order. The first is where the system started.", "tests": rows}
+    out = data_dir / "results" / "track.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1, sort_keys=True, default=float) + "\n")
+    return doc

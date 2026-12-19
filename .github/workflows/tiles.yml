@@ -1,0 +1,47 @@
+# Cube v2: keeps a 16x16 grid of the 7.7 km block NASA's files already hand us at each site.
+# Uses EARTHDATA_TOKEN only to get NASA's short-lived storage links.
+name: Tiles (cube v2)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 1-23/3 * * *"   # every 3 hours, offset from the radar job
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipeline
+      - name: Run radar loader
+        id: run
+        continue-on-error: true
+        run: watchtower run data opera_disp_tiles
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "tiles $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data
+      - name: Fail the run if the loader or a check failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

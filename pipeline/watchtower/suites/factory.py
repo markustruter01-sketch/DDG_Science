@@ -110,7 +110,7 @@ def gps_site_series(data_dir: Path) -> list[Series]:
     return out
 
 
-def synthetic(quiet: list[Series], seed: int = 0) -> list[Series]:
+def synthetic(quiet: list[Series], seed: int = 0, sizes: tuple = SYNTH_MM) -> list[Series]:
     """Add t^2 acceleration over the last SYNTH_DAYS of each quiet stretch, at each size in SYNTH_MM."""
     out = []
     for q in quiet:
@@ -122,7 +122,7 @@ def synthetic(quiet: list[Series], seed: int = 0) -> list[Series]:
         keep = q.dates <= end
         d, v = q.dates[keep], q.mm[keep].astype(float).copy()
         frac = np.clip((d - t0).astype(float) / SYNTH_DAYS, 0, None)
-        for mm in SYNTH_MM:
+        for mm in sizes:
             out.append(Series(f"{q.site}+{mm}mm", "synthetic", q.hazard, q.lat, q.lon, q.frame, d, v + mm * frac ** 2,
                               event_date=t0, quiet_until=t0, meta={"added_mm": mm, "from": q.site}, eval_from=q.eval_from))
     return out
