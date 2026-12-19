@@ -38,6 +38,10 @@ jobs:
         id: acc
         continue-on-error: true
         run: watchtower accuracy data
+      - name: Phase 3 suites, calibration on training suites, forward ledger
+        id: p3
+        continue-on-error: true
+        run: watchtower phase3 data
       - name: Publish to the data branch
         working-directory: data
         run: |
@@ -48,5 +52,5 @@ jobs:
           git commit -m "radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
           git push origin data
       - name: Fail the run if the loader or a check failed
-        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure'
+        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure' || steps.p3.outcome == 'failure'
         run: exit 1

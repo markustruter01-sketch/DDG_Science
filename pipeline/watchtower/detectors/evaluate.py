@@ -1,0 +1,81 @@
+"""Score detectors on suites: rolling over every radar date, as the system would run live.
+
+- Quiet time: every date up to a series' quiet_until. Alerts there are false alarms. Consecutive
+  alerting dates count as one alarm (an alarm stays on until the score falls below the threshold).
+  Rate = alarms per site-year of quiet time scored.
+- Event and synthetic: a hit if any date in the LEAD_DAYS up to event_date alerts.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from watchtower.detectors.v0 import BEFORE_DAYS, RECENT_DAYS
+from watchtower.suites.factory import LEAD_DAYS, Series
+
+WARMUP_DAYS = RECENT_DAYS + BEFORE_DAYS
+
+
+def scores(s: Series, fn) -> tuple[np.ndarray, np.ndarray]:
+    t = (s.dates - s.dates[0]).astype(float)
+    ok = t >= WARMUP_DAYS
+    if s.eval_from is not None:
+        ok &= s.dates >= s.eval_from
+    return s.dates[ok], np.array([fn(t[: i + 1], s.mm[: i + 1]) for i in np.nonzero(ok)[0]])
+
+
+def quiet_alarms(d, sc, until, thr) -> tuple[int, float]:
+    m = d <= until
+    on = np.nan_to_num(sc[m], nan=-np.inf) >= thr
+    alarms = int(on[0]) + int(np.sum(on[1:] & ~on[:-1])) if len(on) else 0
+    years = float((d[m][-1] - d[m][0]).astype(float) / 365.25) if m.sum() > 1 else 0.0
+    return alarms, years
+
+
+def hit(d, sc, event, thr) -> tuple[bool, float | None]:
+    m = (d <= event) & (d > event - np.timedelta64(LEAD_DAYS, "D"))
+    a = np.nan_to_num(sc[m], nan=-np.inf) >= thr
+    if not a.any():
+        return False, None
+    return True, float((event - d[m][a][0]).astype(float))
+
+
+def calibrate(scored: list[tuple[Series, np.ndarray, np.ndarray]], budget_per_site_year: float) -> float:
+    """Lowest threshold whose false alarms per site-year on the given quiet time meet the budget."""
+    vals = np.unique(np.concatenate([sc[np.isfinite(sc)] for _, _, sc in scored if len(sc)] or [np.array([0.0])]))
+    for thr in np.concatenate([np.quantile(vals, np.linspace(0, 1, 400)), [np.inf]]):
+        a = y = 0.0
+        for s, d, sc in scored:
+            if s.quiet_until is None or s.kind == "synthetic":
+                continue
+            n, yy = quiet_alarms(d, sc, s.quiet_until, thr)
+            a, y = a + n, y + yy
+        if y and a / y <= budget_per_site_year:
+            return float(thr)
+    return float("inf")
+
+
+def score_set(scored, thr: float) -> dict:
+    out = {"event": {"suites": 0, "hits": 0, "lead_days": []}, "synthetic": {}, "quiet": {"alarms": 0, "site_years": 0.0}}
+    for s, d, sc in scored:
+        if s.quiet_until is not None and s.kind != "synthetic":
+            n, y = quiet_alarms(d, sc, s.quiet_until, thr)
+            out["quiet"]["alarms"] += n
+            out["quiet"]["site_years"] += y
+        if s.kind == "event":
+            h, lead = hit(d, sc, s.event_date, thr)
+            out["event"]["suites"] += 1
+            out["event"]["hits"] += int(h)
+            if lead is not None:
+                out["event"]["lead_days"].append(lead)
+        elif s.kind == "synthetic":
+            k = str(s.meta["added_mm"])
+            r = out["synthetic"].setdefault(k, {"suites": 0, "hits": 0})
+            r["suites"] += 1
+            r["hits"] += int(hit(d, sc, s.dates[-1], thr)[0])
+    q = out["quiet"]
+    q["alarms_per_site_year"] = q["alarms"] / q["site_years"] if q["site_years"] else None
+    q["site_years"] = round(q["site_years"], 2)
+    e = out["event"]
+    e["median_lead_days"] = float(np.median(e.pop("lead_days"))) if e["hits"] else None
+    return out

@@ -66,9 +66,21 @@ def main(argv: list[str] | None = None) -> int:
     ld.add_argument("ids", nargs="*")
     ac = sub.add_parser("accuracy", help="run each registered Phase 2 check once its radar data is complete")
     ac.add_argument("data_dir")
+    p3 = sub.add_parser("phase3", help="suite counts and training-side calibration, then the forward ledger step")
+    p3.add_argument("data_dir")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
+
+    if args.cmd == "phase3":
+        from watchtower.detectors import phase3
+        data = Path(args.data_dir)
+        ex = phase3.explore(data)
+        thr = ex["detectors"]["speed_change/v0"]["threshold"]
+        led = phase3.ledger_step(data, "speed_change/v0", thr, "v0, unvalidated: threshold from training exploration") \
+            if thr is not None else {"ledger": "not written: no threshold meets the budget on training quiet time"}
+        print(json.dumps({"suites": ex["suites"], "detectors": ex["detectors"], **led}, indent=1, default=float))
+        return 0
 
     if args.cmd == "accuracy":
         from watchtower.accuracy.radar_gps import run_registered
