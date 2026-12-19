@@ -1,0 +1,41 @@
+{
+ "note": "Every registered detector test, in order. The first is where the system started.",
+ "tests": [
+  {
+   "baseline_caught": 0,
+   "code_commit": "a6aeb11009d60a6e1a54f9af2bdcc8bd0a24c5dc",
+   "day_zero": true,
+   "detector": "speed_change/v0",
+   "false_alarm_budget": 0.01,
+   "false_alarms_per_site_year": 0.017979237119187173,
+   "id": "p3-speed-change-v0-heldout-v1",
+   "locked_at": "2026-12-19T01:48:52.106922+00:00",
+   "range_95": [
+    0.0,
+    0.0787
+   ],
+   "real_events": 45,
+   "real_events_caught": 0,
+   "registration_url": "https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/p3-speed-change-v0-heldout-v1.json",
+   "synthetic": {
+    "10": {
+     "hits": 2,
+     "suites": 134
+    },
+    "20": {
+     "hits": 7,
+     "suites": 134
+    },
+    "40": {
+     "hits": 42,
+     "suites": 134
+    },
+    "5": {
+     "hits": 1,
+     "suites": 134
+    }
+   },
+   "verdict": "FAIL"
+  }
+ ]
+}

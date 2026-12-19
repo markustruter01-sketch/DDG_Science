@@ -1,0 +1,437 @@
+{
+ "batch": 2,
+ "kind": "measurements, not tests",
+ "measurements": {
+  "detectability": {
+   "audience": "everyone reading a 'no alert'",
+   "caveats": "Planted on training-side quiet stretches; one false alarm per 100 site-years. A first atlas: one curve for all sites, not yet per site.",
+   "headline": "Half of planted signals are caught only at 80 mm over 120 days or more",
+   "numbers": {
+    "size_for_half_caught_mm": 80,
+    "threshold": 9.339
+   },
+   "table": [
+    {
+     "added_mm_over_120_days": 10,
+     "caught": 3,
+     "of": 117,
+     "share": 0.03
+    },
+    {
+     "added_mm_over_120_days": 20,
+     "caught": 8,
+     "of": 117,
+     "share": 0.07
+    },
+    {
+     "added_mm_over_120_days": 40,
+     "caught": 38,
+     "of": 117,
+     "share": 0.32
+    },
+    {
+     "added_mm_over_120_days": 80,
+     "caught": 81,
+     "of": 117,
+     "share": 0.69
+    },
+    {
+     "added_mm_over_120_days": 160,
+     "caught": 100,
+     "of": 117,
+     "share": 0.85
+    },
+    {
+     "added_mm_over_120_days": 320,
+     "caught": 109,
+     "of": 117,
+     "share": 0.93
+    }
+   ],
+   "title": "Detectability: how big must a speeding-up be before detector v0 sees it?"
+  },
+  "embankments-vs-slopes": {
+   "audience": "road and rail owners",
+   "caveats": "A subgroup split of the result above: exploratory, small numbers.",
+   "headline": "natural slide: 0 of 3; road embankment failure: 3 of 14 were the fastest of five (chance 20%)",
+   "numbers": {
+    "groups": 2
+   },
+   "table": [
+    {
+     "group": "natural slide",
+     "median_site_mm_yr": 1.78,
+     "share": 0.0,
+     "site_fastest_of_five": 0,
+     "sites": 3
+    },
+    {
+     "group": "road embankment failure",
+     "median_site_mm_yr": 2.45,
+     "share": 0.21,
+     "site_fastest_of_five": 3,
+     "sites": 14
+    }
+   ],
+   "title": "Road embankments versus natural slopes: who moves beforehand?"
+  },
+  "inspection-triage": {
+   "audience": "asset owners with a fixed inspection budget",
+   "caveats": "Pilot GPS-station sites, straight-line speed relative to the frame. A small, non-random sample of ground.",
+   "headline": "The fastest 10% of station sites hold 46% of all measured movement; the fastest 20% hold 60%",
+   "numbers": {
+    "series": 93,
+    "top_10_percent_share": 0.461,
+    "top_20_percent_share": 0.601
+   },
+   "title": "Inspection triage: how concentrated is ground movement?"
+  },
+  "onset-dating": {
+   "audience": "forensic engineers, loss adjusters, lawyers",
+   "caveats": "Planted signals grow slowly at first, so some delay is built in. Dating precision is limited by the 6-12 day radar spacing.",
+   "headline": "When caught, the flag came a median 96 days after the true start (middle half 72-102 days)",
+   "numbers": {
+    "caught": 339
+   },
+   "table": [
+    {
+     "added_mm": 10,
+     "caught": 3,
+     "median_days_after_start": 96.0
+    },
+    {
+     "added_mm": 20,
+     "caught": 8,
+     "median_days_after_start": 114.0
+    },
+    {
+     "added_mm": 40,
+     "caught": 38,
+     "median_days_after_start": 108.0
+    },
+    {
+     "added_mm": 80,
+     "caught": 81,
+     "median_days_after_start": 96.0
+    },
+    {
+     "added_mm": 160,
+     "caught": 100,
+     "median_days_after_start": 90.0
+    },
+    {
+     "added_mm": 320,
+     "caught": 109,
+     "median_days_after_start": 78.0
+    }
+   ],
+   "title": "Onset dating: how soon after a movement starts does the detector flag it?"
+  },
+  "relative-risk": {
+   "audience": "insurers, lenders",
+   "caveats": "Training-side sites only. Speed before the event over up to three years, along the radar's view. One test in a batch: the p-value is uncorrected and this is exploratory until a registered test confirms it.",
+   "headline": "At 3 of 17 event sites (18%) the site was moving faster than all four points 1.5 km around it; chance alone gives 20%",
+   "numbers": {
+    "chance_share": 0.2,
+    "median_control_mm_yr": 1.45,
+    "median_site_mm_yr": 2.14,
+    "p_value_one_sided": 0.6904,
+    "share": 0.176,
+    "site_fastest": 3,
+    "sites": 17
+   },
+   "title": "Were damaged sites moving more than their surroundings beforehand?"
+  },
+  "watch-areas": {
+   "audience": "geothermal operators, volcano observatories",
+   "caveats": "Line of sight, relative to the frame's stations (many of which sit inside the same area, which mutes a shared signal). Area centres are approximate. The July 2019 Ridgecrest earthquakes fall in the first half and their ground jump is not removed. A showcase series, not a finding.",
+   "headline": "Coso geothermal field: 1 stations, median speed change +0.4 mm/yr between halves of the record; Long Valley caldera: 15 stations, median speed change -2.7 mm/yr between halves of the record",
+   "numbers": {
+    "rows": 31
+   },
+   "table": [
+    {
+     "area": "Coso geothermal field",
+     "change_mm_yr": -12.7,
+     "first_half_mm_yr": 11.0,
+     "frame": 16942,
+     "km_from_centre": 6.4,
+     "second_half_mm_yr": -1.8,
+     "sta": "COSO"
+    },
+    {
+     "area": "Coso geothermal field",
+     "change_mm_yr": 13.4,
+     "first_half_mm_yr": -19.3,
+     "frame": 18902,
+     "km_from_centre": 6.4,
+     "second_half_mm_yr": -5.8,
+     "sta": "COSO"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -9.8,
+     "first_half_mm_yr": 4.3,
+     "frame": 38501,
+     "km_from_centre": 3.5,
+     "second_half_mm_yr": -5.6,
+     "sta": "RDOM"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -9.4,
+     "first_half_mm_yr": -0.2,
+     "frame": 38501,
+     "km_from_centre": 6.6,
+     "second_half_mm_yr": -9.6,
+     "sta": "CA99"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -8.2,
+     "first_half_mm_yr": 2.0,
+     "frame": 16943,
+     "km_from_centre": 9.3,
+     "second_half_mm_yr": -6.2,
+     "sta": "MWTP"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -8.1,
+     "first_half_mm_yr": 2.2,
+     "frame": 16943,
+     "km_from_centre": 7.4,
+     "second_half_mm_yr": -5.9,
+     "sta": "SAWC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -7.0,
+     "first_half_mm_yr": 2.9,
+     "frame": 38501,
+     "km_from_centre": 1.7,
+     "second_half_mm_yr": -4.1,
+     "sta": "KRAC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -5.8,
+     "first_half_mm_yr": 3.5,
+     "frame": 38501,
+     "km_from_centre": 6.3,
+     "second_half_mm_yr": -2.3,
+     "sta": "HOTK"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -5.7,
+     "first_half_mm_yr": 1.7,
+     "frame": 16943,
+     "km_from_centre": 10.6,
+     "second_half_mm_yr": -4.0,
+     "sta": "KNOL"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -5.2,
+     "first_half_mm_yr": 0.4,
+     "frame": 16943,
+     "km_from_centre": 3.5,
+     "second_half_mm_yr": -4.8,
+     "sta": "RDOM"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -4.8,
+     "first_half_mm_yr": 1.0,
+     "frame": 38501,
+     "km_from_centre": 9.3,
+     "second_half_mm_yr": -3.7,
+     "sta": "MWTP"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -4.6,
+     "first_half_mm_yr": 2.7,
+     "frame": 16943,
+     "km_from_centre": 6.6,
+     "second_half_mm_yr": -1.8,
+     "sta": "CA99"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -3.5,
+     "first_half_mm_yr": 2.4,
+     "frame": 38501,
+     "km_from_centre": 9.0,
+     "second_half_mm_yr": -1.1,
+     "sta": "TILC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -3.1,
+     "first_half_mm_yr": 2.4,
+     "frame": 38501,
+     "km_from_centre": 10.7,
+     "second_half_mm_yr": -0.8,
+     "sta": "SHRC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -2.8,
+     "first_half_mm_yr": 0.1,
+     "frame": 16943,
+     "km_from_centre": 1.7,
+     "second_half_mm_yr": -2.7,
+     "sta": "KRAC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -2.7,
+     "first_half_mm_yr": 1.4,
+     "frame": 16943,
+     "km_from_centre": 10.7,
+     "second_half_mm_yr": -1.3,
+     "sta": "SHRC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -2.7,
+     "first_half_mm_yr": 0.6,
+     "frame": 38501,
+     "km_from_centre": 7.4,
+     "second_half_mm_yr": -2.1,
+     "sta": "SAWC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -0.9,
+     "first_half_mm_yr": 0.9,
+     "frame": 16943,
+     "km_from_centre": 11.3,
+     "second_half_mm_yr": -0.0,
+     "sta": "P631"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -0.7,
+     "first_half_mm_yr": -0.6,
+     "frame": 16943,
+     "km_from_centre": 10.9,
+     "second_half_mm_yr": -1.4,
+     "sta": "DDMN"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -0.5,
+     "first_half_mm_yr": 0.5,
+     "frame": 16943,
+     "km_from_centre": 9.0,
+     "second_half_mm_yr": -0.0,
+     "sta": "TILC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": -0.2,
+     "first_half_mm_yr": -3.9,
+     "frame": 16943,
+     "km_from_centre": 14.7,
+     "second_half_mm_yr": -4.1,
+     "sta": "LINC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 0.4,
+     "first_half_mm_yr": -3.1,
+     "frame": 16943,
+     "km_from_centre": 17.6,
+     "second_half_mm_yr": -2.7,
+     "sta": "MINS"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 0.6,
+     "first_half_mm_yr": -1.1,
+     "frame": 16943,
+     "km_from_centre": 9.7,
+     "second_half_mm_yr": -0.5,
+     "sta": "BALD"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 1.6,
+     "first_half_mm_yr": -1.4,
+     "frame": 38501,
+     "km_from_centre": 10.6,
+     "second_half_mm_yr": 0.2,
+     "sta": "KNOL"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 2.5,
+     "first_half_mm_yr": -1.1,
+     "frame": 16943,
+     "km_from_centre": 19.4,
+     "second_half_mm_yr": 1.4,
+     "sta": "WATC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 2.5,
+     "first_half_mm_yr": 0.7,
+     "frame": 38501,
+     "km_from_centre": 9.7,
+     "second_half_mm_yr": 3.2,
+     "sta": "BALD"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 2.8,
+     "first_half_mm_yr": -1.1,
+     "frame": 16943,
+     "km_from_centre": 6.3,
+     "second_half_mm_yr": 1.7,
+     "sta": "HOTK"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 2.8,
+     "first_half_mm_yr": 2.2,
+     "frame": 38501,
+     "km_from_centre": 19.4,
+     "second_half_mm_yr": 5.0,
+     "sta": "WATC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 3.5,
+     "first_half_mm_yr": -0.4,
+     "frame": 38501,
+     "km_from_centre": 10.9,
+     "second_half_mm_yr": 3.1,
+     "sta": "DDMN"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 4.9,
+     "first_half_mm_yr": -5.5,
+     "frame": 38501,
+     "km_from_centre": 14.7,
+     "second_half_mm_yr": -0.6,
+     "sta": "LINC"
+    },
+    {
+     "area": "Long Valley caldera",
+     "change_mm_yr": 6.0,
+     "first_half_mm_yr": -4.7,
+     "frame": 38501,
+     "km_from_centre": 17.6,
+     "second_half_mm_yr": 1.3,
+     "sta": "MINS"
+    }
+   ],
+   "title": "Geothermal and caldera watch: Coso and Long Valley"
+  }
+ },
+ "source": "NASA JPL OPERA DISP-S1 (CC BY 4.0), contains modified Copernicus Sentinel data"
+}
