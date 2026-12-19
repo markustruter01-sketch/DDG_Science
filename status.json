@@ -12,19 +12,8 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T18:08:11.603032+00:00",
+ "generated_at": "2026-12-19T19:17:07.771770+00:00",
  "loads": [
-  {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 41048.3,
-   "minutes": 33.4,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 1109,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -54,6 +43,17 @@
    "product_reads_this_run": 0,
    "sites_selected": 598,
    "source_id": "opera_disp_sites"
+  },
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 41048.3,
+   "minutes": 33.4,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 1109,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -160,6 +160,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50518024985",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50528475184",
  "schema": 1
 }

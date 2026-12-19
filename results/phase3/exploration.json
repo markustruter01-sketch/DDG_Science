@@ -36,7 +36,7 @@
    }
   },
   "recent_speed/baseline": {
-   "threshold": 11.78846596725896,
+   "threshold": 11.788465967258299,
    "training": {
     "event": {
      "hits": 1,
@@ -69,7 +69,7 @@
    }
   },
   "speed_change/v0": {
-   "threshold": 9.338893986296888,
+   "threshold": 9.33889398629689,
    "training": {
     "event": {
      "hits": 2,
