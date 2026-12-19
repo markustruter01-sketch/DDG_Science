@@ -89,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
         ga = gps_audit.run(Path(args.data_dir))
+        gps_audit.run(Path(args.data_dir), codes=(1,), out=gps_audit.OUT_V3)
         heads["gps-audit-v2"] = {k: {"after": v["with_known_jumps_removed"], "candidates": [c["sta"] for c in v["candidates"]]}
                                  for k, v in ga["windows"].items()}
         print(json.dumps(heads, indent=1))

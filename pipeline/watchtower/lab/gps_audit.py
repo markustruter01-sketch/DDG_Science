@@ -61,7 +61,7 @@ def remove_steps(g: pd.DataFrame, steps: list[tuple[pd.Timestamp, int, str]]) ->
                for i, d in enumerate(dates)]
 
 
-def run(data_dir: Path, steps_text: str | None = None) -> dict:
+def run(data_dir: Path, steps_text: str | None = None, codes: tuple = (1, 2), out: Path = OUT) -> dict:
     if steps_text is None:
         with urllib.request.urlopen(urllib.request.Request(STEPS_URL, headers={"User-Agent": USER_AGENT}), timeout=120) as r:
             steps_text = r.read().decode("latin-1")
@@ -70,7 +70,7 @@ def run(data_dir: Path, steps_text: str | None = None) -> dict:
 
     def fetch(sta: str) -> pd.DataFrame:
         g = parse_tenv3(get(SERIES.format(sta=sta)), sta)
-        g, rem = remove_steps(g, steps.get(sta, []))
+        g, rem = remove_steps(g, [x for x in steps.get(sta, []) if x[1] in codes])
         removed[sta] = rem
         return g
 
@@ -86,13 +86,19 @@ def run(data_dir: Path, steps_text: str | None = None) -> dict:
         out[spec["id"]] = {"registered_result": before, "with_known_jumps_removed": res["pooled"],
                            "candidates": [{"sta": r.sta, "radar_minus_gps_mm_yr": round(float(r["median"]), 1), "pairs": int(r["count"]),
                                            "jumps_removed": removed.get(r.sta, [])} for _, r in flag.iterrows()]}
-        pd.DataFrame(res["stations"]).to_csv(data_dir / OUT.parent / f"gps_audit_v2_{spec['id']}.stations.csv", index=False)
-    doc = {"title": "GPS audit v2: radar against GPS with known GPS jumps removed", "kind": "measurement",
+        pd.DataFrame(res["stations"]).to_csv(data_dir / out.parent / f"{out.stem}_{spec['id']}.stations.csv", index=False)
+    doc = {"title": f"GPS audit {out.stem[-2:]}: radar against GPS with listed GPS jumps (codes {list(codes)}) removed", "kind": "measurement",
+           "jump_codes_removed": list(codes),
            "steps_source": STEPS_URL, "stations_with_jumps_removed": sum(1 for v in removed.values() if v), "windows": out,
            "caveats": "Offsets fitted at every listed jump date, including earthquakes, so real earthquake ground shifts are also "
                       "taken out of GPS (radar keeps them; the 2019 Ridgecrest shift falls in neither window). The registered Phase 2 "
                       "results are unchanged. Remaining candidates are leads, not verdicts."}
-    p = data_dir / OUT
+    p = data_dir / out
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str) + "\n")
     return doc
+
+
+OUT_V3 = Path("results") / "experiments" / "gps_audit_v3.json"
+# v3 (declared 20 Dec 2026 after v2 made agreement WORSE): equipment changes only (code 1). v2 also fitted an offset
+# at every listed earthquake, mostly distant ones, which soaked up real motion and noise. Both are kept and shown.
