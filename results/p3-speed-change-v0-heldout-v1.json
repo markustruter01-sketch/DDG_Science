@@ -1,0 +1,280 @@
+{
+ "code_commit": "a6aeb11009d60a6e1a54f9af2bdcc8bd0a24c5dc",
+ "detectors": {
+  "always_quiet/baseline": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0,
+      0.0787
+     ],
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 45
+    },
+    "quiet": {
+     "alarms": 0,
+     "alarms_per_site_year": 0.0,
+     "site_years": 556.2
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 134
+     },
+     "20": {
+      "hits": 0,
+      "suites": 134
+     },
+     "40": {
+      "hits": 0,
+      "suites": 134
+     },
+     "5": {
+      "hits": 0,
+      "suites": 134
+     }
+    }
+   },
+   "threshold_from_training": 0.5,
+   "training": {
+    "event": {
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 98
+    },
+    "quiet": {
+     "alarms": 0,
+     "alarms_per_site_year": 0.0,
+     "site_years": 364.99
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 117
+     },
+     "20": {
+      "hits": 0,
+      "suites": 117
+     },
+     "40": {
+      "hits": 0,
+      "suites": 117
+     },
+     "5": {
+      "hits": 0,
+      "suites": 117
+     }
+    }
+   }
+  },
+  "recent_speed/baseline": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0,
+      0.0787
+     ],
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 45
+    },
+    "quiet": {
+     "alarms": 10,
+     "alarms_per_site_year": 0.017979237119187173,
+     "site_years": 556.2
+    },
+    "synthetic": {
+     "10": {
+      "hits": 2,
+      "suites": 134
+     },
+     "20": {
+      "hits": 11,
+      "suites": 134
+     },
+     "40": {
+      "hits": 47,
+      "suites": 134
+     },
+     "5": {
+      "hits": 2,
+      "suites": 134
+     }
+    }
+   },
+   "threshold_from_training": 11.78846596725896,
+   "training": {
+    "event": {
+     "hits": 1,
+     "median_lead_days": 36.0,
+     "suites": 98
+    },
+    "quiet": {
+     "alarms": 3,
+     "alarms_per_site_year": 0.008219316800936145,
+     "site_years": 364.99
+    },
+    "synthetic": {
+     "10": {
+      "hits": 2,
+      "suites": 117
+     },
+     "20": {
+      "hits": 7,
+      "suites": 117
+     },
+     "40": {
+      "hits": 37,
+      "suites": 117
+     },
+     "5": {
+      "hits": 1,
+      "suites": 117
+     }
+    }
+   }
+  },
+  "speed_change/v0": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0,
+      0.0787
+     ],
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 45
+    },
+    "quiet": {
+     "alarms": 10,
+     "alarms_per_site_year": 0.017979237119187173,
+     "site_years": 556.2
+    },
+    "synthetic": {
+     "10": {
+      "hits": 2,
+      "suites": 134
+     },
+     "20": {
+      "hits": 7,
+      "suites": 134
+     },
+     "40": {
+      "hits": 42,
+      "suites": 134
+     },
+     "5": {
+      "hits": 1,
+      "suites": 134
+     }
+    }
+   },
+   "threshold_from_training": 9.338893986296888,
+   "training": {
+    "event": {
+     "hits": 2,
+     "median_lead_days": 43.5,
+     "suites": 98
+    },
+    "quiet": {
+     "alarms": 3,
+     "alarms_per_site_year": 0.008219316800936145,
+     "site_years": 364.99
+    },
+    "synthetic": {
+     "10": {
+      "hits": 3,
+      "suites": 117
+     },
+     "20": {
+      "hits": 8,
+      "suites": 117
+     },
+     "40": {
+      "hits": 38,
+      "suites": 117
+     },
+     "5": {
+      "hits": 2,
+      "suites": 117
+     }
+    }
+   }
+  }
+ },
+ "id": "p3-speed-change-v0-heldout-v1",
+ "locked_at": "2026-12-19T01:48:52.106922+00:00",
+ "spec_hash": "0053f5017649762a35b69fcdbecc2ec9e715b493bb10a537f122d66479631eb6",
+ "suites": {
+  "by": [
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 39,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 98,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "event",
+    "series": 6,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 93,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 85,
+    "split": "training"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 148,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 128,
+    "split": "training"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 372,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 340,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "synthetic",
+    "series": 16,
+    "split": "held_out"
+   }
+  ],
+  "total": 1325
+ },
+ "variants_registered_for_idea": 1,
+ "verdict": "FAIL"
+}
