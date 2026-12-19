@@ -1,9 +1,13 @@
 {
  "caveats": "Offsets fitted at every listed jump date, including earthquakes, so real earthquake ground shifts are also taken out of GPS (radar keeps them; the 2019 Ridgecrest shift falls in neither window). The registered Phase 2 results are unchanged. Remaining candidates are leads, not verdicts.",
+ "jump_codes_removed": [
+  1,
+  2
+ ],
  "kind": "measurement",
  "stations_with_jumps_removed": 55,
  "steps_source": "https://geodesy.unr.edu/NGLStationPages/steps.txt",
- "title": "GPS audit v2: radar against GPS with known GPS jumps removed",
+ "title": "GPS audit v2: radar against GPS with listed GPS jumps (codes [1, 2]) removed",
  "windows": {
   "p2-radar-gps-2017-2020": {
    "candidates": [
