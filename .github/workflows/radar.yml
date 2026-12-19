@@ -42,6 +42,10 @@ jobs:
         id: p3
         continue-on-error: true
         run: watchtower phase3 data
+      - name: Experiment batch 1 (measurements on data already read)
+        id: lab
+        continue-on-error: true
+        run: watchtower lab data
       - name: Publish to the data branch
         working-directory: data
         run: |
@@ -52,5 +56,5 @@ jobs:
           git commit -m "radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
           git push origin data
       - name: Fail the run if the loader or a check failed
-        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure' || steps.p3.outcome == 'failure'
+        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure' || steps.p3.outcome == 'failure' || steps.lab.outcome == 'failure'
         run: exit 1

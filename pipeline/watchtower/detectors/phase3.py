@@ -19,6 +19,7 @@ from watchtower.suites.factory import all_series, suites
 
 DEFAULT_BUDGET = 0.01  # false alarms per site-year (1 per 100 site-years): default until Markus chooses
 OUT = Path("results") / "phase3"
+FORWARD_MAX_AGE_DAYS = 60  # PROPOSED: a site is "live" if its radar is within 60 days of the newest radar date
 
 
 def suite_counts(train, held) -> dict:
@@ -50,8 +51,11 @@ def ledger_step(data_dir: Path, detector: str, threshold: float, version_note: s
             seen[e["site_id"]] = max(seen.get(e["site_id"], ""), e["data_through"])
     fn = DETECTORS[detector]
     added = 0
-    for s in all_series(data_dir):
-        if s.kind == "synthetic":
+    series = [s for s in all_series(data_dir) if s.kind != "synthetic"]
+    newest = max((s.dates[-1] for s in series), default=None)
+    for s in series:
+        # Forward means forward: only sites whose radar is current. Event sites read for back-testing end in the past.
+        if s.dates[-1] < newest - np.timedelta64(FORWARD_MAX_AGE_DAYS, "D"):
             continue
         last = str(s.dates[-1])[:10]
         if seen.get(s.site, "") >= last:
@@ -79,13 +83,18 @@ def write_summary(path: Path, out: Path) -> None:
     if not path.exists():
         return
     entries = [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()]
-    latest = {}
+    latest, newest = {}, max((e["payload"]["data_through"] for e in entries), default="")
+    cutoff = str(np.datetime64(newest) - np.timedelta64(FORWARD_MAX_AGE_DAYS, "D")) if newest else ""
+    not_forward = 0
     for e in entries:
         p = e["payload"]
+        if p["data_through"] < cutoff:  # written 19 Dec 2026 before the forward-only rule; kept in the chain, not shown as forward
+            not_forward += 1
+            continue
         latest[p["site_id"]] = {"site": p["site_id"], "decision": p["decision"], "score": p.get("score"),
                                 "threshold": p.get("threshold"), "data_through": p["data_through"],
                                 "written_at": e["written_at"], "seq": e["seq"], "detector": p["detector_version"],
                                 "status": p.get("status")}
-    out.write_text(json.dumps({"entries": len(entries), "started_at": entries[0]["written_at"] if entries else None,
+    out.write_text(json.dumps({"entries": len(entries), "entries_not_forward": not_forward, "started_at": entries[0]["written_at"] if entries else None,
                                "head": entries[-1]["hash"] if entries else None,
                                "latest": sorted(latest.values(), key=lambda r: r["site"])}, indent=1, sort_keys=True) + "\n")

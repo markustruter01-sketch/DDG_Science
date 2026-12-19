@@ -145,7 +145,7 @@ def load(out_dir: Path, search=cmr.search, reader=read_product, workers: int = W
             continue
         df = pd.concat([old, part]).drop_duplicates(["reference", "secondary", "sta"], keep="last")
         _write_csv_gz(df.sort_values(["reference", "secondary", "sta"])[COLUMNS], base / f"F{f}.csv.gz")
-    prog["products_left"] = len(tasks) - done - len(failures)
+    prog["products_left"] = len(tasks) - done  # a failed read is still left to do
     base.mkdir(parents=True, exist_ok=True)
     prog_path.write_text(json.dumps(prog, indent=1, sort_keys=True) + "\n")
     if failures and not done:

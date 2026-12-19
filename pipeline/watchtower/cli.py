@@ -68,9 +68,17 @@ def main(argv: list[str] | None = None) -> int:
     ac.add_argument("data_dir")
     p3 = sub.add_parser("phase3", help="suite counts and training-side calibration, then the forward ledger step")
     p3.add_argument("data_dir")
+    lb = sub.add_parser("lab", help="run the experiment batches that only need data already read")
+    lb.add_argument("data_dir")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
+
+    if args.cmd == "lab":
+        from watchtower.lab import batch1
+        doc = batch1.run(Path(args.data_dir))
+        print(json.dumps({k: m["headline"] for k, m in doc["measurements"].items()}, indent=1))
+        return 0
 
     if args.cmd == "phase3":
         from watchtower.detectors import phase3
