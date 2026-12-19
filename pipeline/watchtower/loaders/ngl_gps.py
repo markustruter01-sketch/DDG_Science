@@ -38,6 +38,24 @@ TENV3_COLS = ["site", "date", "decyear", "mjd", "week", "dow", "reflon", "e0", "
               "u0", "up", "ant", "sig_e", "sig_n", "sig_u", "corr_en", "corr_eu", "corr_nu", "lat", "lon", "height"]
 
 
+BAD_DAY_M = 1.0  # PROPOSED: a daily position more than 1 m from the station's median is a bad solution, not ground motion
+
+
+def clean_days(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Drop bad daily solutions. Returns (kept rows, number dropped). Nothing is altered or filled.
+
+    Found by the 20 Dec 2026 audit: station SAWC has one day (in 2022-2026) solved about 4 km away with a
+    different reference longitude. A plain least-squares rate over that window came out at -123 mm/yr east
+    against a true -20. A day is dropped when its reference longitude differs from the station's usual one,
+    or any of east/north/up is more than BAD_DAY_M from that component's median over the record.
+    """
+    ok = df.reflon.round(4) == df.reflon.round(4).mode().iloc[0]
+    for c0, c in (("e0", "east"), ("n0", "north"), ("u0", "up")):
+        tot = df[c0] + df[c]
+        ok &= (tot - tot.median()).abs() <= BAD_DAY_M
+    return df[ok], int((~ok).sum())
+
+
 def parse_holdings(raw: bytes) -> pd.DataFrame:
     lines = raw.decode("utf-8").splitlines()
     if not lines or not lines[0].startswith("Sta"):

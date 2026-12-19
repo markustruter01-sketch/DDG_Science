@@ -88,10 +88,11 @@ def main(argv: list[str] | None = None) -> int:
         heads = {}
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
-        ga = gps_audit.run(Path(args.data_dir))
-        gps_audit.run(Path(args.data_dir), codes=(1,), out_path=gps_audit.OUT_V3)
-        heads["gps-audit-v2"] = {k: {"after": v["with_known_jumps_removed"], "candidates": [c["sta"] for c in v["candidates"]]}
-                                 for k, v in ga["windows"].items()}
+        ga = gps_audit.run_v4(Path(args.data_dir))
+        heads["gps-audit-v4"] = {"bad_days_dropped": ga["bad_days_dropped"],
+                                 **{k: {"registered": v["registered_result"]["fraction_within_bar"], "bad_days_dropped": v["with_bad_gps_days_dropped"]["fraction_within_bar"],
+                                        "rms": v["with_bad_gps_days_dropped"]["rms_residual_mm_yr"], "candidates": [c["sta"] for c in v["candidates"]]}
+                                    for k, v in ga["windows"].items()}}
         print(json.dumps(heads, indent=1))
         return 0
 

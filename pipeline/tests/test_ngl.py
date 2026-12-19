@@ -41,3 +41,15 @@ def test_load_publishes_summaries_not_values(tmp_path, monkeypatch):
     again = ngl_gps.load(tmp_path, fetch=lambda url: fake[url] if url in fake else (_ for _ in ()).throw(OSError("404")))
     assert again["series_checked_this_run"] == 1                      # passed stations skipped; the failure is retried
     assert len(pd.read_csv(tmp_path / "summaries" / "ngl_gps_series_checks.csv")) == 2  # one row per station
+
+
+def test_clean_days_drops_a_far_off_solution_and_nothing_else():
+    import numpy as np
+    import pandas as pd
+    from watchtower.loaders.ngl_gps import clean_days
+    n = 400
+    g = pd.DataFrame({"reflon": [-119.0] * n, "e0": [4130] * n, "east": np.linspace(0.6, 0.4, n), "n0": [4171654] * n,
+                      "north": [0.5] * n, "u0": [2416] * n, "up": [0.3] * n})
+    g.loc[200, ["reflon", "e0", "n0", "u0"]] = [-118.9, 181, 4173078, 2440]
+    k, dropped = clean_days(g)
+    assert dropped == 1 and len(k) == n - 1 and 200 not in k.index

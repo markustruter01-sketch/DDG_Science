@@ -102,3 +102,48 @@ def run(data_dir: Path, steps_text: str | None = None, codes: tuple = (1, 2), ou
 OUT_V3 = Path("results") / "experiments" / "gps_audit_v3.json"
 # v3 (declared 20 Dec 2026 after v2 made agreement WORSE): equipment changes only (code 1). v2 also fitted an offset
 # at every listed earthquake, mostly distant ones, which soaked up real motion and noise. Both are kept and shown.
+
+
+OUT_V4 = Path("results") / "experiments" / "gps_audit_v4.json"
+VOID = ("VOID (audit, 20 Dec 2026). Two bugs: the fit used only the fractional-metre column, which wraps by 1 m when a station "
+        "crosses a metre line, and single bad daily solutions (kilometres off) were not removed first. The 'jumps' it reported, "
+        "including about 715 mm at SAWC, were artefacts. Do not cite. See gps_audit_v4.json.")
+
+
+def run_v4(data_dir: Path) -> dict:
+    """The locked Phase 2 pair comparison again, changing ONE thing: bad daily GPS solutions are dropped first
+    (watchtower.loaders.ngl_gps.clean_days). A measurement by the auditor; the registered results stand as recorded."""
+    from watchtower.loaders.ngl_gps import clean_days
+
+    dropped: dict[str, int] = {}
+
+    def fetch(sta: str) -> pd.DataFrame:
+        g, n = clean_days(parse_tenv3(get(SERIES.format(sta=sta)), sta))
+        dropped[sta] = n
+        return g
+
+    out = {}
+    for p in sorted(radar_gps.REG_DIR.glob("p2-radar-gps-*.json")):
+        spec = experiments.load(radar_gps.REG_DIR, p.stem)["spec"]
+        before = json.loads((data_dir / "results" / f"{spec['id']}.json").read_text())["pooled"]
+        res = radar_gps.run(data_dir, spec, fetch)
+        pr = pd.DataFrame(res["pair_rows"])
+        long = pd.concat([pr.assign(sta=pr.sta_a, r=pr.residual_mm_yr), pr.assign(sta=pr.sta_b, r=-pr.residual_mm_yr)])
+        per = long.groupby("sta").r.agg(["median", "count"]).reset_index()
+        flag = per[(per["count"] >= 5) & (per["median"].abs() > 5)].sort_values("median", key=np.abs, ascending=False)
+        out[spec["id"]] = {"registered_result": before, "with_bad_gps_days_dropped": res["pooled"], "by_frame": res["by_frame"],
+                           "candidates": [{"sta": r.sta, "radar_minus_gps_mm_yr": round(float(r["median"]), 1), "pairs": int(r["count"])}
+                                          for _, r in flag.iterrows()]}
+    doc = {"title": "GPS audit v4: radar against GPS with bad daily GPS solutions dropped", "kind": "measurement (audit re-computation)",
+           "rule": f"drop a day whose reference longitude differs from the station's usual one, or that lies more than {1.0} m from the median",
+           "bad_days_dropped": {k: v for k, v in sorted(dropped.items()) if v}, "stations_fetched": len(dropped), "windows": out,
+           "caveats": "The registered Phase 2 results are unchanged; this shows what one bad GPS day did to them. Rates are still plain "
+                      "least squares with no jump or seasonal terms."}
+    p = data_dir / OUT_V4
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str) + "\n")
+    for old in (OUT, OUT_V3):
+        (data_dir / old).write_text(json.dumps({"void": True, "reason": VOID}, indent=1) + "\n")
+        for f in (data_dir / old.parent).glob(f"{old.stem}_*.stations.csv"):
+            f.unlink()
+    return doc
