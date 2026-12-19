@@ -1,0 +1,172 @@
+{
+ "budget_false_alarms_per_site_year": 0.01,
+ "detectors": {
+  "always_quiet/baseline": {
+   "threshold": 0.5,
+   "training": {
+    "event": {
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 53
+    },
+    "quiet": {
+     "alarms": 0,
+     "alarms_per_site_year": 0.0,
+     "site_years": 351.49
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 110
+     },
+     "20": {
+      "hits": 0,
+      "suites": 110
+     },
+     "40": {
+      "hits": 0,
+      "suites": 110
+     },
+     "5": {
+      "hits": 0,
+      "suites": 110
+     }
+    }
+   }
+  },
+  "recent_speed/baseline": {
+   "threshold": 11.180078156152033,
+   "training": {
+    "event": {
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 53
+    },
+    "quiet": {
+     "alarms": 3,
+     "alarms_per_site_year": 0.008535075010515503,
+     "site_years": 351.49
+    },
+    "synthetic": {
+     "10": {
+      "hits": 2,
+      "suites": 110
+     },
+     "20": {
+      "hits": 7,
+      "suites": 110
+     },
+     "40": {
+      "hits": 39,
+      "suites": 110
+     },
+     "5": {
+      "hits": 1,
+      "suites": 110
+     }
+    }
+   }
+  },
+  "speed_change/v0": {
+   "threshold": 8.969321829055117,
+   "training": {
+    "event": {
+     "hits": 1,
+     "median_lead_days": 39.0,
+     "suites": 53
+    },
+    "quiet": {
+     "alarms": 3,
+     "alarms_per_site_year": 0.008535075010515503,
+     "site_years": 351.49
+    },
+    "synthetic": {
+     "10": {
+      "hits": 2,
+      "suites": 110
+     },
+     "20": {
+      "hits": 8,
+      "suites": 110
+     },
+     "40": {
+      "hits": 39,
+      "suites": 110
+     },
+     "5": {
+      "hits": 2,
+      "suites": 110
+     }
+    }
+   }
+  }
+ },
+ "note": "Exploration on training suites only. Not a result; never cited as one.",
+ "suites": {
+  "by": [
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 25,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 53,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "event",
+    "series": 4,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 93,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 85,
+    "split": "training"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 100,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 100,
+    "split": "training"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 372,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 340,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "synthetic",
+    "series": 12,
+    "split": "held_out"
+   }
+  ],
+  "total": 1184
+ }
+}

@@ -1,5 +1,5 @@
 {
- "code_commit": "30026732f3029d4b11afd40927b273a9fcd2cd34",
+ "code_commit": "2339ffa2bda7d19bdc7c4a4b067b04a9155d2f2e",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,7 +12,7 @@
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-19T01:47:25.994920+00:00",
+ "generated_at": "2026-12-19T02:28:52.855022+00:00",
  "loads": [
   {
    "failures_sample": [],
@@ -36,11 +36,11 @@
    "frames": 125,
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
-   "megabytes_fetched": 17809.5,
-   "minutes": 40.2,
+   "megabytes_fetched": 16758.1,
+   "minutes": 40.1,
    "ok": true,
-   "product_reads_left": 6144,
-   "product_reads_this_run": 2167,
+   "product_reads_left": 3788,
+   "product_reads_this_run": 2356,
    "sites_selected": 598,
    "source_id": "opera_disp_sites"
   },
@@ -149,6 +149,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50422937193",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50427572728",
  "schema": 1
 }
