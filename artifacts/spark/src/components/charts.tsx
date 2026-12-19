@@ -68,7 +68,7 @@ export function TimeChart({ dates, lines, cursor, unit, height = 260 }:
 export type Pt = { x: number; y: number; ok: boolean; title: string };
 
 /** Radar vs GPS: 1:1 line and the +-bar band. Points outside the band are amber. */
-export function AgreementScatter({ points, bar }: { points: Pt[]; bar: number }) {
+export function AgreementScatter({ points, bar, unit = 'mm/yr' }: { points: Pt[]; bar: number; unit?: string }) {
   const S = 420, P = 44;
   const m = Math.max(10, ...points.flatMap((p) => [Math.abs(p.x), Math.abs(p.y)])) * 1.1;
   const X = (v: number) => P + ((v + m) / (2 * m)) * (S - 2 * P);
@@ -89,8 +89,8 @@ export function AgreementScatter({ points, bar }: { points: Pt[]; bar: number })
       {points.map((p, i) => (
         <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={3.6} className={p.ok ? 'pt' : 'pt pt-out'}><title>{p.title}</title></circle>
       ))}
-      <text x={S / 2} y={S - 6} textAnchor="middle" className="tick">GPS, mm/yr</text>
-      <text x={12} y={S / 2} textAnchor="middle" className="tick" transform={`rotate(-90 12 ${S / 2})`}>Radar, mm/yr</text>
+      <text x={S / 2} y={S - 6} textAnchor="middle" className="tick">GPS, {unit}</text>
+      <text x={12} y={S / 2} textAnchor="middle" className="tick" transform={`rotate(-90 12 ${S / 2})`}>Radar, {unit}</text>
     </svg>
   );
 }

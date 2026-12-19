@@ -44,7 +44,7 @@ function TestResult({ t, id }: { t: Test; id: string }) {
   );
 }
 
-type Track = { tests: { id: string; detector: string; locked_at: string; verdict: string; real_events_caught: number; real_events: number;
+type Track = { tests: { id: string; detector: string; recipe?: string; locked_at: string; verdict: string; real_events_caught: number; real_events: number;
   baseline_caught: number; false_alarms_per_site_year: number | null; day_zero: boolean; registration_url: string }[] };
 
 function TrackRecord({ t }: { t: Track }) {
@@ -65,7 +65,7 @@ function TrackRecord({ t }: { t: Track }) {
           <tbody>{t.tests.map((x) => (
             <tr key={x.id}>
               <td>{x.day_zero ? 'Day zero' : `Test ${t.tests.indexOf(x) + 1}`}</td>
-              <td className="mono"><a href={x.registration_url} target="_blank" rel="noreferrer">{x.detector}</a></td>
+              <td className="mono"><a href={x.registration_url} target="_blank" rel="noreferrer">{x.detector}{x.recipe === 'tiles' ? ' + block background' : ''}</a></td>
               <td>{x.real_events_caught} of {x.real_events}</td>
               <td>{x.baseline_caught} of {x.real_events}</td>
               <td>{x.false_alarms_per_site_year == null ? '—' : x.false_alarms_per_site_year.toFixed(3)}</td>

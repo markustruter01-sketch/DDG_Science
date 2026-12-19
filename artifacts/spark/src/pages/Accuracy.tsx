@@ -95,7 +95,7 @@ function QuakeCheck() {
             <div className="figure"><span className="label">Radar vs GPS slope</span><span className="number">{q.data.slope_radar_vs_gps ?? '—'}</span><span className="note">1.0 = same size; bar 0.8–1.2</span></div>
             <div className="figure"><span className="label">Stations used</span><span className="number">{q.data.stations_used}</span><span className="note">{q.data.stations_excluded} left out, with reasons</span></div>
           </div>
-          {pts.length > 0 && <AgreementScatter points={pts} bar={10} />}
+          {pts.length > 0 && <AgreementScatter points={pts} bar={10} unit="mm" />}
           <p className="note">{q.data.pass_bar}</p>
         </>
       ) : <p className="note">The rules were locked before any radar for this check was read. It runs once, by itself, when the reading is done.</p>}
