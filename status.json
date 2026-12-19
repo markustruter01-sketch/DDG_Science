@@ -1,24 +1,24 @@
 {
- "code_commit": "a6aeb11009d60a6e1a54f9af2bdcc8bd0a24c5dc",
+ "code_commit": "6eba49d3667c23e0fb10e995299011c844c87f97",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
-  "ledgerEntries": 175,
+  "ledgerEntries": 211,
   "ledgerStartedAt": "2026-12-19T02:29:27.133646+00:00",
   "series": 2485,
   "seriesGps": 2391,
   "seriesRadar": 94,
-  "suitesEvent": 82,
+  "suitesEvent": 143,
   "suitesQuiet": 178,
-  "suitesSynthetic": 924
+  "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T04:26:10.103947+00:00",
+ "generated_at": "2026-12-19T04:40:53.843523+00:00",
  "loads": [
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.1,
+   "minutes": 0.0,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -31,19 +31,16 @@
     "landslide": 544,
     "volcano": 54
    },
-   "failed": 2,
-   "failures_sample": [
-    "OPERA_L3_DISP-S1_IW_F42779_VV_20200704T161301Z_20211003T161311Z_v1.0_20250829T204146Z: cannot pickle 'BufferedReader' instances",
-    "OPERA_L3_DISP-S1_IW_F44040_VV_20250527T235658Z_20251217T235652Z_v1.0_20260817T223224Z: cannot pickle 'BufferedReader' instances"
-   ],
+   "failed": 0,
+   "failures_sample": [],
    "frames": 125,
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
-   "megabytes_fetched": 21888.5,
-   "minutes": 20.7,
+   "megabytes_fetched": 11.3,
+   "minutes": 2.0,
    "ok": true,
    "product_reads_left": 0,
-   "product_reads_this_run": 3786,
+   "product_reads_this_run": 2,
    "sites_selected": 598,
    "source_id": "opera_disp_sites"
   },
@@ -152,6 +149,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50441186322",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50444367006",
  "schema": 1
 }
