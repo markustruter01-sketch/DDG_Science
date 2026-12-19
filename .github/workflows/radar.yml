@@ -5,7 +5,7 @@ name: Radar
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 21 * * *"   # 07:37 Brisbane time, daily, after the main pipeline
+    - cron: "37 */3 * * *"   # every 3 hours; a caught-up run takes a few minutes
 
 permissions:
   contents: write
