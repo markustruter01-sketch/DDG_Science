@@ -84,10 +84,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "lab":
-        from watchtower.lab import batch1, batch2
+        from watchtower.lab import batch1, batch2, gps_audit
         heads = {}
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
+        ga = gps_audit.run(Path(args.data_dir))
+        heads["gps-audit-v2"] = {k: {"after": v["with_known_jumps_removed"], "candidates": [c["sta"] for c in v["candidates"]]}
+                                 for k, v in ga["windows"].items()}
         print(json.dumps(heads, indent=1))
         return 0
 
