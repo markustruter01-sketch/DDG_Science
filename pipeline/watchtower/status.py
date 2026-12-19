@@ -24,7 +24,7 @@ SCHEMA = 1
 LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "ngl_gps")
 WEEKLY = ("iffi",)
 # Radar reads remote NASA files with a token; its own workflow (see .github/workflows/radar.yml).
-RADAR = ("opera_disp_s1",)
+RADAR = ("opera_disp_s1", "opera_disp_sites")
 
 
 def counters(data_dir: Path) -> dict:
