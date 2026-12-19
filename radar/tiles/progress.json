@@ -2,6 +2,6 @@
  "cell_m": 480,
  "frames": 129,
  "grid": 16,
- "reads_left": 4050,
+ "reads_left": 1109,
  "units": "int16 tenths of a millimetre; -32768 = missing"
 }
