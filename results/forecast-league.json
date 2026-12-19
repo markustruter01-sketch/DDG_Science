@@ -1,0 +1,66 @@
+{
+ "first_issued_at": "2026-12-19T20:27:52.867951+00:00",
+ "forecasts_issued": 744,
+ "forecasts_scored": 0,
+ "league": "forecast-league-v1",
+ "next_target_to_score": "2026-12-07",
+ "note": "Forward only. Each forecast is chained into ledger/forecasts.jsonl before the radar for its target date exists.",
+ "table": [
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 30,
+   "model": "nothing_changes",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 30,
+   "model": "same_speed_continues",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 90,
+   "model": "nothing_changes",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 90,
+   "model": "same_speed_continues",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 180,
+   "model": "nothing_changes",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 180,
+   "model": "same_speed_continues",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 365,
+   "model": "nothing_changes",
+   "scored": 0,
+   "typical_miss_mm": null
+  },
+  {
+   "beats_nothing_changes_share": null,
+   "days_ahead": 365,
+   "model": "same_speed_continues",
+   "scored": 0,
+   "typical_miss_mm": null
+  }
+ ]
+}

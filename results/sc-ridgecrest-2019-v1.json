@@ -1,0 +1,30 @@
+{
+ "all_pairs": 2704,
+ "code_commit": "4b86f22acc7b6c6049ee1d972b8b1fdd674e3323",
+ "events": [
+  {
+   "id": "ci38443183",
+   "lat": 35.7053333,
+   "lon": -117.5038333,
+   "mag": 6.4,
+   "time": "2019-07-04T17:33:49Z"
+  },
+  {
+   "id": "ci38457511",
+   "lat": 35.7695,
+   "lon": -117.5993333,
+   "mag": 7.1,
+   "time": "2019-07-06T03:19:53.040000Z"
+  }
+ ],
+ "id": "sc-ridgecrest-2019-v1",
+ "locked_at": "2026-12-19T20:14:30.007549+00:00",
+ "median_abs_residual_mm": 10.01,
+ "pass_bar": "PASS if at least 20 qualifying pairs, the median absolute difference is 10 mm or less, AND the least-squares slope of radar against GPS is between 0.8 and 1.2. Fewer than 20 pairs = INSUFFICIENT. Otherwise FAIL. The 10 mm and slope bounds are Claude's choices (PROPOSED), not a NASA requirement.",
+ "qualifying_pairs": 1353,
+ "slope_radar_vs_gps": 0.92,
+ "spec_hash": "bdef7186e439a7052aad45d66c8b473500340a1f5f7a91e0802bbf2c950d3b8b",
+ "stations_excluded": 13,
+ "stations_used": 105,
+ "verdict": "FAIL"
+}

@@ -9,6 +9,7 @@
    "false_alarm_budget": 0.01,
    "false_alarms_per_site_year": 0.017979237119187173,
    "id": "p3-speed-change-v0-heldout-v1",
+   "idea": "speed-change-precursor",
    "locked_at": "2026-12-19T01:48:52.106922+00:00",
    "range_95": [
     0.0,
@@ -16,6 +17,7 @@
    ],
    "real_events": 45,
    "real_events_caught": 0,
+   "recipe": "ring",
    "registration_url": "https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/p3-speed-change-v0-heldout-v1.json",
    "synthetic": {
     "10": {
@@ -35,6 +37,46 @@
      "suites": 134
     }
    },
+   "tests_on_this_held_out_set_so_far": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "baseline_caught": 2,
+   "code_commit": "4b86f22acc7b6c6049ee1d972b8b1fdd674e3323",
+   "day_zero": false,
+   "detector": "speed_change/v0",
+   "false_alarm_budget": 0.01,
+   "false_alarms_per_site_year": 0.00601051531632342,
+   "id": "p3-block-background-v1-heldout-v1",
+   "idea": "block-background-precursor",
+   "locked_at": "2026-12-19T20:11:59.640660+00:00",
+   "range_95": [
+    0.0017,
+    0.0525
+   ],
+   "real_events": 104,
+   "real_events_caught": 1,
+   "recipe": "tiles",
+   "registration_url": "https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/p3-block-background-v1-heldout-v1.json",
+   "synthetic": {
+    "10": {
+     "hits": 4,
+     "suites": 274
+    },
+    "20": {
+     "hits": 28,
+     "suites": 274
+    },
+    "40": {
+     "hits": 105,
+     "suites": 274
+    },
+    "5": {
+     "hits": 1,
+     "suites": 274
+    }
+   },
+   "tests_on_this_held_out_set_so_far": 2,
    "verdict": "FAIL"
   }
  ]

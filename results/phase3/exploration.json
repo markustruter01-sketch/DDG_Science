@@ -100,6 +100,39 @@
      }
     }
    }
+  },
+  "trend_departure/v1": {
+   "threshold": 42.86901666384771,
+   "training": {
+    "event": {
+     "hits": 3,
+     "median_lead_days": 66.0,
+     "suites": 98
+    },
+    "quiet": {
+     "alarms": 2,
+     "alarms_per_site_year": 0.00547954453395743,
+     "site_years": 364.99
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 117
+     },
+     "20": {
+      "hits": 1,
+      "suites": 117
+     },
+     "40": {
+      "hits": 7,
+      "suites": 117
+     },
+     "5": {
+      "hits": 0,
+      "suites": 117
+     }
+    }
+   }
   }
  },
  "note": "Exploration on training suites only. Not a result; never cited as one.",

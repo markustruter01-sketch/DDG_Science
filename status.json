@@ -1,5 +1,5 @@
 {
- "code_commit": "23d1f1649afb2e3007b62852a44b2651b23f6fde",
+ "code_commit": "4b86f22acc7b6c6049ee1d972b8b1fdd674e3323",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,7 +12,7 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T19:17:07.771770+00:00",
+ "generated_at": "2026-12-19T20:25:34.991889+00:00",
  "loads": [
   {
    "failures_sample": [],
@@ -43,6 +43,22 @@
    "product_reads_this_run": 0,
    "sites_selected": 598,
    "source_id": "opera_disp_sites"
+  },
+  {
+   "checks": [
+    {
+     "check": "sc-ridgecrest-2019-v1",
+     "failed": 0,
+     "failures_sample": [],
+     "frames": 2,
+     "product_reads": 48,
+     "reads_left": 0,
+     "stations": 118
+    }
+   ],
+   "minutes": 5.7,
+   "ok": true,
+   "source_id": "opera_disp_quake"
   },
   {
    "failed": 0,
@@ -160,6 +176,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50528475184",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50534840528",
  "schema": 1
 }

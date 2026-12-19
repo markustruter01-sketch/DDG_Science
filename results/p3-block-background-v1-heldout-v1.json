@@ -1,0 +1,295 @@
+{
+ "code_commit": "4b86f22acc7b6c6049ee1d972b8b1fdd674e3323",
+ "detectors": {
+  "always_quiet/baseline": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0,
+      0.0356
+     ],
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "series": 215,
+     "suites": 104
+    },
+    "quiet": {
+     "alarms": 0,
+     "alarms_per_site_year": 0.0,
+     "site_years": 665.5
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 274
+     },
+     "20": {
+      "hits": 0,
+      "suites": 274
+     },
+     "40": {
+      "hits": 0,
+      "suites": 274
+     },
+     "5": {
+      "hits": 0,
+      "suites": 274
+     }
+    }
+   },
+   "threshold_from_training": 0.5,
+   "training": {
+    "event": {
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 330
+    },
+    "quiet": {
+     "alarms": 0,
+     "alarms_per_site_year": 0.0,
+     "site_years": 488.56
+    },
+    "synthetic": {
+     "10": {
+      "hits": 0,
+      "suites": 255
+     },
+     "20": {
+      "hits": 0,
+      "suites": 255
+     },
+     "40": {
+      "hits": 0,
+      "suites": 255
+     },
+     "5": {
+      "hits": 0,
+      "suites": 255
+     }
+    }
+   }
+  },
+  "recent_speed/baseline": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0053,
+      0.0674
+     ],
+     "hits": 2,
+     "median_lead_days": 59.0,
+     "series": 215,
+     "suites": 104
+    },
+    "quiet": {
+     "alarms": 15,
+     "alarms_per_site_year": 0.022539432436212824,
+     "site_years": 665.5
+    },
+    "synthetic": {
+     "10": {
+      "hits": 9,
+      "suites": 274
+     },
+     "20": {
+      "hits": 24,
+      "suites": 274
+     },
+     "40": {
+      "hits": 68,
+      "suites": 274
+     },
+     "5": {
+      "hits": 6,
+      "suites": 274
+     }
+    }
+   },
+   "threshold_from_training": 14.585300037540028,
+   "training": {
+    "event": {
+     "hits": 0,
+     "lead_days": [],
+     "median_lead_days": null,
+     "suites": 330
+    },
+    "quiet": {
+     "alarms": 3,
+     "alarms_per_site_year": 0.006140513096398929,
+     "site_years": 488.56
+    },
+    "synthetic": {
+     "10": {
+      "hits": 6,
+      "suites": 255
+     },
+     "20": {
+      "hits": 26,
+      "suites": 255
+     },
+     "40": {
+      "hits": 89,
+      "suites": 255
+     },
+     "5": {
+      "hits": 5,
+      "suites": 255
+     }
+    }
+   }
+  },
+  "speed_change/v0": {
+   "held_out": {
+    "event": {
+     "hit_rate_95": [
+      0.0017,
+      0.0525
+     ],
+     "hits": 1,
+     "median_lead_days": 41.0,
+     "series": 215,
+     "suites": 104
+    },
+    "quiet": {
+     "alarms": 4,
+     "alarms_per_site_year": 0.00601051531632342,
+     "site_years": 665.5
+    },
+    "synthetic": {
+     "10": {
+      "hits": 4,
+      "suites": 274
+     },
+     "20": {
+      "hits": 28,
+      "suites": 274
+     },
+     "40": {
+      "hits": 105,
+      "suites": 274
+     },
+     "5": {
+      "hits": 1,
+      "suites": 274
+     }
+    }
+   },
+   "threshold_from_training": 10.713686225365912,
+   "training": {
+    "event": {
+     "hits": 3,
+     "median_lead_days": 44.0,
+     "suites": 330
+    },
+    "quiet": {
+     "alarms": 4,
+     "alarms_per_site_year": 0.008187350795198573,
+     "site_years": 488.56
+    },
+    "synthetic": {
+     "10": {
+      "hits": 16,
+      "suites": 255
+     },
+     "20": {
+      "hits": 38,
+      "suites": 255
+     },
+     "40": {
+      "hits": 113,
+      "suites": 255
+     },
+     "5": {
+      "hits": 8,
+      "suites": 255
+     }
+    }
+   }
+  }
+ },
+ "id": "p3-block-background-v1-heldout-v1",
+ "locked_at": "2026-12-19T20:11:59.640660+00:00",
+ "spec_hash": "353c11b2721ac6b57d2bf2cc02f96e38e95b8a4c49dd6d0b05cf7877b8ad0bae",
+ "suites": {
+  "by": [
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 161,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "event",
+    "series": 308,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "event",
+    "series": 54,
+    "split": "held_out"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "event",
+    "series": 22,
+    "split": "training"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 93,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "quiet",
+    "series": 85,
+    "split": "training"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 548,
+    "split": "held_out"
+   },
+   {
+    "hazard": "landslide",
+    "kind": "synthetic",
+    "series": 616,
+    "split": "training"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 372,
+    "split": "held_out"
+   },
+   {
+    "hazard": "none",
+    "kind": "synthetic",
+    "series": 340,
+    "split": "training"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "synthetic",
+    "series": 176,
+    "split": "held_out"
+   },
+   {
+    "hazard": "volcano",
+    "kind": "synthetic",
+    "series": 64,
+    "split": "training"
+   }
+  ],
+  "total": 2839
+ },
+ "tests_run_on_this_held_out_set": 2,
+ "variants_registered_for_idea": 1,
+ "verdict": "FAIL"
+}
