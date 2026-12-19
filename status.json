@@ -1,5 +1,5 @@
 {
- "code_commit": "777f0b2ce870ee879baed9a24f6e09a63b390a56",
+ "code_commit": "30026732f3029d4b11afd40927b273a9fcd2cd34",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,8 +12,38 @@
   "suitesQuiet": 0,
   "suitesSynthetic": 0
  },
- "generated_at": "2026-12-18T23:46:33.157841+00:00",
+ "generated_at": "2026-12-19T01:47:25.994920+00:00",
  "loads": [
+  {
+   "failures_sample": [],
+   "frames": 4,
+   "megabytes_fetched": 0.0,
+   "minutes": 0.0,
+   "ok": true,
+   "products_failed_this_run": 0,
+   "products_left": 0,
+   "products_listed": 1252,
+   "products_read_this_run": 0,
+   "source_id": "opera_disp_s1"
+  },
+  {
+   "by_hazard": {
+    "landslide": 544,
+    "volcano": 54
+   },
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 125,
+   "landslides_grade_a": 53576,
+   "landslides_grade_a_radar_capable_type": 4462,
+   "megabytes_fetched": 17809.5,
+   "minutes": 40.2,
+   "ok": true,
+   "product_reads_left": 6144,
+   "product_reads_this_run": 2167,
+   "sites_selected": 598,
+   "source_id": "opera_disp_sites"
+  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -104,18 +134,6 @@
    "stations_passed_total": 797
   },
   {
-   "failures_sample": [],
-   "frames": 4,
-   "megabytes_fetched": 122.9,
-   "minutes": 1.1,
-   "ok": true,
-   "products_failed_this_run": 0,
-   "products_left": 0,
-   "products_listed": 1252,
-   "products_read_this_run": 5,
-   "source_id": "opera_disp_s1"
-  },
-  {
    "labels": 623671,
    "labels_by_grade": {
     "A": 5855,
@@ -131,6 +149,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50412346384",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50422937193",
  "schema": 1
 }
