@@ -5,15 +5,104 @@
   "labelsGradeA": 65209,
   "ledgerEntries": 211,
   "ledgerStartedAt": "2026-12-19T02:29:27.133646+00:00",
-  "series": 2485,
-  "seriesGps": 2391,
+  "series": 2785,
+  "seriesGps": 2691,
   "seriesRadar": 94,
   "suitesEvent": 143,
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T22:48:03.655492+00:00",
+ "generated_at": "2026-12-19T23:04:06.026198+00:00",
  "loads": [
+  {
+   "check_reviews": [],
+   "labels_by_grade": {
+    "A": 5778,
+    "B": 153,
+    "C": 476,
+    "D": 4702
+   },
+   "labels_out": 11109,
+   "ok": true,
+   "rows_in": 11109,
+   "source_id": "smithsonian_gvp",
+   "without_place": 46
+  },
+  {
+   "check_reviews": [],
+   "elevated_now": 3,
+   "new_notices_recorded": 1,
+   "ok": true,
+   "source_id": "usgs_hans"
+  },
+  {
+   "labels_out": 991271,
+   "ok": true,
+   "point_by_grade": {
+    "A": 19027,
+    "B": 15909,
+    "C": 84631,
+    "D": 191207
+   },
+   "point_east_of_greenwich": 0,
+   "point_labels_out": 310774,
+   "point_rows_in": 310774,
+   "polygon_by_grade": {
+    "A": 34549,
+    "B": 9462,
+    "C": 18743,
+    "D": 617743
+   },
+   "polygon_east_of_greenwich": 0,
+   "polygon_labels_out": 680497,
+   "polygon_rows_in": 680497,
+   "source_id": "usgs_landslide_inventory"
+  },
+  {
+   "by_year": {
+    "2014": 8333,
+    "2015": 7153,
+    "2016": 7440,
+    "2017": 6372,
+    "2018": 7571,
+    "2019": 7211,
+    "2020": 6510,
+    "2021": 8959,
+    "2022": 7766,
+    "2023": 7651,
+    "2024": 6397,
+    "2025": 8560,
+    "2026": 7653
+   },
+   "check_reviews": [],
+   "events": 97576,
+   "first": "2014-01-01T00:01:16.610000+00:00",
+   "last": "2026-12-19T21:56:15.341000+00:00",
+   "ok": true,
+   "source_id": "usgs_earthquakes"
+  },
+  {
+   "by_grade": {
+    "A": 170666,
+    "B": 85331,
+    "C": 25557,
+    "D": 778949
+   },
+   "datasets": 17,
+   "in_headline_count": false,
+   "ok": true,
+   "rows": 1060503,
+   "source_id": "uglc"
+  },
+  {
+   "ok": true,
+   "series_checked_this_run": 100,
+   "source_id": "ngl_gps",
+   "stations_catalogued": 23885,
+   "stations_failed_total": 0,
+   "stations_in_region": 1892,
+   "stations_passed_total": 897
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -76,98 +165,9 @@
    "ok": true,
    "skipped": "refreshed less than 7 days ago",
    "source_id": "iffi"
-  },
-  {
-   "check_reviews": [],
-   "labels_by_grade": {
-    "A": 5778,
-    "B": 153,
-    "C": 476,
-    "D": 4702
-   },
-   "labels_out": 11109,
-   "ok": true,
-   "rows_in": 11109,
-   "source_id": "smithsonian_gvp",
-   "without_place": 46
-  },
-  {
-   "check_reviews": [],
-   "elevated_now": 3,
-   "new_notices_recorded": 0,
-   "ok": true,
-   "source_id": "usgs_hans"
-  },
-  {
-   "labels_out": 991271,
-   "ok": true,
-   "point_by_grade": {
-    "A": 19027,
-    "B": 15909,
-    "C": 84631,
-    "D": 191207
-   },
-   "point_east_of_greenwich": 0,
-   "point_labels_out": 310774,
-   "point_rows_in": 310774,
-   "polygon_by_grade": {
-    "A": 34549,
-    "B": 9462,
-    "C": 18743,
-    "D": 617743
-   },
-   "polygon_east_of_greenwich": 0,
-   "polygon_labels_out": 680497,
-   "polygon_rows_in": 680497,
-   "source_id": "usgs_landslide_inventory"
-  },
-  {
-   "by_year": {
-    "2014": 8333,
-    "2015": 7153,
-    "2016": 7440,
-    "2017": 6372,
-    "2018": 7571,
-    "2019": 7211,
-    "2020": 6510,
-    "2021": 8959,
-    "2022": 7766,
-    "2023": 7651,
-    "2024": 6397,
-    "2025": 8560,
-    "2026": 7636
-   },
-   "check_reviews": [],
-   "events": 97559,
-   "first": "2014-01-01T00:01:16.610000+00:00",
-   "last": "2026-12-18T23:00:13.875000+00:00",
-   "ok": true,
-   "source_id": "usgs_earthquakes"
-  },
-  {
-   "by_grade": {
-    "A": 170666,
-    "B": 85331,
-    "C": 25557,
-    "D": 778949
-   },
-   "datasets": 17,
-   "in_headline_count": false,
-   "ok": true,
-   "rows": 1060503,
-   "source_id": "uglc"
-  },
-  {
-   "ok": true,
-   "series_checked_this_run": 100,
-   "source_id": "ngl_gps",
-   "stations_catalogued": 23885,
-   "stations_failed_total": 0,
-   "stations_in_region": 1892,
-   "stations_passed_total": 797
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50549700648",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50551043394",
  "schema": 1
 }
