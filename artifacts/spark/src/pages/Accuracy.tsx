@@ -67,6 +67,42 @@ function Done({ id }: { id: string }) {
   );
 }
 
+type Quake = { verdict: 'PASS' | 'FAIL' | 'INSUFFICIENT'; pass_bar: string; locked_at: string; spec_hash: string; qualifying_pairs: number;
+  all_pairs: number; median_abs_residual_mm: number | null; slope_radar_vs_gps: number | null; stations_used: number; stations_excluded: number };
+const QUAKE = 'sc-ridgecrest-2019-v1';
+
+function QuakeCheck() {
+  const q = usePublished<Quake>(`results/${QUAKE}.json`);
+  const pairs = usePublished<Record<string, string>[]>(`results/${QUAKE}.pairs.csv`);
+  const pts = (pairs.data ?? []).filter((r) => r.qualifies === 'True').map((r) => {
+    const x = num(r.gps_mm)!, y = num(r.radar_mm)!;
+    return { x, y, ok: Math.abs(y - x) <= 10, title: `${r.sta_a} minus ${r.sta_b} · radar ${y} vs GPS ${x} mm` };
+  });
+  return (
+    <section className="panel">
+      <div className="row top">
+        <div><p className="label">Known-earthquake check · July 2019 Ridgecrest, M6.4 and M7.1</p><h2>Does the radar see a sudden ground shift at the size GPS recorded?</h2></div>
+        {!q.data ? <Status kind="none">Waiting for its radar to be read</Status>
+          : q.data.verdict === 'PASS' ? <Status kind="working">Passed its locked bar</Status>
+          : q.data.verdict === 'FAIL' ? <Status kind="problem">Failed its locked bar</Status>
+          : <Status kind="late">Too few station pairs to judge</Status>}
+      </div>
+      {q.data ? (
+        <>
+          <div className="figures four">
+            <div className="figure"><span className="label">Station pairs</span><span className="number">{q.data.qualifying_pairs}</span><span className="note">with a GPS shift difference of 10 mm or more</span></div>
+            <div className="figure"><span className="label">Typical miss</span><span className="number">{q.data.median_abs_residual_mm ?? '—'}</span><span className="note">mm; the bar is 10</span></div>
+            <div className="figure"><span className="label">Radar vs GPS slope</span><span className="number">{q.data.slope_radar_vs_gps ?? '—'}</span><span className="note">1.0 = same size; bar 0.8–1.2</span></div>
+            <div className="figure"><span className="label">Stations used</span><span className="number">{q.data.stations_used}</span><span className="note">{q.data.stations_excluded} left out, with reasons</span></div>
+          </div>
+          {pts.length > 0 && <AgreementScatter points={pts} bar={10} />}
+          <p className="note">{q.data.pass_bar}</p>
+        </>
+      ) : <p className="note">The rules were locked before any radar for this check was read. It runs once, by itself, when the reading is done.</p>}
+    </section>
+  );
+}
+
 export default function Accuracy() {
   const idx = usePublished<Index>('results/index.json');
   const progress = usePublished<ProgressFile>(FRAMES_PATH);
@@ -94,6 +130,7 @@ export default function Accuracy() {
           {c.status === 'done' && <Done id={c.id} />}
         </section>
       ))}
+      <QuakeCheck />
       {idx.data && <p className="note">Checks registered for this question: {idx.data.variants_registered}. All are shown.</p>}
       {progress.data && <section className="panel"><h2>Radar reading progress</h2><RadarProgress progress={progress.data} /></section>}
     </main>

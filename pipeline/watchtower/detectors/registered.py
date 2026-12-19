@@ -47,28 +47,42 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
     for p in sorted(reg_dir.glob("*.json")):
         reg = experiments.load(reg_dir, p.stem)
         spec = reg["spec"]
-        if spec["idea"] != IDEA:
+        if not spec["id"].startswith("p3-"):
             continue
         res_path = data_dir / "results" / f"{spec['id']}.json"
         if res_path.exists():
             out.append({"id": spec["id"], "status": "done earlier"})
             continue
-        prog = data_dir / "radar" / "opera_disp_sites" / "progress.json"
-        left = json.loads(prog.read_text()).get("products_left") if prog.exists() else None
+        th = spec["thresholds"]
+        tiles = th.get("recipe") == "tiles"
+        prog = data_dir / "radar" / ("tiles" if tiles else "opera_disp_sites") / "progress.json"
+        left = json.loads(prog.read_text()).get("reads_left" if tiles else "products_left") if prog.exists() else None
         if left != 0:
-            out.append({"id": spec["id"], "status": "waiting", "detail": f"event-site radar reads left: {left}"})
+            out.append({"id": spec["id"], "status": "waiting", "detail": f"radar reads left: {left}"})
             continue
-        train, held = suites(data_dir)
+        if tiles:
+            from watchtower.suites import tiles as tile_suites
+            train, held = tile_suites.suites(data_dir, inner=th["inner_cells"])
+        else:
+            train, held = suites(data_dir)
         res = {}
         for name in spec["thresholds"]["detectors"]:
             fn = DETECTORS[name]
             tr = [(s, *E.scores(s, fn)) for s in train]
             thr = 0.5 if name == "always_quiet/baseline" else E.calibrate(tr, spec["thresholds"]["budget_false_alarms_per_site_year"])
-            ho = E.score_set([(s, *E.scores(s, fn)) for s in held], thr)
+            scored_ho = [(s, *E.scores(s, fn)) for s in held]
+            ho = E.score_set(scored_ho, thr)
+            if th.get("count_events_by") == "site":  # a site seen by several radar frames is one event
+                by = {}
+                for s, d, sc in scored_ho:
+                    if s.kind == "event":
+                        by[s.site] = by.get(s.site, False) or E.hit(d, sc, s.event_date, thr)[0]
+                ho["event"].update({"series": ho["event"]["suites"], "suites": len(by), "hits": int(sum(by.values()))})
             ho["event"]["hit_rate_95"] = wilson(ho["event"]["hits"], ho["event"]["suites"])
             res[name] = {"threshold_from_training": thr if np.isfinite(thr) else None, "training": E.score_set(tr, thr), "held_out": ho}
         doc = {"id": spec["id"], "spec_hash": reg["spec_hash"], "locked_at": reg["locked_at"], "code_commit": code_commit,
-               "variants_registered_for_idea": experiments.variant_count(reg_dir, IDEA),
+               "variants_registered_for_idea": experiments.variant_count(reg_dir, spec["idea"]),
+               "tests_run_on_this_held_out_set": sum(1 for q in reg_dir.glob("p3-*.json")),
                "suites": suite_counts(train, held), "verdict": verdict(spec, res), "detectors": res}
         res_path.parent.mkdir(parents=True, exist_ok=True)
         res_path.write_text(json.dumps(doc, indent=1, sort_keys=True, default=float) + "\n")
@@ -92,7 +106,8 @@ def write_track(data_dir: Path, reg_dir: Path = REG_DIR) -> dict:
         r = json.loads(res_path.read_text())
         ho = r["detectors"][spec["detector_version"]]["held_out"]
         base = r["detectors"][spec["thresholds"]["baseline"]]["held_out"]
-        rows.append({"id": spec["id"], "detector": spec["detector_version"], "locked_at": reg["locked_at"], "verdict": r["verdict"],
+        rows.append({"id": spec["id"], "detector": spec["detector_version"], "recipe": spec["thresholds"].get("recipe", "ring"),
+                     "idea": spec["idea"], "tests_on_this_held_out_set_so_far": None, "locked_at": reg["locked_at"], "verdict": r["verdict"],
                      "real_events_caught": ho["event"]["hits"], "real_events": ho["event"]["suites"], "range_95": ho["event"].get("hit_rate_95"),
                      "baseline_caught": base["event"]["hits"], "false_alarms_per_site_year": ho["quiet"]["alarms_per_site_year"],
                      "false_alarm_budget": spec["thresholds"]["budget_false_alarms_per_site_year"],
@@ -101,6 +116,7 @@ def write_track(data_dir: Path, reg_dir: Path = REG_DIR) -> dict:
     rows.sort(key=lambda x: x["locked_at"])
     for i, x in enumerate(rows):
         x["day_zero"] = i == 0
+        x["tests_on_this_held_out_set_so_far"] = i + 1
     doc = {"note": "Every registered detector test, in order. The first is where the system started.", "tests": rows}
     out = data_dir / "results" / "track.json"
     out.parent.mkdir(parents=True, exist_ok=True)

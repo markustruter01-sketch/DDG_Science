@@ -9,6 +9,37 @@ type Summary = { entries: number; started_at: string | null; head: string | null
 const KIND = { quiet: 'working', watch: 'late', alert: 'problem', blind: 'none' } as const;
 const WORD = { quiet: 'Quiet', watch: 'Watch', alert: 'Alert', blind: 'Blind' };
 
+type League = { forecasts_issued: number; forecasts_scored: number; first_issued_at: string | null; next_target_to_score: string | null;
+  table: { days_ahead: number; model: string; scored: number; typical_miss_mm: number | null; beats_nothing_changes_share: number | null }[] };
+const MODEL: Record<string, string> = { nothing_changes: 'Nothing changes', same_speed_continues: 'Same speed continues' };
+
+function ForecastLeague() {
+  const l = usePublished<League>('results/forecast-league.json');
+  if (!l.data) return null;
+  return (
+    <section className="panel">
+      <p className="label">Forward forecast league</p>
+      <h2>How predictable is the ground? Forecasts written down before the radar exists.</h2>
+      <div className="figures three">
+        <div className="figure"><span className="label">Forecasts on the record</span><span className="number">{l.data.forecasts_issued.toLocaleString('en-AU')}</span><span className="note">chained, like the decisions above</span></div>
+        <div className="figure"><span className="label">Scored so far</span><span className="number">{l.data.forecasts_scored.toLocaleString('en-AU')}</span><span className="note">a forecast is scored once its target date's radar arrives</span></div>
+        <div className="figure"><span className="label">Next to score</span><span className="number">{day(l.data.next_target_to_score)}</span><span className="note">plus 9 days and the radar's delay</span></div>
+      </div>
+      {l.data.forecasts_scored > 0 && (
+        <table className="table">
+          <thead><tr><th>Days ahead</th><th>Model</th><th>Scored</th><th>Typical miss</th><th>Beats "nothing changes"</th></tr></thead>
+          <tbody>{l.data.table.filter((r) => r.scored).map((r) => (
+            <tr key={`${r.days_ahead}-${r.model}`}><td>{r.days_ahead}</td><td>{MODEL[r.model] ?? r.model}</td><td>{r.scored}</td>
+              <td>{r.typical_miss_mm == null ? '—' : `${r.typical_miss_mm} mm`}</td>
+              <td>{r.beats_nothing_changes_share == null ? '—' : `${Math.round(r.beats_nothing_changes_share * 100)}% of the time`}</td></tr>))}
+          </tbody>
+        </table>
+      )}
+      <p className="note">Season 1 entrants are two simple baselines. Better models join only by registering first. No claim is made before 100 scored forecasts at a horizon.</p>
+    </section>
+  );
+}
+
 export default function Ledger() {
   const s = usePublished<Summary>('ledger/summary.json');
   const rows = s.data?.latest ?? [];
@@ -22,6 +53,7 @@ export default function Ledger() {
         to the one before it, and a daily fingerprint of the chain is saved, so the record cannot be rewritten later.
         Decisions stay private in spirit: no alert here is a public warning.
       </p>
+      <ForecastLeague />
       {!s.data ? (
         <section className="panel empty">
           <Status kind="none">{s.isLoading ? 'Checking' : 'The ledger has not started'}</Status>

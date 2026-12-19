@@ -84,3 +84,21 @@ def verify_against_digests(path: Path, digest_dir: Path) -> int:
             raise LedgerError(f"digest {d.name} no longer matches the ledger")
         n += 1
     return n
+
+
+def append_many(path: Path, payloads: list[dict], required: tuple, now: datetime | None = None) -> int:
+    """Verify the chain once, then add several records of another kind (for example forecasts). Same chaining."""
+    for p in payloads:
+        missing = [k for k in required if k not in p]
+        if missing:
+            raise LedgerError(f"missing fields {missing}")
+    count, head = verify(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stamp = (now or datetime.now(timezone.utc)).isoformat()
+    with path.open("a") as f:
+        for p in payloads:
+            body = {"seq": count, "prev_hash": head, "written_at": stamp, "payload": p}
+            head = sha256_hex(body)
+            f.write(json.dumps({**body, "hash": head}, sort_keys=True) + "\n")
+            count += 1
+    return count

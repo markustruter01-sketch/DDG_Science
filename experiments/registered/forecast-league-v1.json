@@ -1,0 +1,31 @@
+{
+ "locked_at": "2026-12-19T20:16:07.318902+00:00",
+ "result": null,
+ "spec": {
+  "description": "Season 1 entrants are the two dumb baselines from the batch-1 hindcast. InFORM joins when its weights are published and its overlap with our data is checked. Detector-style models join as they are built.",
+  "detector_version": "forecast_league/1",
+  "hazard": "none (predictability of ground movement)",
+  "held_out_split": "Forward only: every forecast is chained into ledger/forecasts.jsonl, with a daily digest, before the radar for its target date is published. Note: radar arrives 1-2 months late, so a 30-day forecast's target date may already be in the past on the calendar when it is written; it is still before the data exists.",
+  "id": "forecast-league-v1",
+  "idea": "forward-forecast-league",
+  "pass_bar": "None: a league, not a test. A model is said to beat 'nothing changes' at a horizon only after at least 100 scored forecasts there, with lower median error AND a paired sign test p < 0.05. New models join only by their own registration, before their first forecast. If NASA reprocesses a product, both forecast and truth use the new values.",
+  "primary_measure": "Median absolute error per model and horizon, against the median of radar values within 9 days of the target date",
+  "suite_set": "Pilot GPS-station sites on NASA OPERA DISP-S1 frames 16942, 16943, 18902, 38501. Quantity: station minus the frame's median on each date, chained line of sight, mm.",
+  "thresholds": {
+   "horizons_days": [
+    30,
+    90,
+    180,
+    365
+   ],
+   "min_scored_before_any_claim": 100,
+   "models": [
+    "nothing_changes",
+    "same_speed_continues"
+   ],
+   "paired_comparison": "sign test against nothing_changes on the same forecasts",
+   "truth_window_days": 9
+  }
+ },
+ "spec_hash": "88bfb9c09410a1a22d21dbcb2f7af791ca2a7f57cb91efd379426600d34849ef"
+}

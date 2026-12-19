@@ -49,3 +49,27 @@ def always_quiet(t_days: np.ndarray, mm: np.ndarray) -> float:
 
 
 DETECTORS = {"speed_change/v0": speed_change, "recent_speed/baseline": recent_speed, "always_quiet/baseline": always_quiet}
+
+
+DEPART_RECENT_DAYS = 60   # PROPOSED
+DEPART_TREND_DAYS = 365   # PROPOSED
+
+
+def trend_departure(t_days: np.ndarray, mm: np.ndarray) -> float:
+    """How far the last 60 days sit from where the previous year's straight line said they would be, in noise units.
+
+    Unlike speed_change it does not need to fit a speed to the few recent dates: it asks whether the
+    recent positions have left the site's own track. Steady creep scores zero; a departure scores high.
+    """
+    now = t_days[-1]
+    r = t_days > now - DEPART_RECENT_DAYS
+    b = (t_days <= now - DEPART_RECENT_DAYS) & (t_days > now - DEPART_RECENT_DAYS - DEPART_TREND_DAYS)
+    if r.sum() < 3 or b.sum() < 10:
+        return np.nan
+    a, c = np.polyfit(t_days[b], mm[b], 1)
+    res_b = mm[b] - (a * t_days[b] + c)
+    noise = 1.4826 * np.median(np.abs(res_b - np.median(res_b))) + 1e-6
+    return abs(float(np.median(mm[r] - (a * t_days[r] + c)))) / (noise / np.sqrt(r.sum()))
+
+
+DETECTORS["trend_departure/v1"] = trend_departure

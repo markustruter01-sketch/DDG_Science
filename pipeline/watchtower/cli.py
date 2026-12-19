@@ -68,11 +68,20 @@ def main(argv: list[str] | None = None) -> int:
     ac.add_argument("data_dir")
     p3 = sub.add_parser("phase3", help="suite counts and training-side calibration, then the forward ledger step")
     p3.add_argument("data_dir")
+    fc = sub.add_parser("forecast", help="issue forward forecasts for new radar dates, then score those whose truth has arrived")
+    fc.add_argument("data_dir")
     lb = sub.add_parser("lab", help="run the experiment batches that only need data already read")
     lb.add_argument("data_dir")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
+
+    if args.cmd == "forecast":
+        from watchtower.forecast import league
+        n = league.issue(Path(args.data_dir))
+        doc = league.score(Path(args.data_dir))
+        print(json.dumps({"issued_now": n, **{k: doc[k] for k in ("forecasts_issued", "forecasts_scored", "next_target_to_score")}}, indent=1))
+        return 0
 
     if args.cmd == "lab":
         from watchtower.lab import batch1, batch2
@@ -103,8 +112,10 @@ def main(argv: list[str] | None = None) -> int:
         from watchtower.loaders.ngl_gps import SERIES, parse_tenv3
         from watchtower.provenance import git_commit
 
-        out = run_registered(Path(args.data_dir), lambda sta: parse_tenv3(get(SERIES.format(sta=sta)), sta),
-                             code_commit=git_commit())
+        fetch = lambda sta: parse_tenv3(get(SERIES.format(sta=sta)), sta)  # noqa: E731
+        out = run_registered(Path(args.data_dir), fetch, code_commit=git_commit())
+        from watchtower.accuracy import quake
+        out += quake.run_registered(Path(args.data_dir), fetch, code_commit=git_commit())
         print(json.dumps(out, indent=1))
         return 0
 

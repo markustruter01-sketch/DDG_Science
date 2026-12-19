@@ -6,14 +6,23 @@ type Side = { event: { suites: number; hits: number; median_lead_days: number | 
   synthetic: Record<string, { suites: number; hits: number }> };
 type Test = { verdict: 'PASS' | 'FAIL' | 'INSUFFICIENT'; locked_at: string; spec_hash: string; variants_registered_for_idea: number;
   detectors: Record<string, { threshold_from_training: number | null; held_out: Side }> };
-const TEST_ID = 'p3-speed-change-v0-heldout-v1';
 const NAMES: Record<string, string> = { 'speed_change/v0': 'Speed change (detector v0)', 'recent_speed/baseline': 'Baseline: recent speed only', 'always_quiet/baseline': 'Baseline: always quiet' };
 
-function TestResult({ t }: { t: Test }) {
+const TITLES: Record<string, string> = {
+  'p3-speed-change-v0-heldout-v1': 'Day zero: detector v0 against its baselines',
+  'p3-block-background-v1-heldout-v1': 'Test 2: same rule, site against its whole 7.7 km block',
+};
+
+function OneTest({ id }: { id: string }) {
+  const r = usePublished<Test>(`results/${id}.json`);
+  return r.data ? <section className="panel"><TestResult t={r.data} id={id} /></section> : null;
+}
+
+function TestResult({ t, id }: { t: Test; id: string }) {
   return (
     <>
       <div className="row top">
-        <div><p className="label">Registered test · held-out data · run once</p><h2>Detector v0 against its baselines</h2></div>
+        <div><p className="label">Registered test · held-out data · run once</p><h2>{TITLES[id] ?? id}</h2></div>
         {t.verdict === 'PASS' ? <Status kind="working">Passed its locked bar</Status>
           : t.verdict === 'FAIL' ? <Status kind="problem">Failed its locked bar</Status>
           : <Status kind="late">Too few real events to judge</Status>}
@@ -30,7 +39,7 @@ function TestResult({ t }: { t: Test }) {
               <td>{syn('20')}</td><td>{syn('40')}</td></tr>);
         })}</tbody>
       </table>
-      <p className="note mono">Locked {new Date(t.locked_at).toLocaleString('en-AU')} · fingerprint {t.spec_hash.slice(0, 12)} · <a href={`https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/${TEST_ID}.json`} target="_blank" rel="noreferrer">see the locked rules</a> · variants tried: {t.variants_registered_for_idea}</p>
+      <p className="note mono">Locked {new Date(t.locked_at).toLocaleString('en-AU')} · fingerprint {t.spec_hash.slice(0, 12)} · <a href={`https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/${id}.json`} target="_blank" rel="noreferrer">see the locked rules</a> · variants tried: {t.variants_registered_for_idea}</p>
     </>
   );
 }
@@ -55,7 +64,7 @@ function TrackRecord({ t }: { t: Track }) {
           <thead><tr><th>Test</th><th>Detector</th><th>Real events caught</th><th>Baseline</th><th>False alarms / site-year</th><th>Result</th></tr></thead>
           <tbody>{t.tests.map((x) => (
             <tr key={x.id}>
-              <td>{x.day_zero ? 'Day zero' : new Date(x.locked_at).toLocaleDateString('en-AU')}</td>
+              <td>{x.day_zero ? 'Day zero' : `Test ${t.tests.indexOf(x) + 1}`}</td>
               <td className="mono"><a href={x.registration_url} target="_blank" rel="noreferrer">{x.detector}</a></td>
               <td>{x.real_events_caught} of {x.real_events}</td>
               <td>{x.baseline_caught} of {x.real_events}</td>
@@ -75,7 +84,6 @@ const KINDS = ['event', 'quiet', 'synthetic'];
 
 export default function Scoreboard() {
   const ex = usePublished<Ex>('results/phase3/exploration.json');
-  const test = usePublished<Test>(`results/${TEST_ID}.json`);
   const track = usePublished<Track>('results/track.json');
   const by = ex.data?.suites.by ?? [];
   const n = (k: string, sp: string) => by.filter((r) => r.kind === k && r.split === sp).reduce((a, r) => a + r.series, 0);
@@ -99,12 +107,13 @@ export default function Scoreboard() {
         </table>
         <p className="note">The held-out split (by time and by one-degree cell) was locked before any detector existed.</p>
       </section>
-      {test.data ? <section className="panel"><TestResult t={test.data} /></section> : (
+      {[...(track.data?.tests ?? [])].reverse().map((x) => <OneTest key={x.id} id={x.id} />)}
+      {(!track.data || track.data.tests.length === 0) && (
         <section className="panel empty">
-          <Status kind="none">The first registered test is locked and waiting for data</Status>
-          <p className="note">It runs once, by itself, when radar at every real event site has been read. Budget: 1 false alarm per 100 site-years.</p>
+          <Status kind="none">No registered test has run yet</Status>
         </section>
       )}
+      <p className="note">The next registered test runs by itself as soon as its data is complete, and joins the record above.</p>
     </main>
   );
 }
