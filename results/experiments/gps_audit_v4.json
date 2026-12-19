@@ -1,0 +1,125 @@
+{
+ "bad_days_dropped": {
+  "LINC": 18,
+  "MWTP": 1,
+  "SAWC": 1
+ },
+ "caveats": "The registered Phase 2 results are unchanged; this shows what one bad GPS day did to them. Rates are still plain least squares with no jump or seasonal terms.",
+ "kind": "measurement (audit re-computation)",
+ "rule": "drop a day whose reference longitude differs from the station's usual one, or that lies more than 1.0 m from the median",
+ "stations_fetched": 55,
+ "title": "GPS audit v4: radar against GPS with bad daily GPS solutions dropped",
+ "windows": {
+  "p2-radar-gps-2017-2020": {
+   "by_frame": {
+    "16942": {
+     "fraction_within_bar": 0.931,
+     "median_abs_residual_mm_yr": 2.326,
+     "pairs": 29,
+     "rms_residual_mm_yr": 3.151,
+     "within_bar": 27
+    },
+    "16943": {
+     "fraction_within_bar": 0.8814,
+     "median_abs_residual_mm_yr": 2.076,
+     "pairs": 194,
+     "rms_residual_mm_yr": 3.23,
+     "within_bar": 171
+    },
+    "18902": {
+     "fraction_within_bar": 0.9091,
+     "median_abs_residual_mm_yr": 2.176,
+     "pairs": 33,
+     "rms_residual_mm_yr": 2.897,
+     "within_bar": 30
+    },
+    "38501": {
+     "fraction_within_bar": 0.9143,
+     "median_abs_residual_mm_yr": 2.191,
+     "pairs": 175,
+     "rms_residual_mm_yr": 2.83,
+     "within_bar": 160
+    }
+   },
+   "candidates": [
+    {
+     "pairs": 37,
+     "radar_minus_gps_mm_yr": 5.6,
+     "sta": "KNOL"
+    }
+   ],
+   "registered_result": {
+    "fraction_within_bar": 0.8961,
+    "median_abs_residual_mm_yr": 2.173,
+    "pairs": 433,
+    "rms_residual_mm_yr": 3.27,
+    "within_bar": 388
+   },
+   "with_bad_gps_days_dropped": {
+    "fraction_within_bar": 0.9002,
+    "median_abs_residual_mm_yr": 2.166,
+    "pairs": 431,
+    "rms_residual_mm_yr": 3.043,
+    "within_bar": 388
+   }
+  },
+  "p2-radar-gps-2022-2026": {
+   "by_frame": {
+    "16942": {
+     "fraction_within_bar": 0.8966,
+     "median_abs_residual_mm_yr": 1.568,
+     "pairs": 29,
+     "rms_residual_mm_yr": 2.872,
+     "within_bar": 26
+    },
+    "16943": {
+     "fraction_within_bar": 0.8939,
+     "median_abs_residual_mm_yr": 1.515,
+     "pairs": 179,
+     "rms_residual_mm_yr": 2.958,
+     "within_bar": 160
+    },
+    "18902": {
+     "fraction_within_bar": 0.9333,
+     "median_abs_residual_mm_yr": 2.715,
+     "pairs": 30,
+     "rms_residual_mm_yr": 2.968,
+     "within_bar": 28
+    },
+    "38501": {
+     "fraction_within_bar": 0.8875,
+     "median_abs_residual_mm_yr": 0.902,
+     "pairs": 160,
+     "rms_residual_mm_yr": 5.536,
+     "within_bar": 142
+    }
+   },
+   "candidates": [
+    {
+     "pairs": 37,
+     "radar_minus_gps_mm_yr": -9.5,
+     "sta": "HOTK"
+    },
+    {
+     "pairs": 6,
+     "radar_minus_gps_mm_yr": 5.4,
+     "sta": "P596"
+    }
+   ],
+   "registered_result": {
+    "fraction_within_bar": 0.813,
+    "median_abs_residual_mm_yr": 1.496,
+    "pairs": 401,
+    "rms_residual_mm_yr": 18.671,
+    "within_bar": 326
+   },
+   "with_bad_gps_days_dropped": {
+    "fraction_within_bar": 0.8945,
+    "median_abs_residual_mm_yr": 1.262,
+    "pairs": 398,
+    "rms_residual_mm_yr": 4.186,
+    "within_bar": 356
+   }
+  }
+ }
+}
