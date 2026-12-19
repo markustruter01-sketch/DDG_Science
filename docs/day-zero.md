@@ -26,3 +26,15 @@ median 96 days after the true start, which is longer than the 90-day warning win
 
 Rule from here: no tweaking this detector until it passes. Each new detector is a new registered
 idea, tested once, and added to the track record below this one.
+
+## Audit note, 20 December 2026 (the verdict above is unchanged)
+
+An independent audit rebuilt this test from the published data and got the same numbers. It also
+counted what the test did not: whether the radar could see each event at all
+(`results/experiments/observability_v1.json`, built by `watchtower/lab/observability.py`).
+
+- The 45 event series were 26 distinct sites (a site seen by two radar frames was counted twice).
+- At 17 of those 26 sites there was no scored radar date in the 90 days before the event. The
+  system was blind there, not wrong. 9 sites had at least one scored date; 8 had three or more.
+- So the fair reading of day zero is "0 caught of 8 or 9 sites the radar could see", not "0 of 45".
+- From now on, events the radar could not see are reported as "not observable", apart from misses.
