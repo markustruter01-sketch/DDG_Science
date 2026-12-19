@@ -1,0 +1,30 @@
+{
+ "locked_at": "2026-12-19T01:48:52.106922+00:00",
+ "result": null,
+ "spec": {
+  "description": "Budget chosen by the owner's default (1 false alarm per 100 site-years, 19 Dec 2026). The procedure, not a number, is locked: thresholds are computed from training suites when all event-site radar is read, then applied once to held-out suites. Event, quiet and synthetic results are reported separately.",
+  "detector_version": "speed_change/v0",
+  "hazard": "landslide (slow-capable types) and volcano, pooled; per-hazard figures reported, not judged",
+  "held_out_split": "heldout-v1 (experiments/splits/heldout-v1.json): window ends on or after 2021-07-01, or one-degree cell in the hashed fifth. Thresholds come from training suites only.",
+  "id": "p3-speed-change-v0-heldout-v1",
+  "idea": "speed-change-precursor",
+  "pass_bar": "PASS if held-out false alarms are at most 0.02 per site-year AND speed_change/v0 catches more held-out real events than the recent-speed baseline. Fewer than 20 held-out events = INSUFFICIENT. Otherwise FAIL.",
+  "primary_measure": "Share of held-out real events with an alert in the 90 days before the event, at the threshold that meets 0.01 false alarms per site-year on training quiet time",
+  "suite_set": "Event suites: Grade A USGS landslides of slow-capable type and Smithsonian eruptions since 2017-07-01 inside OPERA DISP-S1 coverage, site minus four-point ring. Quiet: the same sites more than a year before their event, plus pilot GPS-station pairs. Synthetic: quiet stretches with 5/10/20/40 mm added over 120 days.",
+  "thresholds": {
+   "baseline": "recent_speed/baseline",
+   "before_days": 270,
+   "budget_false_alarms_per_site_year": 0.01,
+   "detectors": [
+    "speed_change/v0",
+    "recent_speed/baseline",
+    "always_quiet/baseline"
+   ],
+   "lead_days": 90,
+   "max_held_out_false_alarms_per_site_year": 0.02,
+   "min_event_suites": 20,
+   "recent_days": 90
+  }
+ },
+ "spec_hash": "0053f5017649762a35b69fcdbecc2ec9e715b493bb10a537f122d66479631eb6"
+}

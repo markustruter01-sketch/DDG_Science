@@ -79,7 +79,10 @@ def main(argv: list[str] | None = None) -> int:
         thr = ex["detectors"]["speed_change/v0"]["threshold"]
         led = phase3.ledger_step(data, "speed_change/v0", thr, "v0, unvalidated: threshold from training exploration") \
             if thr is not None else {"ledger": "not written: no threshold meets the budget on training quiet time"}
-        print(json.dumps({"suites": ex["suites"], "detectors": ex["detectors"], **led}, indent=1, default=float))
+        from watchtower.detectors.registered import run_registered as run_p3
+        from watchtower.provenance import git_commit
+        tests = run_p3(data, code_commit=git_commit())
+        print(json.dumps({"suites": ex["suites"], "detectors": ex["detectors"], **led, "registered_tests": tests}, indent=1, default=float))
         return 0
 
     if args.cmd == "accuracy":

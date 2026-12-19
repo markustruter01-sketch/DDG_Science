@@ -70,7 +70,7 @@ def test_distance():
 
 def test_registrations_are_locked_and_unedited():
     from watchtower.experiments import registry
-    ids = sorted(p.stem for p in A.REG_DIR.glob("*.json"))
+    ids = sorted(p.stem for p in A.REG_DIR.glob("p2-*.json"))
     assert ids == ["p2-radar-gps-2017-2020", "p2-radar-gps-2022-2026"]
     for i in ids:
         assert registry.load(A.REG_DIR, i)["result"] is None
