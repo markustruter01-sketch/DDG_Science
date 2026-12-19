@@ -1,0 +1,49 @@
+{
+ "caveats": "The registered verdicts are unchanged. A site with no scored radar date in the window could not have been caught by any detector; counting it as a miss mixes 'blind' with 'wrong'. Scored date = a radar date in the window with a finite score from that test's own detector.",
+ "event_sites_selected": 598,
+ "kind": "measurement (audit re-computation)",
+ "lead_days": 90,
+ "tests": {
+  "p3-block-background-v1-heldout-v1": {
+   "event_sites_with_a_series_train_and_held_out": 265,
+   "held_out_event_series": 215,
+   "held_out_event_sites": 104,
+   "hits_among_sites_with_at_least_3_scored_dates": 1,
+   "hits_by_site": 1,
+   "registered_count": {
+    "hit_rate_95": [
+     0.0017,
+     0.0525
+    ],
+    "hits": 1,
+    "median_lead_days": 41.0,
+    "series": 215,
+    "suites": 104
+   },
+   "sites_with_at_least_1_scored_date": 61,
+   "sites_with_at_least_3_scored_dates": 51,
+   "sites_with_no_scored_radar_date_in_window": 43
+  },
+  "p3-speed-change-v0-heldout-v1": {
+   "event_sites_with_a_series_train_and_held_out": 79,
+   "held_out_event_series": 45,
+   "held_out_event_sites": 26,
+   "hits_among_sites_with_at_least_3_scored_dates": 0,
+   "hits_by_site": 0,
+   "registered_count": {
+    "hit_rate_95": [
+     0.0,
+     0.0787
+    ],
+    "hits": 0,
+    "lead_days": [],
+    "median_lead_days": null,
+    "suites": 45
+   },
+   "sites_with_at_least_1_scored_date": 9,
+   "sites_with_at_least_3_scored_dates": 8,
+   "sites_with_no_scored_radar_date_in_window": 17
+  }
+ },
+ "title": "Observability recount of the registered detector tests"
+}

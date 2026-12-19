@@ -128,47 +128,30 @@
   },
   "gps-audit-candidates": {
    "audience": "geodesists, earthquake scientists, surveyors",
-   "caveats": "Candidates to examine, not verdicts. GPS equipment changes and earthquake jumps are NOT yet removed; the radar window is 90 m, the antenna a point.",
-   "headline": "3 of 51 stations disagree with radar by more than 5 mm/yr against five or more neighbours: HOTK, KNOL, SAWC",
+   "caveats": "Candidates to examine, not verdicts. Correction (audit, 20 Dec 2026): this list used to show SAWC at about 60 mm/yr. That was one bad daily GPS solution (about 4 km off), not ground movement and not a faulty antenna. Bad days dropped, by station: LINC (18), MWTP (1), SAWC (1). Rates are plain least squares; jumps and seasons are not removed.",
+   "headline": "With bad GPS days dropped, 3 of 55 stations disagree with radar by more than 5 mm/yr against five or more neighbours: HOTK, KNOL, P596",
    "numbers": {
     "candidates": 3,
-    "stations_checked": 51
+    "stations_checked": 55
    },
    "table": [
     {
-     "frame": 16943,
-     "pairs": 18,
-     "radar_minus_gps_mm_yr": -62.1,
-     "sta": "SAWC",
-     "window": "2022-2026"
-    },
-    {
-     "frame": 38501,
-     "pairs": 17,
-     "radar_minus_gps_mm_yr": 60.8,
-     "sta": "SAWC",
-     "window": "2022-2026"
-    },
-    {
-     "frame": 38501,
-     "pairs": 18,
-     "radar_minus_gps_mm_yr": -16.1,
-     "sta": "HOTK",
-     "window": "2022-2026"
-    },
-    {
-     "frame": 16943,
-     "pairs": 19,
-     "radar_minus_gps_mm_yr": -6.9,
-     "sta": "HOTK",
-     "window": "2022-2026"
-    },
-    {
-     "frame": 16943,
-     "pairs": 19,
-     "radar_minus_gps_mm_yr": 6.8,
+     "pairs": 37,
+     "radar_minus_gps_mm_yr": 5.6,
      "sta": "KNOL",
      "window": "2017-2020"
+    },
+    {
+     "pairs": 37,
+     "radar_minus_gps_mm_yr": -9.5,
+     "sta": "HOTK",
+     "window": "2022-2026"
+    },
+    {
+     "pairs": 6,
+     "radar_minus_gps_mm_yr": 5.4,
+     "sta": "P596",
+     "window": "2022-2026"
     }
    ],
    "title": "GPS audit from space: stations where radar and GPS disagree"
