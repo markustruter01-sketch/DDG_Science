@@ -1,0 +1,8 @@
+{
+ "cell_rule": "first byte of sha256('<floor lat>,<floor lon>') % 5 == 0",
+ "code_sha256": "f2e5df38270566d2c4de070c29512b67a837b498e778efc267f1ed22531c6b6b",
+ "id": "heldout-v1",
+ "locked_at": "2026-12-19T01:04:59.270251+00:00",
+ "note": "Fixed before any detector ran or any suite was scored. A change is a new split id.",
+ "time_cut": "2021-07-01"
+}

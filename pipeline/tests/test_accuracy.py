@@ -81,3 +81,14 @@ def test_index_lists_locked_checks_and_waiting_state(tmp_path):
     idx = json.loads((tmp_path / "results" / "index.json").read_text())
     assert idx["variants_registered"] == 2 and [c["status"] for c in idx["checks"]] == ["waiting", "waiting"]
     assert idx["checks"][0]["waiting_for"] == "no radar data yet" and len(out) == 2
+
+
+def test_heldout_split_code_matches_its_lock():
+    import hashlib
+    from pathlib import Path
+    from watchtower.suites import split
+    root = Path(__file__).resolve().parents[2]
+    lock = json.loads((root / "experiments/splits/heldout-v1.json").read_text())
+    code = (root / "pipeline/watchtower/suites/split.py").read_text()
+    assert hashlib.sha256(code.encode()).hexdigest() == lock["code_sha256"]
+    assert split.held_out(0.5, 0.5, "2022-01-01") and lock["time_cut"] == split.TIME_CUT
