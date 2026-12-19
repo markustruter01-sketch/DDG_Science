@@ -1,5 +1,24 @@
 {
  "caveats": "The registered verdicts are unchanged. A site with no scored radar date in the window could not have been caught by any detector; counting it as a miss mixes 'blind' with 'wrong'. Scored date = a radar date in the window with a finite score from that test's own detector.",
+ "event_population": {
+  "distinct_landslide_dates": 282,
+  "landslide_sites": 544,
+  "landslide_sites_east_of_90W": 239,
+  "landslide_sites_west_of_114W": 300,
+  "landslide_types": {
+   "Debris Slide": 146,
+   "Debris Slide - translational": 8,
+   "Landslide/Embankment Failure": 290,
+   "Rock Slide": 10,
+   "Slide": 27,
+   "Weathered rock Slide": 20
+  },
+  "largest_single_date": {
+   "date": "2018-05-18",
+   "sites": 147
+  },
+  "volcano_sites": 54
+ },
  "event_sites_selected": 598,
  "kind": "measurement (audit re-computation)",
  "lead_days": 90,
