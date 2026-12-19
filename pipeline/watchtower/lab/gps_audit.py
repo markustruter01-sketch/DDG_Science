@@ -61,7 +61,7 @@ def remove_steps(g: pd.DataFrame, steps: list[tuple[pd.Timestamp, int, str]]) ->
                for i, d in enumerate(dates)]
 
 
-def run(data_dir: Path, steps_text: str | None = None, codes: tuple = (1, 2), out: Path = OUT) -> dict:
+def run(data_dir: Path, steps_text: str | None = None, codes: tuple = (1, 2), out_path: Path = OUT) -> dict:
     if steps_text is None:
         with urllib.request.urlopen(urllib.request.Request(STEPS_URL, headers={"User-Agent": USER_AGENT}), timeout=120) as r:
             steps_text = r.read().decode("latin-1")
@@ -86,14 +86,14 @@ def run(data_dir: Path, steps_text: str | None = None, codes: tuple = (1, 2), ou
         out[spec["id"]] = {"registered_result": before, "with_known_jumps_removed": res["pooled"],
                            "candidates": [{"sta": r.sta, "radar_minus_gps_mm_yr": round(float(r["median"]), 1), "pairs": int(r["count"]),
                                            "jumps_removed": removed.get(r.sta, [])} for _, r in flag.iterrows()]}
-        pd.DataFrame(res["stations"]).to_csv(data_dir / out.parent / f"{out.stem}_{spec['id']}.stations.csv", index=False)
-    doc = {"title": f"GPS audit {out.stem[-2:]}: radar against GPS with listed GPS jumps (codes {list(codes)}) removed", "kind": "measurement",
+        pd.DataFrame(res["stations"]).to_csv(data_dir / out_path.parent / f"{out_path.stem}_{spec['id']}.stations.csv", index=False)
+    doc = {"title": f"GPS audit {out_path.stem[-2:]}: radar against GPS with listed GPS jumps (codes {list(codes)}) removed", "kind": "measurement",
            "jump_codes_removed": list(codes),
            "steps_source": STEPS_URL, "stations_with_jumps_removed": sum(1 for v in removed.values() if v), "windows": out,
            "caveats": "Offsets fitted at every listed jump date, including earthquakes, so real earthquake ground shifts are also "
                       "taken out of GPS (radar keeps them; the 2019 Ridgecrest shift falls in neither window). The registered Phase 2 "
                       "results are unchanged. Remaining candidates are leads, not verdicts."}
-    p = data_dir / out
+    p = data_dir / out_path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(doc, indent=1, sort_keys=True, default=str) + "\n")
     return doc
