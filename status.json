@@ -1,5 +1,5 @@
 {
- "code_commit": "4b86f22acc7b6c6049ee1d972b8b1fdd674e3323",
+ "code_commit": "9970dcaf3626da067b358fe3bfb08d550368793a",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,8 +12,14 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T20:25:34.991889+00:00",
+ "generated_at": "2026-12-19T21:41:37.909611+00:00",
  "loads": [
+  {
+   "landslides": 620796,
+   "ok": true,
+   "skipped": "refreshed less than 7 days ago",
+   "source_id": "iffi"
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -159,23 +165,9 @@
    "stations_failed_total": 0,
    "stations_in_region": 1892,
    "stations_passed_total": 797
-  },
-  {
-   "labels": 623671,
-   "labels_by_grade": {
-    "A": 5855,
-    "B": 1291,
-    "C": 3966,
-    "D": 612559
-   },
-   "landslides": 620796,
-   "ok": true,
-   "outside_italy_box": 0,
-   "slow_and_active": 40391,
-   "source_id": "iffi"
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50534840528",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50543230431",
  "schema": 1
 }
