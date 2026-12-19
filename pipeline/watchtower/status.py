@@ -47,8 +47,20 @@ def counters(data_dir: Path) -> dict:
         gps_series = 3 * int(pd.read_csv(gps)["passed"].astype(bool).sum())  # east, north, up per station
     for f in sorted((data_dir / "radar" / "opera_disp_s1").glob("F*.csv.gz")):
         radar_series += pd.read_csv(f, usecols=["sta"])["sta"].nunique()  # one line-of-sight series per station per frame
-    return {"series": gps_series + radar_series, "seriesGps": gps_series, "seriesRadar": radar_series, "labels": labels, "labelsGradeA": labels_a, "suitesEvent": 0, "suitesQuiet": 0,
-            "suitesSynthetic": 0, "ledgerEntries": 0, "ledgerStartedAt": None}
+    suites = {"event": 0, "quiet": 0, "synthetic": 0}
+    ex = data_dir / "results" / "phase3" / "exploration.json"
+    if ex.exists():
+        for r in json.loads(ex.read_text())["suites"]["by"]:
+            suites[r["kind"]] += r["series"]
+    led = data_dir / "ledger" / "forward.jsonl"
+    entries, started = 0, None
+    if led.exists():
+        lines = [ln for ln in led.read_text().splitlines() if ln.strip()]
+        entries = len(lines)
+        started = json.loads(lines[0])["written_at"] if lines else None
+    return {"series": gps_series + radar_series, "seriesGps": gps_series, "seriesRadar": radar_series, "labels": labels,
+            "labelsGradeA": labels_a, "suitesEvent": suites["event"], "suitesQuiet": suites["quiet"],
+            "suitesSynthetic": suites["synthetic"], "ledgerEntries": entries, "ledgerStartedAt": started}
 
 
 def build(now: datetime | None = None, data_dir: Path | None = None, loads: list | None = None) -> dict:

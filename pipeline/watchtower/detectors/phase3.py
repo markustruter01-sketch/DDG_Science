@@ -70,4 +70,22 @@ def ledger_step(data_dir: Path, detector: str, threshold: float, version_note: s
     if added:
         chain.write_digest(path, data_dir / "ledger" / "digests")
     count, head = chain.verify(path) if path.exists() else (0, "")
+    write_summary(path, data_dir / "ledger" / "summary.json")
     return {"ledger_entries_added": added, "ledger_entries": count, "head": head[:12]}
+
+
+def write_summary(path: Path, out: Path) -> None:
+    """Small file for the dashboard: the newest decision per site, and the chain's head."""
+    if not path.exists():
+        return
+    entries = [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()]
+    latest = {}
+    for e in entries:
+        p = e["payload"]
+        latest[p["site_id"]] = {"site": p["site_id"], "decision": p["decision"], "score": p.get("score"),
+                                "threshold": p.get("threshold"), "data_through": p["data_through"],
+                                "written_at": e["written_at"], "seq": e["seq"], "detector": p["detector_version"],
+                                "status": p.get("status")}
+    out.write_text(json.dumps({"entries": len(entries), "started_at": entries[0]["written_at"] if entries else None,
+                               "head": entries[-1]["hash"] if entries else None,
+                               "latest": sorted(latest.values(), key=lambda r: r["site"])}, indent=1, sort_keys=True) + "\n")
