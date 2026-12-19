@@ -12,26 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-19T13:46:40.471773+00:00",
+ "generated_at": "2026-12-19T15:11:26.361623+00:00",
  "loads": [
-  {
-   "failed": 1,
-   "failures_sample": [
-    "OPERA_L3_DISP-S1_IW_F34991_VV_20170916T162834Z_20180830T162841Z_v1.0_20250829T193020Z: cannot pickle 'BufferedReader' instances"
-   ],
-   "frames": 129,
-   "megabytes_fetched": 20937.2,
-   "minutes": 41.0,
-   "ok": true,
-   "product_reads_left": 1109,
-   "product_reads_this_run": 2941,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.1,
+   "minutes": 0.0,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -56,6 +43,19 @@
    "product_reads_this_run": 0,
    "sites_selected": 598,
    "source_id": "opera_disp_sites"
+  },
+  {
+   "failed": 1,
+   "failures_sample": [
+    "OPERA_L3_DISP-S1_IW_F34991_VV_20170916T162834Z_20180830T162841Z_v1.0_20250829T193020Z: cannot pickle 'BufferedReader' instances"
+   ],
+   "frames": 129,
+   "megabytes_fetched": 20937.2,
+   "minutes": 41.0,
+   "ok": true,
+   "product_reads_left": 1109,
+   "product_reads_this_run": 2941,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -162,6 +162,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50490881093",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50503029455",
  "schema": 1
 }
