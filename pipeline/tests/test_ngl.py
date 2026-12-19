@@ -53,3 +53,14 @@ def test_clean_days_drops_a_far_off_solution_and_nothing_else():
     g.loc[200, ["reflon", "e0", "n0", "u0"]] = [-118.9, 181, 4173078, 2440]
     k, dropped = clean_days(g)
     assert dropped == 1 and len(k) == n - 1 and 200 not in k.index
+
+
+def test_station_candidates_come_from_the_cleaned_audit_when_it_exists(tmp_path):
+    import json
+    from watchtower.lab.batch1 import m_station_candidates
+    p = tmp_path / "results" / "experiments"
+    p.mkdir(parents=True)
+    (p / "gps_audit_v4.json").write_text(json.dumps({"stations_fetched": 55, "bad_days_dropped": {"SAWC": 1}, "windows": {
+        "p2-radar-gps-2022-2026": {"candidates": [{"sta": "HOTK", "radar_minus_gps_mm_yr": -9.5, "pairs": 37}]}}}))
+    m = m_station_candidates(tmp_path)
+    assert m["numbers"] == {"stations_checked": 55, "candidates": 1} and "SAWC (1)" in m["caveats"] and m["table"][0]["window"] == "2022-2026"

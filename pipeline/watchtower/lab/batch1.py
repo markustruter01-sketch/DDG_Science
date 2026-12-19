@@ -202,6 +202,20 @@ def m_up_east(data_dir: Path) -> dict:
 
 
 def m_station_candidates(data_dir: Path) -> dict:
+    v4 = data_dir / "results" / "experiments" / "gps_audit_v4.json"
+    if v4.exists():  # audit, 20 Dec 2026: candidates are only meaningful once bad daily GPS solutions are dropped
+        d = json.loads(v4.read_text())
+        tab = [{"sta": c["sta"], "window": k.replace("p2-radar-gps-", ""), "radar_minus_gps_mm_yr": c["radar_minus_gps_mm_yr"], "pairs": c["pairs"]}
+               for k, w in d["windows"].items() for c in w["candidates"]]
+        names = sorted({r["sta"] for r in tab})
+        dropped = ", ".join(f"{k} ({v})" for k, v in d["bad_days_dropped"].items()) or "none"
+        return {"title": "GPS audit from space: stations where radar and GPS disagree", "audience": "geodesists, earthquake scientists, surveyors",
+                "headline": f"With bad GPS days dropped, {len(names)} of {d['stations_fetched']} stations disagree with radar by more than 5 mm/yr "
+                            f"against five or more neighbours: {', '.join(names) or 'none'}",
+                "numbers": {"stations_checked": d["stations_fetched"], "candidates": len(names)}, "table": tab,
+                "caveats": "Candidates to examine, not verdicts. Correction (audit, 20 Dec 2026): this list used to show SAWC at about 60 mm/yr. "
+                           "That was one bad daily GPS solution (about 4 km off), not ground movement and not a faulty antenna. "
+                           f"Bad days dropped, by station: {dropped}. Rates are plain least squares; jumps and seasons are not removed."}
     rec = []
     for p in sorted((data_dir / "results").glob("p2-radar-gps-*.pairs.csv")):
         pr = pd.read_csv(p, dtype={"sta_a": str, "sta_b": str})

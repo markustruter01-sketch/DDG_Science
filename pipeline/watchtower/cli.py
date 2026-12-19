@@ -84,11 +84,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "lab":
-        from watchtower.lab import batch1, batch2, gps_audit
+        from watchtower.lab import batch1, batch2, gps_audit, observability
         heads = {}
+        ga = gps_audit.run_v4(Path(args.data_dir))  # first: batch 1 reads its candidates
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
-        ga = gps_audit.run_v4(Path(args.data_dir))
+        heads["observability"] = {k: {x: v[x] for x in v if x.startswith(("held_out_event_sites", "sites_with", "hits"))}
+                                  for k, v in observability.run(Path(args.data_dir))["tests"].items()}
         heads["gps-audit-v4"] = {"bad_days_dropped": ga["bad_days_dropped"],
                                  **{k: {"registered": v["registered_result"]["fraction_within_bar"], "bad_days_dropped": v["with_bad_gps_days_dropped"]["fraction_within_bar"],
                                         "rms": v["with_bad_gps_days_dropped"]["rms_residual_mm_yr"], "candidates": [c["sta"] for c in v["candidates"]]}
