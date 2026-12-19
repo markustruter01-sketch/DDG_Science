@@ -35,3 +35,11 @@ def test_ledger_step_writes_once_per_new_date(tmp_path, monkeypatch):
     a = phase3.ledger_step(tmp_path, "speed_change/v0", 3.0, "test")
     b = phase3.ledger_step(tmp_path, "speed_change/v0", 3.0, "test")
     assert a["ledger_entries_added"] == 1 and b["ledger_entries_added"] == 0 and b["ledger_entries"] == 1
+
+
+def test_own_history_rank_uses_past_only_and_flags_the_unusual():
+    sc = np.concatenate([np.linspace(1, 2, 30), [9.0, 1.5]])
+    r = E.own_history_rank(sc)
+    assert np.isnan(r[:E.MIN_HISTORY]).all() and r[30] == max(r[E.MIN_HISTORY:]) and r[31] < r[30]
+    sc2 = sc.copy(); sc2[31] = 100.0  # a later value must not change an earlier score
+    assert E.own_history_rank(sc2)[30] == r[30]

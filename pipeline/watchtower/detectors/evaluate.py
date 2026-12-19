@@ -16,12 +16,35 @@ from watchtower.suites.factory import LEAD_DAYS, Series
 WARMUP_DAYS = RECENT_DAYS + BEFORE_DAYS
 
 
+MIN_HISTORY = 20  # PROPOSED: past scores a site needs before its own history can judge a new one
+
+
+def own_history_rank(sc: np.ndarray) -> np.ndarray:
+    """Conformal-style score: how unusual each value is against the SAME site's earlier values.
+
+    p = (1 + number of earlier scores >= this one) / (number of earlier scores + 1); returned as
+    -log10(p), so bigger = more unusual. Uses the past only. A site that is always noisy stops
+    looking alarming; a site that is normally calm does not need a big move to stand out.
+    (Idea: conformal anomaly scores read as false-alarm rates, e.g. Martinez Gil et al., ICLR 2026.)
+    """
+    out = np.full(len(sc), np.nan)
+    for i in range(MIN_HISTORY, len(sc)):
+        past = sc[:i][np.isfinite(sc[:i])]
+        if np.isfinite(sc[i]) and len(past) >= MIN_HISTORY:
+            out[i] = -np.log10((1 + np.sum(past >= sc[i])) / (len(past) + 1))
+    return out
+
+
 def scores(s: Series, fn) -> tuple[np.ndarray, np.ndarray]:
+    """fn is a detector, or (detector, transform) where the transform sees the site's whole score history."""
+    fn, post = fn if isinstance(fn, tuple) else (fn, None)
     t = (s.dates - s.dates[0]).astype(float)
-    ok = t >= WARMUP_DAYS
-    if s.eval_from is not None:
-        ok &= s.dates >= s.eval_from
-    return s.dates[ok], np.array([fn(t[: i + 1], s.mm[: i + 1]) for i in np.nonzero(ok)[0]])
+    warm = t >= WARMUP_DAYS
+    d, sc = s.dates[warm], np.array([fn(t[: i + 1], s.mm[: i + 1]) for i in np.nonzero(warm)[0]])
+    if post is not None:
+        sc = post(sc)
+    ok = d >= s.eval_from if s.eval_from is not None else np.ones(len(d), bool)
+    return d[ok], sc[ok]
 
 
 def quiet_alarms(d, sc, until, thr) -> tuple[int, float]:
