@@ -55,6 +55,17 @@ def recount(data_dir: Path, spec: dict, result: dict) -> dict:
             "registered_count": result["detectors"][name]["held_out"]["event"]}
 
 
+def population(sites: dict) -> dict:
+    """What the selected landslide events are: type, date clumping and region. Counts only."""
+    from collections import Counter
+    ls = [v for v in sites.values() if v["hazard"] == "landslide"]
+    dates, types = Counter(v["date"] for v in ls), Counter(v["type"] for v in ls)
+    top_date, top_n = dates.most_common(1)[0] if dates else (None, 0)
+    return {"landslide_sites": len(ls), "volcano_sites": len(sites) - len(ls), "landslide_types": dict(types.most_common(6)),
+            "largest_single_date": {"date": top_date, "sites": top_n}, "distinct_landslide_dates": len(dates),
+            "landslide_sites_west_of_114W": sum(v["lon"] < -114 for v in ls), "landslide_sites_east_of_90W": sum(v["lon"] > -90 for v in ls)}
+
+
 def run(data_dir: Path, reg_dir: Path = REG_DIR) -> dict:
     tests = {}
     for p in sorted(reg_dir.glob("p3-*.json")):
@@ -63,8 +74,9 @@ def run(data_dir: Path, reg_dir: Path = REG_DIR) -> dict:
         if res.exists():
             tests[spec["id"]] = recount(data_dir, spec, json.loads(res.read_text()))
     prog = data_dir / "radar" / "opera_disp_sites" / "progress.json"
+    sites = json.loads(prog.read_text()).get("sites", {}) if prog.exists() else {}
     doc = {"title": "Observability recount of the registered detector tests", "kind": "measurement (audit re-computation)",
-           "lead_days": LEAD_DAYS, "event_sites_selected": len(json.loads(prog.read_text()).get("sites", {})) if prog.exists() else None,
+           "lead_days": LEAD_DAYS, "event_sites_selected": len(sites) or None, "event_population": population(sites) if sites else None,
            "tests": tests,
            "caveats": "The registered verdicts are unchanged. A site with no scored radar date in the window could not have been caught "
                       "by any detector; counting it as a miss mixes 'blind' with 'wrong'. Scored date = a radar date in the window "

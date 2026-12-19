@@ -64,3 +64,13 @@ def test_station_candidates_come_from_the_cleaned_audit_when_it_exists(tmp_path)
         "p2-radar-gps-2022-2026": {"candidates": [{"sta": "HOTK", "radar_minus_gps_mm_yr": -9.5, "pairs": 37}]}}}))
     m = m_station_candidates(tmp_path)
     assert m["numbers"] == {"stations_checked": 55, "candidates": 1} and "SAWC (1)" in m["caveats"] and m["table"][0]["window"] == "2022-2026"
+
+
+def test_event_population_counts_date_clumping():
+    from watchtower.lab.observability import population
+    s = {"a": {"hazard": "landslide", "date": "2018-05-18", "type": "Debris Slide", "lon": -82.0},
+         "b": {"hazard": "landslide", "date": "2018-05-18", "type": "Slide", "lon": -120.0},
+         "c": {"hazard": "volcano", "date": "2018-01-14", "type": "San Miguel", "lon": -88.0}}
+    p = population(s)
+    assert p["largest_single_date"] == {"date": "2018-05-18", "sites": 2} and p["volcano_sites"] == 1
+    assert p["landslide_sites_west_of_114W"] == 1 and p["landslide_sites_east_of_90W"] == 1
