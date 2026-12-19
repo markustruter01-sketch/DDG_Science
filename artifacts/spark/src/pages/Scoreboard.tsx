@@ -35,12 +35,48 @@ function TestResult({ t }: { t: Test }) {
   );
 }
 
+type Track = { tests: { id: string; detector: string; locked_at: string; verdict: string; real_events_caught: number; real_events: number;
+  baseline_caught: number; false_alarms_per_site_year: number | null; day_zero: boolean; registration_url: string }[] };
+
+function TrackRecord({ t }: { t: Track }) {
+  const z = t.tests.find((x) => x.day_zero);
+  return (
+    <section className="panel">
+      <p className="label">Track record · every registered test, in order</p>
+      <h2>Where we started, and every step since</h2>
+      {z && (
+        <p className="finding">
+          Day zero, {new Date(z.locked_at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}:
+          the first detector caught {z.real_events_caught} of {z.real_events} real events it had never seen.
+        </p>
+      )}
+      <div className="scroll-x">
+        <table className="table">
+          <thead><tr><th>Test</th><th>Detector</th><th>Real events caught</th><th>Baseline</th><th>False alarms / site-year</th><th>Result</th></tr></thead>
+          <tbody>{t.tests.map((x) => (
+            <tr key={x.id}>
+              <td>{x.day_zero ? 'Day zero' : new Date(x.locked_at).toLocaleDateString('en-AU')}</td>
+              <td className="mono"><a href={x.registration_url} target="_blank" rel="noreferrer">{x.detector}</a></td>
+              <td>{x.real_events_caught} of {x.real_events}</td>
+              <td>{x.baseline_caught} of {x.real_events}</td>
+              <td>{x.false_alarms_per_site_year == null ? '—' : x.false_alarms_per_site_year.toFixed(3)}</td>
+              <td><Status kind={x.verdict === 'PASS' ? 'working' : x.verdict === 'FAIL' ? 'problem' : 'late'}>{x.verdict === 'PASS' ? 'Passed' : x.verdict === 'FAIL' ? 'Failed' : 'Too few events'}</Status></td>
+            </tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">Each detector is tested once on events it has never seen. Fails stay on the record. Nothing is tuned until it passes.</p>
+    </section>
+  );
+}
+
 type Ex = { suites: { total: number; by: { kind: string; hazard: string; split: string; series: number }[] } };
 const KINDS = ['event', 'quiet', 'synthetic'];
 
 export default function Scoreboard() {
   const ex = usePublished<Ex>('results/phase3/exploration.json');
   const test = usePublished<Test>(`results/${TEST_ID}.json`);
+  const track = usePublished<Track>('results/track.json');
   const by = ex.data?.suites.by ?? [];
   const n = (k: string, sp: string) => by.filter((r) => r.kind === k && r.split === sp).reduce((a, r) => a + r.series, 0);
   return (
@@ -51,6 +87,7 @@ export default function Scoreboard() {
         Every registered test will be listed here, pass or fail, with its misses and false alarms.
         Real-event, quiet and synthetic tests are always counted separately.
       </p>
+      {track.data && track.data.tests.length > 0 && <TrackRecord t={track.data} />}
       <section className="panel">
         <h2>Test suites built so far</h2>
         <table className="table">

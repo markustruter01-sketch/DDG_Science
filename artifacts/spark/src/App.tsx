@@ -5,11 +5,13 @@ import Scoreboard from './pages/Scoreboard';
 import Ledger from './pages/Ledger';
 import Movement from './pages/Movement';
 import Accuracy from './pages/Accuracy';
+import Experiments from './pages/Experiments';
 
 const PAGES = [
   { href: '/', label: 'Overview' },
   { href: '/movement', label: 'Movement' },
   { href: '/accuracy', label: 'Accuracy' },
+  { href: '/experiments', label: 'Experiments' },
   { href: '/sources', label: 'Sources' },
   { href: '/scoreboard', label: 'Scoreboard' },
   { href: '/ledger', label: 'Ledger' },
@@ -54,6 +56,7 @@ export default function App() {
         <Route path="/" component={Overview} />
         <Route path="/movement" component={Movement} />
         <Route path="/accuracy" component={Accuracy} />
+        <Route path="/experiments" component={Experiments} />
         <Route path="/sources" component={Sources} />
         <Route path="/scoreboard" component={Scoreboard} />
         <Route path="/ledger" component={Ledger} />

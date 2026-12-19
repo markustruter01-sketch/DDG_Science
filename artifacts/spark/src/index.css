@@ -136,3 +136,11 @@ body { overflow-x: hidden; }
   .nav a { font-size: 11px; padding: 0 2px; }
   .figures.three { grid-template-columns: 1fr 1fr; }
 }
+
+/* Experiments and track record */
+.finding { font-size: 17px; font-weight: 400; line-height: 1.4; color: var(--ng-text); margin: 6px 0 10px; max-width: 62ch; }
+.scroll-x { overflow-x: auto; }
+@media (max-width: 759px) {
+  .nav { overflow-x: auto; justify-content: flex-start; }
+  .nav a { flex: none; padding: 0 10px; font-size: 12px; }
+}
