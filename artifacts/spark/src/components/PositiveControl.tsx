@@ -19,7 +19,8 @@ export function PositiveControl() {
   const x = r.data;
   const dates = [...new Set((s.data ?? []).map((row) => row.date))].sort();
   const lines = x.points.filter((p) => p.read).map((p, i) => {
-    const by = new Map((s.data ?? []).filter((row) => row.point === p.point).map((row) => [row.date, num(row.mm)]));
+    // Only the first unbroken piece: a piece after a gap has an unknown offset, and offsets are never guessed.
+    const by = new Map((s.data ?? []).filter((row) => row.point === p.point && row.segment === '0').map((row) => [row.date, num(row.mm)]));
     return { label: p.point, values: dates.map((d) => by.get(d) ?? null), color: COLORS[i % COLORS.length] };
   });
   const best = x.points.filter((p) => p.passes && p.change).sort((a, b) => a.change!.delta - b.change!.delta)[0];
@@ -42,6 +43,7 @@ export function PositiveControl() {
         </p>
       )}
       {lines.length > 0 && <TimeChart dates={dates} lines={lines} unit="mm, towards the satellite" />}
+      {lines.length > 0 && <p className="note">Each line stops at its first gap in the radar record. Later pieces are left off the chart: how they line up with the earlier piece is unknown, and we never guess it.</p>}
       <Fold title="Each point, and the rules">
         <table className="table">
           <thead><tr><th>Point</th><th>Speed before 2023</th><th>Speed in 2023</th><th>Change</th><th>Moved by mid-2023</th><th>Passed</th></tr></thead>
