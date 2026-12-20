@@ -1,0 +1,88 @@
+{
+ "blind_and_thin_reasons": {
+  "1-2 usable date(s) in the window": 37,
+  "layover or shadow in every frame": 3,
+  "no radar frame covers the site": 2,
+  "no usable date in the window: no radar product in the window": 66,
+  "no usable date in the window: site cell decorrelated": 175,
+  "no usable date in the window: too little background": 1,
+  "too few usable dates before the window to compare with": 103
+ },
+ "by_class": {
+  "blind": 247,
+  "observable": 211,
+  "thin": 140
+ },
+ "by_class_and_hazard": {
+  "landslide": {
+   "blind": 231,
+   "observable": 176,
+   "thin": 137
+  },
+  "volcano": {
+   "blind": 16,
+   "observable": 35,
+   "thin": 3
+  }
+ },
+ "by_class_and_split": {
+  "held-out": {
+   "blind": 71,
+   "observable": 82,
+   "thin": 28
+  },
+  "training": {
+   "blind": 176,
+   "observable": 129,
+   "thin": 112
+  }
+ },
+ "caveats": "Detector-independent: a site rated observable can still be missed. MDC assumes independent noise per date and is checked against planted signals in the lab. Data delay (radar products appear weeks to months after the pass) is not part of this rating; it is scored separately. Fast motion also decorrelates the radar, so a fast failure can make its own site 'blind'; that is real blindness, not a data gap.",
+ "event_sites": 598,
+ "geometry_read": true,
+ "gps_sites": {
+  "mdc_mm_yr_typical_median": 42.7,
+  "noise_mm_median": 3.0,
+  "site_frames": 94
+ },
+ "observable_landslide_geometry": {
+  "good": 62,
+  "poor": 44,
+  "weak": 70
+ },
+ "observable_mdc_mm_yr": {
+  "median": 77.2,
+  "n": 203,
+  "p25": 50.3,
+  "p75": 112.8
+ },
+ "observable_on_continuous_chain": 179,
+ "observable_seen_from_two_or_more_frames": 114,
+ "product": "cube v2 tiles, site 480 m cell minus its 7.7 km block",
+ "rule": "observability-rating/v1",
+ "rule_hash": "1677fd01bbb7e6df389b7de49c1fc16d1e9e54e85c1a4d80452e7f98dcdaff88",
+ "settings": {
+  "baseline_days": 270,
+  "geometry_bands": [
+   [
+    0.5,
+    "good"
+   ],
+   [
+    0.2,
+    "weak"
+   ],
+   [
+    0.0,
+    "poor"
+   ]
+  ],
+  "lead_days": 90,
+  "min_background_cells": 20,
+  "min_for_noise": 10,
+  "min_good_pixels": 26,
+  "min_in_baseline": 5,
+  "min_in_window": 3,
+  "z": 3.0
+ }
+}

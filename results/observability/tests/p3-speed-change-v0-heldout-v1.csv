@@ -1,0 +1,27 @@
+site,hazard,caught,scored_dates_in_window_this_test,rating_class,rating_reason
+gvp-22251,volcano,False,0,observable,
+gvp-22355,volcano,False,0,observable,
+gvp-22416,volcano,False,11,observable,
+gvp-22492,volcano,False,8,observable,
+usgsls-ply228033,landslide,False,0,observable,
+usgsls-pt196565,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt5761,landslide,False,0,thin,2 usable date(s) in the window
+usgsls-pt5762,landslide,False,0,thin,2 usable date(s) in the window
+usgsls-pt5985,landslide,False,1,observable,
+usgsls-pt6016,landslide,False,0,observable,
+usgsls-pt6057,landslide,False,0,observable,
+usgsls-pt6063,landslide,False,5,observable,
+usgsls-pt6092,landslide,False,8,observable,
+usgsls-pt6103,landslide,False,6,observable,
+usgsls-pt6104,landslide,False,0,observable,
+usgsls-pt6258,landslide,False,7,observable,
+usgsls-pt6259,landslide,False,6,observable,
+usgsls-pt6260,landslide,False,6,observable,
+usgsls-pt6292,landslide,False,0,thin,1 usable date(s) in the window
+usgsls-pt6293,landslide,False,0,thin,1 usable date(s) in the window
+usgsls-pt6360,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6364,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6365,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6366,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6367,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6369,landslide,False,0,blind,no usable date in the window: no radar product in the window

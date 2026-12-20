@@ -1,0 +1,105 @@
+site,hazard,caught,scored_dates_in_window_this_test,rating_class,rating_reason
+gvp-22251,volcano,False,0,observable,
+gvp-22266,volcano,False,8,observable,
+gvp-22276,volcano,False,0,thin,1 usable date(s) in the window
+gvp-22311,volcano,False,4,observable,
+gvp-22322,volcano,False,0,thin,1 usable date(s) in the window
+gvp-22355,volcano,False,3,observable,
+gvp-22394,volcano,False,0,thin,2 usable date(s) in the window
+gvp-22401,volcano,False,0,blind,no usable date in the window: site cell decorrelated
+gvp-22416,volcano,False,14,observable,
+gvp-22425,volcano,False,0,blind,no usable date in the window: no radar product in the window
+gvp-22448,volcano,False,6,observable,
+gvp-22458,volcano,False,8,observable,
+gvp-22491,volcano,False,0,blind,no usable date in the window: no radar product in the window
+gvp-22492,volcano,False,8,observable,
+gvp-22540,volcano,False,7,observable,
+gvp-22541,volcano,False,7,observable,
+gvp-22558,volcano,False,0,observable,
+gvp-22559,volcano,False,0,blind,no usable date in the window: no radar product in the window
+gvp-22566,volcano,False,8,observable,
+gvp-22571,volcano,False,7,observable,
+gvp-22582,volcano,False,8,observable,
+gvp-22587,volcano,False,8,observable,
+gvp-22597,volcano,False,8,observable,
+gvp-22602,volcano,False,0,observable,
+gvp-22603,volcano,False,0,observable,
+gvp-22618,volcano,False,8,observable,
+gvp-22657,volcano,False,6,observable,
+gvp-22678,volcano,False,4,observable,
+gvp-22679,volcano,False,6,observable,
+usgsls-ply224198,landslide,False,8,observable,
+usgsls-ply224204,landslide,False,8,observable,
+usgsls-ply226061,landslide,False,7,observable,
+usgsls-ply226064,landslide,False,7,observable,
+usgsls-ply226065,landslide,False,8,observable,
+usgsls-ply228033,landslide,False,7,observable,
+usgsls-pt193476,landslide,False,6,observable,
+usgsls-pt193732,landslide,False,8,observable,
+usgsls-pt196565,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt199803,landslide,False,8,observable,
+usgsls-pt2700,landslide,False,3,observable,
+usgsls-pt3977,landslide,False,4,observable,
+usgsls-pt3978,landslide,False,4,observable,
+usgsls-pt5419,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5420,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5428,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5432,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5439,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5533,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5534,landslide,False,0,thin,too few usable dates before the window to compare with
+usgsls-pt5538,landslide,False,0,observable,
+usgsls-pt5539,landslide,False,0,observable,
+usgsls-pt5545,landslide,False,0,observable,
+usgsls-pt5761,landslide,False,0,thin,2 usable date(s) in the window
+usgsls-pt5762,landslide,False,0,thin,2 usable date(s) in the window
+usgsls-pt5892,landslide,False,0,observable,
+usgsls-pt5893,landslide,False,0,observable,
+usgsls-pt5983,landslide,False,1,observable,
+usgsls-pt5984,landslide,False,2,observable,
+usgsls-pt5985,landslide,False,1,observable,
+usgsls-pt5986,landslide,False,2,observable,
+usgsls-pt6016,landslide,True,8,observable,
+usgsls-pt6024,landslide,False,7,observable,
+usgsls-pt6025,landslide,False,7,observable,
+usgsls-pt6026,landslide,False,7,observable,
+usgsls-pt6027,landslide,False,6,observable,
+usgsls-pt6029,landslide,False,6,observable,
+usgsls-pt6030,landslide,False,6,observable,
+usgsls-pt6031,landslide,False,6,observable,
+usgsls-pt6040,landslide,False,2,observable,
+usgsls-pt6057,landslide,False,2,observable,
+usgsls-pt6061,landslide,False,3,observable,
+usgsls-pt6063,landslide,False,5,observable,
+usgsls-pt6072,landslide,False,0,observable,
+usgsls-pt6092,landslide,False,8,observable,
+usgsls-pt6103,landslide,False,8,observable,
+usgsls-pt6104,landslide,False,7,observable,
+usgsls-pt6111,landslide,False,0,observable,
+usgsls-pt6120,landslide,False,2,thin,too few usable dates before the window to compare with
+usgsls-pt6149,landslide,False,0,thin,2 usable date(s) in the window
+usgsls-pt6248,landslide,False,2,observable,
+usgsls-pt6258,landslide,False,7,observable,
+usgsls-pt6259,landslide,False,6,observable,
+usgsls-pt6260,landslide,False,6,observable,
+usgsls-pt6262,landslide,False,7,observable,
+usgsls-pt6284,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6292,landslide,False,1,thin,1 usable date(s) in the window
+usgsls-pt6293,landslide,False,1,thin,1 usable date(s) in the window
+usgsls-pt6352,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6354,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6358,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6360,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6361,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6364,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6365,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6366,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6367,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6368,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6369,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6370,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt6408,landslide,False,0,blind,no usable date in the window: no radar product in the window
+usgsls-pt86803,landslide,False,7,observable,
+usgsls-pt86806,landslide,False,8,observable,
+usgsls-pt88518,landslide,False,6,observable,
+usgsls-pt89356,landslide,False,7,observable,

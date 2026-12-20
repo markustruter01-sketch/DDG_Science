@@ -24,6 +24,20 @@
  "lead_days": 90,
  "tests": {
   "p3-block-background-v1-heldout-v1": {
+   "by_rating_class": {
+    "blind": {
+     "caught": 0,
+     "events": 19
+    },
+    "observable": {
+     "caught": 1,
+     "events": 69
+    },
+    "thin": {
+     "caught": 0,
+     "events": 16
+    }
+   },
    "event_sites_with_a_series_train_and_held_out": 265,
    "held_out_event_series": 215,
    "held_out_event_sites": 104,
@@ -44,6 +58,20 @@
    "sites_with_no_scored_radar_date_in_window": 43
   },
   "p3-speed-change-v0-heldout-v1": {
+   "by_rating_class": {
+    "blind": {
+     "caught": 0,
+     "events": 7
+    },
+    "observable": {
+     "caught": 0,
+     "events": 15
+    },
+    "thin": {
+     "caught": 0,
+     "events": 4
+    }
+   },
    "event_sites_with_a_series_train_and_held_out": 79,
    "held_out_event_series": 45,
    "held_out_event_sites": 26,
