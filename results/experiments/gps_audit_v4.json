@@ -73,11 +73,11 @@
      "within_bar": 26
     },
     "16943": {
-     "fraction_within_bar": 0.8882,
-     "median_abs_residual_mm_yr": 1.541,
-     "pairs": 161,
-     "rms_residual_mm_yr": 3.004,
-     "within_bar": 143
+     "fraction_within_bar": 0.8939,
+     "median_abs_residual_mm_yr": 1.515,
+     "pairs": 179,
+     "rms_residual_mm_yr": 2.958,
+     "within_bar": 160
     },
     "18902": {
      "fraction_within_bar": 0.9394,
@@ -87,16 +87,16 @@
      "within_bar": 31
     },
     "38501": {
-     "fraction_within_bar": 0.8811,
-     "median_abs_residual_mm_yr": 0.987,
-     "pairs": 143,
-     "rms_residual_mm_yr": 5.693,
-     "within_bar": 126
+     "fraction_within_bar": 0.8875,
+     "median_abs_residual_mm_yr": 0.902,
+     "pairs": 160,
+     "rms_residual_mm_yr": 5.536,
+     "within_bar": 142
     }
    },
    "candidates": [
     {
-     "pairs": 35,
+     "pairs": 37,
      "radar_minus_gps_mm_yr": -9.5,
      "sta": "HOTK"
     },
@@ -114,11 +114,11 @@
     "within_bar": 326
    },
    "with_bad_gps_days_dropped": {
-    "fraction_within_bar": 0.8907,
-    "median_abs_residual_mm_yr": 1.321,
-    "pairs": 366,
-    "rms_residual_mm_yr": 4.25,
-    "within_bar": 326
+    "fraction_within_bar": 0.8953,
+    "median_abs_residual_mm_yr": 1.268,
+    "pairs": 401,
+    "rms_residual_mm_yr": 4.177,
+    "within_bar": 359
    }
   }
  }

@@ -1,0 +1,25 @@
+{
+ "caveat": "Latest product version only, so a first version may have been out earlier. Old passes were reprocessed in bulk; their delay is not a real wait and is shown for context only.",
+ "forward_era": {
+  "frames": 9,
+  "max_days": 179.9,
+  "median_days": 107.9,
+  "min_days": 7.6,
+  "p10_days": 26.6,
+  "p90_days": 166.4,
+  "products": 157,
+  "window_days": 180
+ },
+ "kind": "measurement",
+ "newest_pass_read": "2026-11-19",
+ "registered_delay_days": 167,
+ "title": "How long after the satellite pass is each radar product made?",
+ "whole_archive_context_only": {
+  "max_days": 3621.8,
+  "median_days": 2155.0,
+  "min_days": 7.6,
+  "p10_days": 614.7,
+  "p90_days": 3040.1,
+  "products": 9563
+ }
+}
