@@ -81,6 +81,7 @@ function QuakeCheck() {
     const x = num(r.gps_mm)!, y = num(r.radar_mm)!;
     return { x, y, ok: Math.abs(y - x) <= 10, title: `${r.sta_a} minus ${r.sta_b} · radar ${y} vs GPS ${x} mm` };
   });
+  if (q.isLoading) return null;   // never show "waiting" for a check whose result is still loading
   return (
     <section className="panel">
       <div className="row top">
