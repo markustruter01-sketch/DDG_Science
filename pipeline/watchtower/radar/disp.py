@@ -59,6 +59,31 @@ def rebase(refs: list[str], values: list[float], secs: list[str] | None = None) 
     return out
 
 
+def rebase_segments(refs: list[str], values: list[float], secs: list[str] | None = None) -> tuple[list[float], list[int]]:
+    """Like rebase, but a missing join starts a new segment instead of ending the series.
+
+    Within a segment values are chained exactly as rebase does. Across a missing join the offset
+    between segments is unknown, so it is not guessed: the next segment restarts from its own
+    reference date and gets a new segment number. Speeds and changes may be fitted within segments
+    (one unknown offset per segment); values from different segments must never be subtracted.
+    rebase (and every registered test that used it) is unchanged.
+    """
+    out, seg, offset, prev, prev_sec, sid = [], [], 0.0, 0.0, None, 0
+    current = refs[0] if refs else None
+    for i, (ref, v) in enumerate(zip(refs, values)):
+        if ref != current:
+            if (secs is None or ref == prev_sec) and math.isfinite(prev):
+                offset += prev
+            else:
+                offset, sid = 0.0, sid + 1
+            current = ref
+        prev = v
+        prev_sec = secs[i] if secs is not None else None
+        out.append(v + offset if math.isfinite(v) else math.nan)
+        seg.append(sid)
+    return out, seg
+
+
 def station_series(df: pd.DataFrame) -> pd.DataFrame:
     """One frame's raw product rows -> chained, tide-corrected line-of-sight series in metres, per station.
 

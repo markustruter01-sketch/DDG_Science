@@ -14,12 +14,41 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from watchtower.radar.disp import rebase
-from watchtower.radar.tiles import site_and_background
+from watchtower.radar.disp import rebase, rebase_segments
+from watchtower.radar.tiles import CELL, site_and_background
 from watchtower.suites.factory import MIN_EPOCHS, QUIET_GAP_DAYS, Series, split, synthetic
 
 TILES = Path("radar") / "tiles"
 MIN_BACKGROUND_CELLS = 20   # PROPOSED: a date needs this many background cells to count
+
+
+def tile_rows(data_dir: Path, inner: int = 0, layer: str = "displacement"):
+    """Yield (frame, sta, rows) for every site in every tile file, with every product kept.
+
+    rows: one per product, sorted by (reference, secondary), with the site cell's good-pixel count,
+    site and background values (mm), background cell count, the date's value `v` (site minus
+    background, NaN when the background has too few cells) and `chained` (after ministack
+    chaining; NaN after a missing join), plus `seg_value` and `segment` (rebase_segments: a missing
+    join starts a new segment instead of ending the series). The single source for tile series and
+    observability.
+    """
+    for c in sorted((data_dir / TILES).glob("F*.csv.gz")):
+        frame = int(c.name[1:].split(".")[0])
+        meta = pd.read_csv(c, dtype={k: str for k in ("sta", "reference", "secondary", "generated", "version")})
+        with np.load(c.with_name(c.name.replace(".csv.gz", ".npz"))) as z:
+            grids, good = z[layer], z["good"]
+        n = len(meta)
+        site, bg, nbg, sgood = np.full(n, np.nan), np.full(n, np.nan), np.zeros(n, int), np.zeros(n, int)
+        for i, (r, cc, br, bc) in enumerate(zip(meta.row, meta.col, meta.block_row, meta.block_col)):
+            site[i], bg[i], nbg[i] = site_and_background(grids[i], r, cc, br, bc, inner=inner)
+            sgood[i] = int(good[i][(r - br) // CELL, (cc - bc) // CELL])
+        meta = meta.assign(site_good=sgood, site_mm=site, bg_mm=bg, bg_n=nbg,
+                           v=np.where(nbg >= MIN_BACKGROUND_CELLS, site - bg, np.nan))
+        for sta, g in meta.groupby("sta", sort=True):
+            g = g.sort_values(["reference", "secondary"])
+            refs, vals, secs = g.reference.to_list(), g.v.to_list(), g.secondary.to_list()
+            sv, sid = rebase_segments(refs, vals, secs)
+            yield frame, sta, g.assign(chained=rebase(refs, vals, secs), seg_value=sv, segment=sid)
 
 
 def tile_series(data_dir: Path, inner: int = 0, layer: str = "displacement") -> list[Series]:
@@ -27,32 +56,20 @@ def tile_series(data_dir: Path, inner: int = 0, layer: str = "displacement") -> 
     pilot = json.loads((data_dir / "radar" / "opera_disp_s1" / "progress.json").read_text())["frames"]
     gps = {f"gps-{s}": (la, lo) for fp in pilot.values() for s, lo, la in fp["stations"]}
     out = []
-    for c in sorted((data_dir / TILES).glob("F*.csv.gz")):
-        frame = int(c.name[1:].split(".")[0])
-        meta = pd.read_csv(c, dtype={k: str for k in ("sta", "reference", "secondary")})
-        with np.load(c.with_name(c.name.replace(".csv.gz", ".npz"))) as z:
-            grids = z[layer]
-        vals = np.full(len(meta), np.nan)
-        for i, (r, cc, br, bc) in enumerate(zip(meta.row, meta.col, meta.block_row, meta.block_col)):
-            s, b, n = site_and_background(grids[i], r, cc, br, bc, inner=inner)
-            if n >= MIN_BACKGROUND_CELLS:
-                vals[i] = s - b
-        meta = meta.assign(v=vals)
-        for sta, g in meta.groupby("sta", sort=True):
-            g = g.sort_values(["reference", "secondary"])
-            ch = np.array(rebase(g.reference.to_list(), g.v.to_list(), g.secondary.to_list()))
-            ok = np.isfinite(ch)
-            if ok.sum() < MIN_EPOCHS:
-                continue
-            d = pd.to_datetime(g.secondary[ok], format="%Y%m%dT%H%M%SZ").values.astype("datetime64[D]")
-            if sta in gps:
-                la, lo = gps[sta]
-                out.append(Series(f"{sta}@{frame}", "quiet", "none", la, lo, frame, d, ch[ok], quiet_until=d[-1]))
-            elif sta in sites:
-                info = sites[sta]
-                ev = np.datetime64(info["date"])
-                out.append(Series(sta, "event", info["hazard"], info["lat"], info["lon"], frame, d, ch[ok], event_date=ev,
-                                  quiet_until=ev - np.timedelta64(QUIET_GAP_DAYS, "D"), meta={"type": info["type"]}))
+    for frame, sta, g in tile_rows(data_dir, inner, layer):
+        ch = g.chained.to_numpy(float)
+        ok = np.isfinite(ch)
+        if ok.sum() < MIN_EPOCHS:
+            continue
+        d = pd.to_datetime(g.secondary[ok], format="%Y%m%dT%H%M%SZ").values.astype("datetime64[D]")
+        if sta in gps:
+            la, lo = gps[sta]
+            out.append(Series(f"{sta}@{frame}", "quiet", "none", la, lo, frame, d, ch[ok], quiet_until=d[-1]))
+        elif sta in sites:
+            info = sites[sta]
+            ev = np.datetime64(info["date"])
+            out.append(Series(sta, "event", info["hazard"], info["lat"], info["lon"], frame, d, ch[ok], event_date=ev,
+                              quiet_until=ev - np.timedelta64(QUIET_GAP_DAYS, "D"), meta={"type": info["type"]}))
     return out
 
 

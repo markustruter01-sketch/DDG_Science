@@ -43,6 +43,7 @@ def recount(data_dir: Path, spec: dict, result: dict) -> dict:
         r["series"] += 1
         r["scored_dates"] = max(r["scored_dates"], int(np.isfinite(sc[m]).sum()))
         r["hit"] = r["hit"] or E.hit(d, sc, s.event_date, thr)[0]
+    rows = rated_misses(data_dir, spec["id"], sites)
     n = len(sites)
     any_ = [r for r in sites.values() if r["scored_dates"] >= 1]
     enough = [r for r in sites.values() if r["scored_dates"] >= ENOUGH]
@@ -52,7 +53,26 @@ def recount(data_dir: Path, spec: dict, result: dict) -> dict:
             "hits_by_site": int(sum(r["hit"] for r in sites.values())),
             f"hits_among_sites_with_at_least_{ENOUGH}_scored_dates": int(sum(r["hit"] for r in enough)),
             "event_sites_with_a_series_train_and_held_out": len({s.site for s in train + held if s.kind == "event"}),
-            "registered_count": result["detectors"][name]["held_out"]["event"]}
+            "registered_count": result["detectors"][name]["held_out"]["event"],
+            "by_rating_class": rows}
+
+
+def rated_misses(data_dir: Path, test_id: str, sites: dict) -> dict:
+    """Write results/observability/tests/<id>.csv: every held-out event of a registered test, caught or not, with
+    its observability rating (watchtower.observability.rating) beside it. Returns caught / events per rating class."""
+    import pandas as pd
+    p = data_dir / "results" / "observability" / "events.csv"
+    if not p.exists():
+        return {}
+    rating = pd.read_csv(p).set_index("site")
+    rows = [{"site": k, "hazard": v["hazard"], "caught": bool(v["hit"]), "scored_dates_in_window_this_test": v["scored_dates"],
+             "rating_class": rating["class"].get(k, "not rated"), "rating_reason": rating["reason"].get(k, "")}
+            for k, v in sorted(sites.items())]
+    out = data_dir / "results" / "observability" / "tests"
+    out.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(out / f"{test_id}.csv", index=False)
+    return {c: {"events": int(len(g)), "caught": int(g.caught.sum())} for c, g in df.groupby("rating_class")}
 
 
 def population(sites: dict) -> dict:

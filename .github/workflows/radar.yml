@@ -31,13 +31,17 @@ jobs:
       - name: Run radar loader
         id: run
         continue-on-error: true
-        run: watchtower run data opera_disp_s1 opera_disp_sites opera_disp_quake
+        run: watchtower run data opera_disp_s1 opera_disp_sites opera_disp_quake opera_disp_static
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
       - name: Run registered Phase 2 checks (each runs once, when its data is complete)
         id: acc
         continue-on-error: true
         run: watchtower accuracy data
+      - name: Observability rating (can the radar see each site and event)
+        id: obs
+        continue-on-error: true
+        run: watchtower observability data
       - name: Phase 3 suites, calibration on training suites, forward ledger
         id: p3
         continue-on-error: true
@@ -60,5 +64,5 @@ jobs:
           git commit -m "radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
           git push origin data
       - name: Fail the run if the loader or a check failed
-        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure' || steps.p3.outcome == 'failure' || steps.lab.outcome == 'failure' || steps.fc.outcome == 'failure'
+        if: steps.run.outcome == 'failure' || steps.acc.outcome == 'failure' || steps.p3.outcome == 'failure' || steps.lab.outcome == 'failure' || steps.fc.outcome == 'failure' || steps.obs.outcome == 'failure'
         run: exit 1

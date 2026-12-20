@@ -72,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     fc.add_argument("data_dir")
     lb = sub.add_parser("lab", help="run the experiment batches that only need data already read")
     lb.add_argument("data_dir")
+    ob = sub.add_parser("observability", help="rate every site and event: can the radar see it (observability rating v1)")
+    ob.add_argument("data_dir")
     pr = sub.add_parser("probe", help="fetch a tiny sample from no-login sources and print its shape")
     pr.add_argument("ids", nargs="*")
     args = ap.parse_args(argv)
@@ -81,6 +83,12 @@ def main(argv: list[str] | None = None) -> int:
         n = league.issue(Path(args.data_dir))
         doc = league.score(Path(args.data_dir))
         print(json.dumps({"issued_now": n, **{k: doc[k] for k in ("forecasts_issued", "forecasts_scored", "next_target_to_score")}}, indent=1))
+        return 0
+
+    if args.cmd == "observability":
+        from watchtower.observability import rating
+        doc = rating.build(Path(args.data_dir))
+        print(json.dumps({k: doc[k] for k in ("rule", "event_sites", "by_class", "observable_on_continuous_chain", "geometry_read")}, indent=1))
         return 0
 
     if args.cmd == "lab":

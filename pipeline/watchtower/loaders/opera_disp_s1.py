@@ -41,7 +41,6 @@ from watchtower.sources import require_loadable
 
 SOURCE_ID = "opera_disp_s1"
 SHORT_NAME = "OPERA_L3_DISP-S1_V1"
-STATIC_NAME = "OPERA_L3_DISP-S1-STATIC_V1"
 # First radar proving ground: the four frames over GPS station P311 (eastern Sierra / Owens Valley),
 # two ascending and two descending, as listed by CMR on 19 Dec 2026. PROPOSED choice, widen later.
 PILOT_POINT = (-118.5198, 37.1776)
@@ -106,36 +105,10 @@ LOS_COLUMNS = ["frame", "sta", "los_east", "los_north", "los_up", "layover_shado
 
 
 def read_frame_los(frame: int, stations, bbox, search=cmr.search) -> list[dict]:
-    """Look vector and layover/shadow flag at each station, from the frame's static GeoTIFFs.
+    """Look vector and layover/shadow flag at each station (watchtower.radar.static owns the reading)."""
+    from watchtower.radar.static import read_static
 
-    Layout read on 19 Dec 2026 (probe run 50393742938): *_line_of_sight_enu.tif has 3 float32 bands,
-    east/north/up of the unit vector from ground to satellite, nodata 0; *_layover_shadow_mask.tif
-    is uint8, 0 = not masked, 1 shadow, 2 layover, 3 both, 255 fill.
-    """
-    import rasterio
-    from pyproj import Transformer
-
-    from watchtower.fetch import resolve_signed_url
-    from watchtower.radar.remote import token
-
-    st = [g for g in search(STATIC_NAME, bbox, any_file=True) if f"_F{frame:05d}_" in g["name"]]
-    if not st:
-        raise RuntimeError(f"{SOURCE_ID}: no static layers listed for frame {frame}")
-    pick = lambda end: next((u for u in st[0]["urls"] if u.endswith(end)), None)  # noqa: E731
-    los, mask = pick("_line_of_sight_enu.tif"), pick("_layover_shadow_mask.tif")
-    if not los or not mask:
-        raise RuntimeError(f"{SOURCE_ID}: frame {frame} static files changed: {st[0]['urls']}")
-    tok = token()
-    out = {sta: {"frame": frame, "sta": sta} for sta, _, _ in stations}
-    for url, names in ((los, ("los_east", "los_north", "los_up")), (mask, ("layover_shadow",))):
-        with rasterio.open("/vsicurl/" + resolve_signed_url(url, tok)) as r:
-            tr = Transformer.from_crs("EPSG:4326", r.crs, always_xy=True)
-            for sta, lon, lat in stations:
-                row, col = r.index(*tr.transform(lon, lat))
-                v = r.read(window=rasterio.windows.Window(col, row, 1, 1))[:, 0, 0]
-                for n, x in zip(names, v):
-                    out[sta][n] = None if x == r.nodata else (int(x) if n == "layover_shadow" else round(float(x), 6))
-    return list(out.values())
+    return [{k: r[k] for k in LOS_COLUMNS} for r in read_static(frame, stations, bbox, search)]
 
 
 def pick_stations(data_dir: Path, poly) -> list[tuple[str, float, float]]:

@@ -60,6 +60,12 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
         if left != 0:
             out.append({"id": spec["id"], "status": "waiting", "detail": f"radar reads left: {left}"})
             continue
+        obs = None
+        if th.get("observability"):  # handoff D53: events the radar could not see are counted apart, never as misses
+            obs, why = observability_classes(data_dir, th["observability"])
+            if obs is None:
+                out.append({"id": spec["id"], "status": "refused", "detail": why})
+                continue
         if tiles:
             from watchtower.suites import tiles as tile_suites
             train, held = tile_suites.suites(data_dir, inner=th["inner_cells"])
@@ -72,12 +78,17 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
             thr = 0.5 if name == "always_quiet/baseline" else E.calibrate(tr, spec["thresholds"]["budget_false_alarms_per_site_year"])
             scored_ho = [(s, *E.scores(s, fn)) for s in held]
             ho = E.score_set(scored_ho, thr)
+            by = {}
+            for s, d, sc in scored_ho:
+                if s.kind == "event":
+                    by[s.site] = by.get(s.site, False) or E.hit(d, sc, s.event_date, thr)[0]
             if th.get("count_events_by") == "site":  # a site seen by several radar frames is one event
-                by = {}
-                for s, d, sc in scored_ho:
-                    if s.kind == "event":
-                        by[s.site] = by.get(s.site, False) or E.hit(d, sc, s.event_date, thr)[0]
                 ho["event"].update({"series": ho["event"]["suites"], "suites": len(by), "hits": int(sum(by.values()))})
+            if obs is not None:
+                ho["event"]["by_observability"] = by_class(by, obs)
+                if th["observability"].get("score_only") == "observable":   # the bar applies to events the radar could see
+                    seen = ho["event"]["by_observability"].get("observable", {"events": 0, "caught": 0})
+                    ho["event"].update({"suites": seen["events"], "hits": seen["caught"]})
             ho["event"]["hit_rate_95"] = wilson(ho["event"]["hits"], ho["event"]["suites"])
             res[name] = {"threshold_from_training": thr if np.isfinite(thr) else None, "training": E.score_set(tr, thr), "held_out": ho}
         doc = {"id": spec["id"], "spec_hash": reg["spec_hash"], "locked_at": reg["locked_at"], "code_commit": code_commit,
@@ -87,6 +98,29 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
         res_path.parent.mkdir(parents=True, exist_ok=True)
         res_path.write_text(json.dumps(doc, indent=1, sort_keys=True, default=float) + "\n")
         out.append({"id": spec["id"], "status": "result recorded", "verdict": doc["verdict"]})
+    return out
+
+
+def observability_classes(data_dir: Path, ob: dict) -> tuple[dict | None, str]:
+    """{site: class} from the published rating, only if it was built by the exact rule the test locked."""
+    import pandas as pd
+
+    from watchtower.observability import rating
+    if ob.get("rule") != rating.RULE or ob.get("rule_hash") != rating.rule_hash():
+        return None, f"observability rule changed since the test was locked (locked {ob.get('rule')} {str(ob.get('rule_hash'))[:12]})"
+    meta = data_dir / rating.OUT / "rating.json"
+    if not meta.exists() or json.loads(meta.read_text()).get("rule_hash") != ob["rule_hash"]:
+        return None, "the published rating was not built by the locked rule; run `watchtower observability` first"
+    ev = pd.read_csv(data_dir / rating.OUT / "events.csv")
+    return dict(zip(ev.site, ev["class"])), ""
+
+
+def by_class(hits: dict, classes: dict) -> dict:
+    out: dict[str, dict] = {}
+    for site, hit in hits.items():
+        r = out.setdefault(classes.get(site, "not rated"), {"events": 0, "caught": 0})
+        r["events"] += 1
+        r["caught"] += int(hit)
     return out
 
 
