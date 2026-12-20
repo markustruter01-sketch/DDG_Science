@@ -72,7 +72,7 @@ export default function Experiments() {
         <p className="finding">These are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
         <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. Results so far come from a small test area in California.</p>
       </section>
-      {b1.isLoading && <section className="panel empty"><Status kind="none">Checking</Status></section>}
+      {(b1.isLoading || b2.isLoading) ? <section className="panel empty"><Status kind="none">Checking</Status></section> : <>
       <p className="label">Results in · {done.length}</p>
       <div className="cards">{done.map((e) => <Card key={e.id} e={e} results={resultsFor(e)} />)}</div>
       <section className="panel">
@@ -80,6 +80,7 @@ export default function Experiments() {
           <div className="cards">{todo.map((e) => <Card key={e.id} e={e} results={[]} />)}</div>
         </Fold>
       </section>
+      </>}
       {b1.data && <p className="note">Radar: {b1.data.source}.</p>}
       <Next href="/experiments" />
     </main>
