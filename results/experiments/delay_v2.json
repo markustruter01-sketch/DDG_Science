@@ -1,0 +1,119 @@
+{
+ "caveat": "First CMR insert date over every listed version. A version NASA withdrew from the listing cannot be seen, so a first availability could have been earlier. Metadata only; no radar values read.",
+ "failures_sample": [],
+ "frames_failed": 0,
+ "frames_queried": 186,
+ "kind": "measurement",
+ "last_12_months_all": {
+  "max_days": 338.0,
+  "median_days": 134.6,
+  "p10_days": 31.4,
+  "p90_days": 225.7,
+  "passes": 3424
+ },
+ "last_12_months_by_pass_month": {
+  "2025-12": {
+   "max_days": 338.0,
+   "median_days": 237.7,
+   "p10_days": 231.3,
+   "p90_days": 330.7,
+   "passes": 90
+  },
+  "2026-01": {
+   "max_days": 325.1,
+   "median_days": 220.3,
+   "p10_days": 203.7,
+   "p90_days": 302.6,
+   "passes": 170
+  },
+  "2026-02": {
+   "max_days": 294.7,
+   "median_days": 195.3,
+   "p10_days": 175.1,
+   "p90_days": 278.6,
+   "passes": 166
+  },
+  "2026-03": {
+   "max_days": 266.0,
+   "median_days": 240.0,
+   "p10_days": 150.3,
+   "p90_days": 258.7,
+   "passes": 171
+  },
+  "2026-04": {
+   "max_days": 235.0,
+   "median_days": 215.1,
+   "p10_days": 139.0,
+   "p90_days": 229.6,
+   "passes": 244
+  },
+  "2026-05": {
+   "max_days": 205.4,
+   "median_days": 187.0,
+   "p10_days": 176.6,
+   "p90_days": 199.9,
+   "passes": 340
+  },
+  "2026-06": {
+   "max_days": 175.9,
+   "median_days": 157.6,
+   "p10_days": 146.4,
+   "p90_days": 170.7,
+   "passes": 437
+  },
+  "2026-07": {
+   "max_days": 145.1,
+   "median_days": 128.3,
+   "p10_days": 116.0,
+   "p90_days": 140.6,
+   "passes": 407
+  },
+  "2026-08": {
+   "max_days": 114.0,
+   "median_days": 97.9,
+   "p10_days": 85.2,
+   "p90_days": 110.4,
+   "passes": 416
+  },
+  "2026-09": {
+   "max_days": 83.7,
+   "median_days": 67.4,
+   "p10_days": 55.6,
+   "p90_days": 79.0,
+   "passes": 382
+  },
+  "2026-10": {
+   "max_days": 54.2,
+   "median_days": 38.6,
+   "p10_days": 25.3,
+   "p90_days": 49.5,
+   "passes": 352
+  },
+  "2026-11": {
+   "max_days": 24.9,
+   "median_days": 13.6,
+   "p10_days": 2.2,
+   "p90_days": 22.0,
+   "passes": 214
+  },
+  "2026-12": {
+   "max_days": 3.0,
+   "median_days": 1.6,
+   "p10_days": 1.1,
+   "p90_days": 2.1,
+   "passes": 35
+  }
+ },
+ "newest_listing": "2026-12-19",
+ "recent": {
+  "frames": 180,
+  "max_days": 2634.4,
+  "median_days": 163.6,
+  "note": "products first listed in the last 30 days; passes not yet listed are missing, so this reads low",
+  "p10_days": 35.3,
+  "p90_days": 1797.1,
+  "passes": 3705,
+  "window_days": 30
+ },
+ "title": "How long after the satellite pass does NASA first list each radar product?"
+}

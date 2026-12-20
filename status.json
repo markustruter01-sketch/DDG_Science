@@ -1,5 +1,5 @@
 {
- "code_commit": "1f3b4647e36d6c12e2b9681793a4a5768414ad75",
+ "code_commit": "410b3b003ef4a35b50e94f5c405a70f0a09fffb8",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,8 +12,29 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T02:38:15.311368+00:00",
+ "generated_at": "2026-12-20T02:45:52.286753+00:00",
  "loads": [
+  {
+   "landslides": 620796,
+   "ok": true,
+   "skipped": "refreshed less than 7 days ago",
+   "source_id": "iffi"
+  },
+  {
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
+   "source_id": "usgs_slow_landslides"
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -99,27 +120,6 @@
    "static_failures_sample": [],
    "static_sites_read": 0,
    "train_sites": 302
-  },
-  {
-   "landslides": 620796,
-   "ok": true,
-   "skipped": "refreshed less than 7 days ago",
-   "source_id": "iffi"
-  },
-  {
-   "area_m2_median": 333357,
-   "by_flag": {
-    "ALOS": 146,
-    "ALOS-2": 242,
-    "both": 229,
-    "rock glacier": 89
-   },
-   "multi_ring": 0,
-   "no_outline": 1,
-   "ok": true,
-   "rows_in": 706,
-   "rows_out": 706,
-   "source_id": "usgs_slow_landslides"
   },
   {
    "failed": 0,
@@ -223,6 +223,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50571064483",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50571998680",
  "schema": 1
 }

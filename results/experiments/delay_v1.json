@@ -12,7 +12,8 @@
  },
  "kind": "measurement",
  "newest_pass_read": "2026-11-19",
- "registered_delay_days": 167,
+ "registered_delay_days": null,
+ "status": "VOID (20 Dec 2026): used the latest stored version's generation time; every recent product held had been re-made in one NASA batch on 19-27 Nov 2026, so this measured that batch, not the wait. See delay_v2.json.",
  "title": "How long after the satellite pass is each radar product made?",
  "whole_archive_context_only": {
   "max_days": 3621.8,
