@@ -233,11 +233,10 @@ a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thic
   .home-hero h1 { font-size: 32px; }
 }
 
-/* Home: nothing overlaps (20 Dec 2026). Numbers sit in their own row; the globe gets its own space below and to the right of the pitch. */
+/* Home: nothing overlaps (20 Dec 2026). Same layout as before: numbers across the top, globe centred. The globe is
+   drawn in its own space below the numbers, so it is a little smaller and lower and never sits behind them. */
 @media (min-width: 760px) {
   .home { display: flex; flex-direction: column; padding-top: 76px; }
   .home-stats { position: static; padding: 0 24px 8px; }
-  .globe { position: relative; inset: auto; flex: 1; min-height: 0; margin-left: 40%; }
-  .home-hero { max-width: min(560px, calc(40% - 40px)); }
-  .home-hero h1 { font-size: clamp(30px, 3.2vw, 46px); }
+  .globe { position: relative; inset: auto; flex: 1; min-height: 0; margin: 12px 0 28px; }
 }
