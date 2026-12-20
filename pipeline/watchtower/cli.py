@@ -139,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
         from watchtower.accuracy import positive_control, quake
         out += quake.run_registered(Path(args.data_dir), fetch, code_commit=git_commit())
         out += positive_control.run_registered(Path(args.data_dir), code_commit=git_commit())
+        from watchtower.accuracy import slow_sight
+        out += slow_sight.run_registered(Path(args.data_dir), code_commit=git_commit())
         print(json.dumps(out, indent=1))
         return 0
 
