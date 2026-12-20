@@ -4,7 +4,7 @@ import { logger } from "../lib/logger";
 
 // Published pipeline files the dashboard charts read, passed through with a one-minute cache.
 // Only these names, so this is not a general proxy.
-const ALLOWED = /^(radar\/opera_disp_s1\/(series|progress)\.json|radar\/opera_disp_sites\/progress\.json|results\/[a-z0-9-]+(\.stations|\.pairs)?\.(json|csv)|results\/phase3\/exploration\.json|results\/experiments\/(batch[0-9]+|gps_audit_v[0-9]+|detectability_v[0-9]+|observability_v[0-9]+)\.json|results\/observability\/(rating\.json|events\.csv|tests\/[a-z0-9-]+\.csv)|ledger\/summary\.json)$/;
+const ALLOWED = /^(radar\/opera_disp_s1\/(series|progress)\.json|radar\/opera_disp_sites\/progress\.json|results\/[a-z0-9-]+(\.stations|\.pairs|\.points|\.placebo|\.controls)?\.(json|csv)|results\/phase3\/exploration\.json|results\/experiments\/(batch[0-9]+|gps_audit_v[0-9]+|detectability_v[0-9]+|observability_v[0-9]+)\.json|results\/observability\/(rating\.json|events\.csv|tests\/[a-z0-9-]+\.csv)|ledger\/summary\.json)$/;
 
 const router: IRouter = Router();
 

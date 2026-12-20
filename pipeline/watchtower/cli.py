@@ -131,8 +131,9 @@ def main(argv: list[str] | None = None) -> int:
 
         fetch = lambda sta: parse_tenv3(get(SERIES.format(sta=sta)), sta)  # noqa: E731
         out = run_registered(Path(args.data_dir), fetch, code_commit=git_commit())
-        from watchtower.accuracy import quake
+        from watchtower.accuracy import positive_control, quake
         out += quake.run_registered(Path(args.data_dir), fetch, code_commit=git_commit())
+        out += positive_control.run_registered(Path(args.data_dir), code_commit=git_commit())
         print(json.dumps(out, indent=1))
         return 0
 

@@ -76,6 +76,53 @@ def _save(base: Path, f: int, meta: pd.DataFrame, arrs: dict) -> None:
     (base / f"F{f}.npz").write_bytes(buf.getvalue())
 
 
+def run_pool(tasks: list[tuple[dict, list]], reader, workers: int, budget_s: float):
+    """Read (product, points) tasks in parallel, starting no new file after budget_s. One place for the worker loop.
+
+    Returns (rows by frame, failures, products done, bytes fetched). A failed read is counted, never retried silently.
+    """
+    t0 = time.time()
+    new: dict[int, list] = {}
+    failures, done, nbytes = [], 0, 0
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        pending, it = {}, iter(tasks)
+        while True:
+            while len(pending) < workers * 2 and time.time() - t0 < budget_s:
+                t = next(it, None)
+                if t is None:
+                    break
+                pending[ex.submit(reader, t[0], t[1])] = t[0]
+            if not pending:
+                break
+            fut = next(as_completed(pending))
+            g = pending.pop(fut)
+            try:
+                res = fut.result()
+                new.setdefault(res["frame"], []).extend(res["rows"])
+                nbytes += res["bytes"] or 0
+                done += 1
+            except Exception as e:
+                failures.append(f"{g['name']}: {e}"[:300])
+    return new, failures, done, nbytes
+
+
+def merge(base: Path, store: dict, new: dict) -> int:
+    """Append new rows to each frame's files (latest read wins on duplicates). Returns rows kept."""
+    total = 0
+    for f, rows in new.items():
+        if not rows:
+            continue
+        meta, arrs = store[f] if f in store else _load(base, f)
+        add = pd.DataFrame([{k: r[k] for k in COLUMNS} for r in rows], columns=COLUMNS)
+        arrs = {k: np.concatenate([arrs[k], np.stack([r[src] for r in rows])]) for k, src in ARRAYS.items()}
+        meta = pd.concat([meta, add], ignore_index=True)
+        keep = ~meta.duplicated(["reference", "secondary", "sta"], keep="last").to_numpy()
+        base.mkdir(parents=True, exist_ok=True)
+        _save(base, f, meta[keep].reset_index(drop=True), {k: v[keep] for k, v in arrs.items()})
+        total += int(keep.sum())
+    return total
+
+
 def load(out_dir: Path, search=cmr.search, reader=read_tiles, workers: int = WORKERS, budget_s: float = TIME_BUDGET_S) -> dict:
     require_loadable(SOURCE_ID)
     t0 = time.time()
@@ -112,39 +159,8 @@ def load(out_dir: Path, search=cmr.search, reader=read_tiles, workers: int = WOR
                 tasks.append((1, g, pl_pts))
     tasks.sort(key=lambda t: (t[0], t[1]["frame"], t[1]["sec"]))
 
-    new: dict[int, list] = {}
-    failures, done, nbytes = [], 0, 0
-    with ProcessPoolExecutor(max_workers=workers) as ex:
-        pending, it = {}, iter(tasks)
-        while True:
-            while len(pending) < workers * 2 and time.time() - t0 < budget_s:
-                t = next(it, None)
-                if t is None:
-                    break
-                pending[ex.submit(reader, t[1], t[2])] = t[1]
-            if not pending:
-                break
-            fut = next(as_completed(pending))
-            g = pending.pop(fut)
-            try:
-                res = fut.result()
-                new.setdefault(res["frame"], []).extend(res["rows"])
-                nbytes += res["bytes"] or 0
-                done += 1
-            except Exception as e:
-                failures.append(f"{g['name']}: {e}"[:300])
-
-    rows_total = 0
-    for f, rows in new.items():
-        if not rows:
-            continue
-        meta, arrs = store[f]
-        add = pd.DataFrame([{k: r[k] for k in COLUMNS} for r in rows], columns=COLUMNS)
-        arrs = {k: np.concatenate([arrs[k], np.stack([r[src] for r in rows])]) for k, src in ARRAYS.items()}
-        meta = pd.concat([meta, add], ignore_index=True)
-        keep = ~meta.duplicated(["reference", "secondary", "sta"], keep="last").to_numpy()
-        _save(base, f, meta[keep].reset_index(drop=True), {k: v[keep] for k, v in arrs.items()})
-        rows_total += int(keep.sum())
+    new, failures, done, nbytes = run_pool([(g, pts) for _, g, pts in tasks], reader, workers, budget_s - (time.time() - t0))
+    rows_total = merge(base, store, new)
     left = len(tasks) - done
     base.mkdir(parents=True, exist_ok=True)
     (base / "progress.json").write_text(json.dumps({"reads_left": left, "frames": len(store), "grid": 16, "cell_m": 480,
