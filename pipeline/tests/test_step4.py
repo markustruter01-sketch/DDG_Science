@@ -36,19 +36,22 @@ def test_detector_registrations_must_state_noise_and_delay(tmp_path):
     assert register(tmp_path, spec)["spec"]["id"] == "x"
 
 
-def test_delay_measurement_and_lookup(tmp_path):
+def test_delay_v2_uses_first_listing_and_voids_v1(tmp_path):
     from watchtower.lab import delay
     from watchtower.radar.availability import lookup, product_times
     st = tmp_path / "radar" / "tiles"
     st.mkdir(parents=True)
-    rows = [{"frame": 7, "reference": "20160101T000000Z", "secondary": "20160201T000000Z", "generated": "20250101T000000Z",
-             "version": "1.0", "sta": "a"}]
-    rows += [{"frame": 7, "reference": "20260101T000000Z", "secondary": f"202611{d:02d}T000000Z",
-              "generated": f"202611{d + 4:02d}T000000Z", "version": "1.0", "sta": "a"} for d in range(1, 21)]
-    pd.DataFrame(rows).to_csv(st / "F7.csv.gz", index=False)
-    t = product_times(tmp_path)
-    assert len(t) == 21 and lookup(t)[(7, "2026-11-05")] == "2026-11-09T00:00:00Z"
-    doc = delay.run(tmp_path)
-    assert doc["forward_era"]["products"] == 20 and doc["forward_era"]["median_days"] == 4.0 and doc["registered_delay_days"] == 4
-    assert doc["whole_archive_context_only"]["max_days"] > 3000
-    assert json.loads((tmp_path / "results" / "experiments" / "delay_v1.json").read_text())["registered_delay_days"] == 4
+    pd.DataFrame([{"frame": 7, "reference": "20260101T000000Z", "secondary": "20261105T000000Z", "generated": "20261109T000000Z",
+                   "version": "1.0", "sta": "a"}]).to_csv(st / "F7.csv.gz", index=False)
+    assert lookup(product_times(tmp_path))[(7, "2026-11-05")] == "2026-11-09T00:00:00Z"
+    pd.DataFrame([{"frame": 7, "sta": "a", "lon": -120.0, "lat": 35.0}]).to_csv(st / "static.csv", index=False)
+    (tmp_path / "results" / "experiments").mkdir(parents=True)
+    (tmp_path / "results" / "experiments" / "delay_v1.json").write_text(json.dumps({"registered_delay_days": 167}))
+    gr = [{"frame": 7, "sec": f"202612{d:02d}T000000Z", "inserted": f"2026-12-{d + 2:02d}T00:00:00Z"} for d in range(1, 21)]
+    gr += [{"frame": 7, "sec": "20261201T000000Z", "inserted": "2026-12-09T00:00:00Z"}]      # a later version: ignored
+    gr += [{"frame": 7, "sec": "20260601T000000Z", "inserted": "2026-11-20T00:00:00Z"}]      # backlog batch
+    doc = delay.run(tmp_path, search=lambda name, bbox: gr, short_name="X")
+    assert doc["recent"]["passes"] == 20 and doc["recent"]["median_days"] == 2.0
+    assert doc["last_12_months_all"]["max_days"] > 150
+    v1 = json.loads((tmp_path / "results" / "experiments" / "delay_v1.json").read_text())
+    assert v1["status"].startswith("VOID") and v1["registered_delay_days"] is None

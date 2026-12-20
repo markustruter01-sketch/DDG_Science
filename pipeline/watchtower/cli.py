@@ -58,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", help="validate the source registry")
     sub.add_parser("queue", help="print the verification queue")
     sub.add_parser("sources-json", help="print the sources export for the dashboard")
+    p_dl = sub.add_parser("delay", help="measure NASA's product delay from listing dates (metadata only; weekly)")
+    p_dl.add_argument("data_dir")
     sub.add_parser("licence-report", help="what a commercial flag would switch off")
     sub.add_parser("ledger-verify", help="verify the ledger chain and all digests")
     sub.add_parser("ledger-digest", help="write today's digest")
@@ -97,8 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         ga = gps_audit.run_v4(Path(args.data_dir))  # first: batch 1 reads its candidates
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
-        dl = delay.run(Path(args.data_dir))
-        heads["delay_p90_days_forward"] = dl["forward_era"].get("p90_days")
+        delay.void_v1(Path(args.data_dir))   # the measurement itself runs weekly (command: delay)
         st = stacking.run(Path(args.data_dir))
         heads["stacking"] = {h: v["events"].get("last_90_days_mean_mm") for h, v in st["by_hazard"].items()}
         dt = detectability.run(Path(args.data_dir))
@@ -146,6 +147,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"registry ok: {len(sources)} sources, {len(platforms)} platforms")
     elif args.cmd == "queue":
         print(verification_queue())
+    elif args.cmd == "delay":
+        from watchtower.lab import delay as delay_m
+        d = delay_m.run(Path(args.data_dir))
+        print(json.dumps({k: d.get(k) for k in ("frames_queried", "frames_failed", "recent", "last_12_months_all")}, indent=1))
     elif args.cmd == "sources-json":
         print(json.dumps(sources_export(), indent=1, sort_keys=True))
     elif args.cmd == "licence-report":
