@@ -37,8 +37,14 @@
    "thin": 112
   }
  },
+ "by_class_continuous_chain": {
+  "blind": 347,
+  "observable": 179,
+  "thin": 72
+ },
  "caveats": "Detector-independent: a site rated observable can still be missed. MDC assumes independent noise per date and is checked against planted signals in the lab. Data delay (radar products appear weeks to months after the pass) is not part of this rating; it is scored separately. Fast motion also decorrelates the radar, so a fast failure can make its own site 'blind'; that is real blindness, not a data gap.",
  "event_sites": 598,
+ "events_sha256": "09cbf5c4273a72eec27b3f691f48bc32731d815866f9904ee0ab482bdc3094c5",
  "geometry_read": true,
  "gps_sites": {
   "mdc_mm_yr_typical_median": 42.7,
@@ -60,7 +66,7 @@
  "observable_seen_from_two_or_more_frames": 114,
  "product": "cube v2 tiles, site 480 m cell minus its 7.7 km block",
  "rule": "observability-rating/v1",
- "rule_hash": "1677fd01bbb7e6df389b7de49c1fc16d1e9e54e85c1a4d80452e7f98dcdaff88",
+ "rule_hash": "1f9daaa6a9b4dc17242988b781b8185920ef81f342b10f43bc869766ef5ae0f5",
  "settings": {
   "baseline_days": 270,
   "geometry_bands": [

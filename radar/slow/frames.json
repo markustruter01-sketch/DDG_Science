@@ -1,0 +1,2473 @@
+{
+ "by_site": {
+  "wc001": {
+   "downslope_los": -0.845,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 40.98484,
+   "lon": -123.84294,
+   "products": 168
+  },
+  "wc002": {
+   "downslope_los": -0.31,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 40.99344,
+   "lon": -123.67912,
+   "products": 168
+  },
+  "wc003": {
+   "downslope_los": -0.4872,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.72055,
+   "lon": -123.91617,
+   "products": 272
+  },
+  "wc004": {
+   "downslope_los": -0.9427,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.83356,
+   "lon": -123.77624,
+   "products": 272
+  },
+  "wc005": {
+   "downslope_los": -0.9597,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.67216,
+   "lon": -123.72102,
+   "products": 296
+  },
+  "wc010": {
+   "downslope_los": -0.8243,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.01391,
+   "lon": -123.71097,
+   "products": 271
+  },
+  "wc014": {
+   "downslope_los": -0.7158,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.06619,
+   "lon": -123.47642,
+   "products": 296
+  },
+  "wc016": {
+   "downslope_los": -0.5406,
+   "frame": 28757,
+   "geometry": "judged",
+   "lat": 38.97353,
+   "lon": -123.31074,
+   "products": 262
+  },
+  "wc017": {
+   "downslope_los": -0.8214,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.47796,
+   "lon": -124.04708,
+   "products": 271
+  },
+  "wc019": {
+   "downslope_los": -0.8675,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.44278,
+   "lon": -124.23109,
+   "products": 271
+  },
+  "wc021": {
+   "downslope_los": -0.7564,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.51364,
+   "lon": -123.80494,
+   "products": 272
+  },
+  "wc022": {
+   "downslope_los": -0.7195,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 40.8987,
+   "lon": -123.77951,
+   "products": 168
+  },
+  "wc024": {
+   "downslope_los": -0.7965,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.50691,
+   "lon": -124.22735,
+   "products": 272
+  },
+  "wc026": {
+   "downslope_los": -0.5014,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.43734,
+   "lon": -124.21686,
+   "products": 240
+  },
+  "wc028": {
+   "downslope_los": -0.6009,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.10799,
+   "lon": -123.49944,
+   "products": 271
+  },
+  "wc030": {
+   "downslope_los": -0.3533,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.73854,
+   "lon": -123.27792,
+   "products": 400
+  },
+  "wc033": {
+   "downslope_los": -0.6922,
+   "frame": 30714,
+   "geometry": "judged",
+   "lat": 39.33526,
+   "lon": -122.77093,
+   "products": 308
+  },
+  "wc034": {
+   "downslope_los": -0.7474,
+   "frame": 30714,
+   "geometry": "judged",
+   "lat": 39.32265,
+   "lon": -122.78799,
+   "products": 308
+  },
+  "wc038": {
+   "downslope_los": -0.7149,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.01625,
+   "lon": -123.676,
+   "products": 272
+  },
+  "wc039": {
+   "downslope_los": -0.8148,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.78189,
+   "lon": -123.45985,
+   "products": 240
+  },
+  "wc040": {
+   "downslope_los": -0.6744,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.76655,
+   "lon": -123.46444,
+   "products": 240
+  },
+  "wc046": {
+   "downslope_los": 0.2999,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.69074,
+   "lon": -123.86491,
+   "products": 272
+  },
+  "wc051": {
+   "downslope_los": -0.3117,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.5013,
+   "lon": -123.7764,
+   "products": 261
+  },
+  "wc052": {
+   "downslope_los": -0.8744,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.48438,
+   "lon": -123.51896,
+   "products": 261
+  },
+  "wc054": {
+   "downslope_los": -0.7742,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.38817,
+   "lon": -123.72343,
+   "products": 261
+  },
+  "wc056": {
+   "downslope_los": -0.3617,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.47728,
+   "lon": -124.3613,
+   "products": 272
+  },
+  "wc059": {
+   "downslope_los": -0.6363,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.22007,
+   "lon": -123.91234,
+   "products": 271
+  },
+  "wc060": {
+   "downslope_los": -0.7076,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.88777,
+   "lon": -124.24067,
+   "products": 271
+  },
+  "wc061": {
+   "downslope_los": -0.8493,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.92819,
+   "lon": -124.21455,
+   "products": 271
+  },
+  "wc062": {
+   "downslope_los": -0.8391,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.9293,
+   "lon": -124.19464,
+   "products": 271
+  },
+  "wc064": {
+   "downslope_los": -0.6873,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.7257,
+   "lon": -124.46604,
+   "products": 267
+  },
+  "wc066": {
+   "downslope_los": -0.7168,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.70243,
+   "lon": -124.0708,
+   "products": 271
+  },
+  "wc067": {
+   "downslope_los": -0.481,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 42.5825,
+   "lon": -123.94051,
+   "products": 261
+  },
+  "wc072": {
+   "downslope_los": -0.6871,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.25794,
+   "lon": -124.13034,
+   "products": 271
+  },
+  "wc074": {
+   "downslope_los": -0.8775,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.22719,
+   "lon": -124.16588,
+   "products": 271
+  },
+  "wc078": {
+   "downslope_los": -0.8233,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.86633,
+   "lon": -123.87594,
+   "products": 272
+  },
+  "wc083": {
+   "downslope_los": -0.527,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 41.36489,
+   "lon": -123.78275,
+   "products": 168
+  },
+  "wc086": {
+   "downslope_los": -0.8247,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 41.232,
+   "lon": -123.74987,
+   "products": 168
+  },
+  "wc088": {
+   "downslope_los": -0.7945,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 41.30276,
+   "lon": -123.69409,
+   "products": 168
+  },
+  "wc089": {
+   "downslope_los": -0.8897,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 41.26375,
+   "lon": -123.66857,
+   "products": 240
+  },
+  "wc090": {
+   "downslope_los": -0.7753,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 41.25775,
+   "lon": -123.6656,
+   "products": 240
+  },
+  "wc092": {
+   "downslope_los": -0.6912,
+   "frame": 3326,
+   "geometry": "judged",
+   "lat": 41.1592,
+   "lon": -123.93477,
+   "products": 307
+  },
+  "wc097": {
+   "downslope_los": -0.8216,
+   "frame": 30712,
+   "geometry": "judged",
+   "lat": 40.93562,
+   "lon": -123.808,
+   "products": 168
+  },
+  "wc100": {
+   "downslope_los": -0.7981,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.76272,
+   "lon": -123.83454,
+   "products": 296
+  },
+  "wc101": {
+   "downslope_los": -0.7559,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.72447,
+   "lon": -123.84824,
+   "products": 296
+  },
+  "wc107": {
+   "downslope_los": -0.7774,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.53123,
+   "lon": -123.71595,
+   "products": 296
+  },
+  "wc108": {
+   "downslope_los": -0.8453,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.511,
+   "lon": -123.66607,
+   "products": 296
+  },
+  "wc110": {
+   "downslope_los": -0.8572,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.56458,
+   "lon": -123.97961,
+   "products": 272
+  },
+  "wc111": {
+   "downslope_los": -0.6384,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.35796,
+   "lon": -123.96028,
+   "products": 296
+  },
+  "wc112": {
+   "downslope_los": -0.7277,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.45758,
+   "lon": -124.11918,
+   "products": 272
+  },
+  "wc114": {
+   "downslope_los": -0.8204,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.86785,
+   "lon": -123.59627,
+   "products": 240
+  },
+  "wc116": {
+   "downslope_los": -0.8024,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.73718,
+   "lon": -123.54244,
+   "products": 296
+  },
+  "wc117": {
+   "downslope_los": -0.1829,
+   "frame": 30713,
+   "geometry": "poor (reported, not judged)",
+   "lat": 40.68165,
+   "lon": -123.50143,
+   "products": 296
+  },
+  "wc120": {
+   "downslope_los": -0.1579,
+   "frame": 3327,
+   "geometry": "poor (reported, not judged)",
+   "lat": 40.22324,
+   "lon": -123.89132,
+   "products": 301
+  },
+  "wc122": {
+   "downslope_los": -0.6793,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.28005,
+   "lon": -123.86761,
+   "products": 271
+  },
+  "wc123": {
+   "downslope_los": -0.7425,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.2689,
+   "lon": -123.78378,
+   "products": 296
+  },
+  "wc127": {
+   "downslope_los": -0.6524,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.62046,
+   "lon": -123.48283,
+   "products": 240
+  },
+  "wc131": {
+   "downslope_los": -0.7591,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.01025,
+   "lon": -123.7005,
+   "products": 296
+  },
+  "wc132": {
+   "downslope_los": -0.599,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.00322,
+   "lon": -123.69837,
+   "products": 296
+  },
+  "wc133": {
+   "downslope_los": -0.4297,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.93399,
+   "lon": -123.68249,
+   "products": 296
+  },
+  "wc136": {
+   "downslope_los": -0.7966,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.30993,
+   "lon": -123.60783,
+   "products": 296
+  },
+  "wc138": {
+   "downslope_los": -0.7655,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.19779,
+   "lon": -123.49586,
+   "products": 296
+  },
+  "wc141": {
+   "downslope_los": -0.7827,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.78682,
+   "lon": -123.36888,
+   "products": 296
+  },
+  "wc142": {
+   "downslope_los": -0.5379,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.80141,
+   "lon": -123.34884,
+   "products": 296
+  },
+  "wc143": {
+   "downslope_los": -0.6996,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.87059,
+   "lon": -123.45486,
+   "products": 271
+  },
+  "wc144": {
+   "downslope_los": -0.7025,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.87579,
+   "lon": -123.60771,
+   "products": 271
+  },
+  "wc145": {
+   "downslope_los": -0.3692,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.70747,
+   "lon": -123.26008,
+   "products": 400
+  },
+  "wc146": {
+   "downslope_los": -0.5173,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.68241,
+   "lon": -123.25629,
+   "products": 296
+  },
+  "wc147": {
+   "downslope_los": -0.8176,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.67497,
+   "lon": -123.27871,
+   "products": 400
+  },
+  "wc148": {
+   "downslope_los": -0.2992,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.54782,
+   "lon": -123.19347,
+   "products": 296
+  },
+  "wc151": {
+   "downslope_los": -0.4198,
+   "frame": 30714,
+   "geometry": "judged",
+   "lat": 39.31822,
+   "lon": -123.29672,
+   "products": 308
+  },
+  "wc152": {
+   "downslope_los": -0.5238,
+   "frame": 30714,
+   "geometry": "judged",
+   "lat": 38.87138,
+   "lon": -123.04177,
+   "products": 308
+  },
+  "wc153": {
+   "downslope_los": -0.7485,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 42.32196,
+   "lon": -123.78447,
+   "products": 261
+  },
+  "wc157": {
+   "downslope_los": -0.7459,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.88995,
+   "lon": -122.99131,
+   "products": 400
+  },
+  "wc158": {
+   "downslope_los": -0.6117,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.68897,
+   "lon": -122.94857,
+   "products": 400
+  },
+  "wc161": {
+   "downslope_los": -0.6293,
+   "frame": 38502,
+   "geometry": "judged",
+   "lat": 36.12581,
+   "lon": -120.70694,
+   "products": 419
+  },
+  "wc164": {
+   "downslope_los": -0.4484,
+   "frame": 36542,
+   "geometry": "judged",
+   "lat": 36.46855,
+   "lon": -120.54618,
+   "products": 439
+  },
+  "wc165": {
+   "downslope_los": -0.6172,
+   "frame": 36542,
+   "geometry": "judged",
+   "lat": 36.12513,
+   "lon": -120.41892,
+   "products": 439
+  },
+  "wc168": {
+   "downslope_los": -0.7175,
+   "frame": 38503,
+   "geometry": "judged",
+   "lat": 34.62554,
+   "lon": -119.85573,
+   "products": 420
+  },
+  "wc169": {
+   "downslope_los": -0.4328,
+   "frame": 38503,
+   "geometry": "judged",
+   "lat": 34.67603,
+   "lon": -119.92582,
+   "products": 420
+  },
+  "wc201": {
+   "downslope_los": -0.8387,
+   "frame": 38500,
+   "geometry": "judged",
+   "lat": 38.63464,
+   "lon": -119.93972,
+   "products": 307
+  },
+  "wc211": {
+   "downslope_los": -0.5455,
+   "frame": 16942,
+   "geometry": "judged",
+   "lat": 36.24742,
+   "lon": -117.46365,
+   "products": 392
+  },
+  "wc217": {
+   "downslope_los": -0.7239,
+   "frame": 18904,
+   "geometry": "judged",
+   "lat": 34.32753,
+   "lon": -119.05754,
+   "products": 414
+  },
+  "wc218": {
+   "downslope_los": -0.8769,
+   "frame": 36540,
+   "geometry": "judged",
+   "lat": 34.33738,
+   "lon": -118.99931,
+   "products": 444
+  },
+  "wc268": {
+   "downslope_los": -0.4004,
+   "frame": 9161,
+   "geometry": "judged",
+   "lat": 43.38334,
+   "lon": -122.99363,
+   "products": 227
+  },
+  "wc271": {
+   "downslope_los": -0.5653,
+   "frame": 30711,
+   "geometry": "judged",
+   "lat": 43.15774,
+   "lon": -122.91938,
+   "products": 144
+  },
+  "wc272": {
+   "downslope_los": -0.3527,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 42.51238,
+   "lon": -123.93317,
+   "products": 261
+  },
+  "wc273": {
+   "downslope_los": -0.869,
+   "frame": 30709,
+   "geometry": "judged",
+   "lat": 45.42316,
+   "lon": -120.85985,
+   "products": 171
+  },
+  "wc276": {
+   "downslope_los": -0.9137,
+   "frame": 16948,
+   "geometry": "judged",
+   "lat": 44.76034,
+   "lon": -120.1035,
+   "products": 135
+  },
+  "wc277": {
+   "downslope_los": -0.7749,
+   "frame": 16948,
+   "geometry": "judged",
+   "lat": 44.74919,
+   "lon": -120.11683,
+   "products": 135
+  },
+  "wc280": {
+   "downslope_los": -0.798,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.88718,
+   "lon": -123.50081,
+   "products": 217
+  },
+  "wc281": {
+   "downslope_los": -0.5778,
+   "frame": 36548,
+   "geometry": "judged",
+   "lat": 44.93531,
+   "lon": -122.05789,
+   "products": 155
+  },
+  "wc290": {
+   "downslope_los": -0.7579,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.59651,
+   "lon": -121.93692,
+   "products": 172
+  },
+  "wc291": {
+   "downslope_los": -0.55,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.578,
+   "lon": -121.24725,
+   "products": 172
+  },
+  "wc292": {
+   "downslope_los": -0.7316,
+   "frame": 30708,
+   "geometry": "judged",
+   "lat": 46.59584,
+   "lon": -121.20021,
+   "products": 152
+  },
+  "wc297": {
+   "downslope_los": -0.8024,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 46.7633,
+   "lon": -120.45925,
+   "products": 159
+  },
+  "wc299": {
+   "downslope_los": -0.8152,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 48.94099,
+   "lon": -119.75342,
+   "products": 133
+  },
+  "wc301": {
+   "downslope_los": -0.5099,
+   "frame": 11108,
+   "geometry": "judged",
+   "lat": 46.56291,
+   "lon": -119.29389,
+   "products": 128
+  },
+  "wc302": {
+   "downslope_los": -0.6348,
+   "frame": 11107,
+   "geometry": "judged",
+   "lat": 48.20163,
+   "lon": -119.60368,
+   "products": 98
+  },
+  "wc303": {
+   "downslope_los": -0.81,
+   "frame": 11107,
+   "geometry": "judged",
+   "lat": 48.23322,
+   "lon": -119.60015,
+   "products": 98
+  },
+  "wc306": {
+   "downslope_los": 0.2266,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 46.70589,
+   "lon": -119.45756,
+   "products": 159
+  },
+  "wc307": {
+   "downslope_los": -0.9381,
+   "frame": 11109,
+   "geometry": "judged",
+   "lat": 46.24703,
+   "lon": -119.5659,
+   "products": 137
+  },
+  "wc312": {
+   "downslope_los": -0.8579,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.55554,
+   "lon": -123.60544,
+   "products": 261
+  },
+  "wc314": {
+   "downslope_los": -0.7091,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.4568,
+   "lon": -123.83897,
+   "products": 272
+  },
+  "wc316": {
+   "downslope_los": -0.888,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.39151,
+   "lon": -123.50307,
+   "products": 261
+  },
+  "wc318": {
+   "downslope_los": -0.8978,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.38023,
+   "lon": -123.50287,
+   "products": 261
+  },
+  "wc319": {
+   "downslope_los": -0.7535,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.36945,
+   "lon": -123.50459,
+   "products": 261
+  },
+  "wc320": {
+   "downslope_los": -0.7505,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.21787,
+   "lon": -123.81382,
+   "products": 272
+  },
+  "wc322": {
+   "downslope_los": -0.6131,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.17357,
+   "lon": -123.95849,
+   "products": 272
+  },
+  "wc324": {
+   "downslope_los": -0.8023,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.35066,
+   "lon": -123.73516,
+   "products": 272
+  },
+  "wc325": {
+   "downslope_los": -0.7358,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.34119,
+   "lon": -123.74387,
+   "products": 272
+  },
+  "wc326": {
+   "downslope_los": -0.9282,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 41.32702,
+   "lon": -123.74224,
+   "products": 272
+  },
+  "wc327": {
+   "downslope_los": -0.8167,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.31112,
+   "lon": -123.71574,
+   "products": 261
+  },
+  "wc328": {
+   "downslope_los": -0.8541,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 41.21619,
+   "lon": -123.6754,
+   "products": 240
+  },
+  "wc332": {
+   "downslope_los": -0.5421,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.96667,
+   "lon": -123.67291,
+   "products": 272
+  },
+  "wc334": {
+   "downslope_los": -0.7162,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.66,
+   "lon": -123.76303,
+   "products": 272
+  },
+  "wc335": {
+   "downslope_los": -0.772,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.62391,
+   "lon": -123.78578,
+   "products": 272
+  },
+  "wc340": {
+   "downslope_los": -0.8073,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.7077,
+   "lon": -123.66391,
+   "products": 272
+  },
+  "wc341": {
+   "downslope_los": -0.6615,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.69676,
+   "lon": -123.60394,
+   "products": 272
+  },
+  "wc346": {
+   "downslope_los": -0.4977,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.56558,
+   "lon": -123.69135,
+   "products": 272
+  },
+  "wc349": {
+   "downslope_los": -0.8052,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.55065,
+   "lon": -123.47905,
+   "products": 240
+  },
+  "wc350": {
+   "downslope_los": -0.7265,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.37618,
+   "lon": -123.75967,
+   "products": 271
+  },
+  "wc352": {
+   "downslope_los": -0.3469,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.36667,
+   "lon": -123.64243,
+   "products": 296
+  },
+  "wc353": {
+   "downslope_los": -0.7811,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.33956,
+   "lon": -123.49162,
+   "products": 240
+  },
+  "wc355": {
+   "downslope_los": -0.7748,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.32127,
+   "lon": -123.53061,
+   "products": 271
+  },
+  "wc358": {
+   "downslope_los": -0.2322,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.24653,
+   "lon": -123.56685,
+   "products": 240
+  },
+  "wc361": {
+   "downslope_los": -0.3658,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.2401,
+   "lon": -123.70519,
+   "products": 296
+  },
+  "wc364": {
+   "downslope_los": -0.3581,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.18392,
+   "lon": -123.53663,
+   "products": 240
+  },
+  "wc370": {
+   "downslope_los": -0.7657,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.96863,
+   "lon": -123.64936,
+   "products": 271
+  },
+  "wc373": {
+   "downslope_los": -0.5855,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.94236,
+   "lon": -123.55154,
+   "products": 271
+  },
+  "wc376": {
+   "downslope_los": -0.9296,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 40.05162,
+   "lon": -123.30033,
+   "products": 400
+  },
+  "wc377": {
+   "downslope_los": -0.1631,
+   "frame": 9158,
+   "geometry": "poor (reported, not judged)",
+   "lat": 40.00668,
+   "lon": -123.31067,
+   "products": 400
+  },
+  "wc378": {
+   "downslope_los": -0.68,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 40.06481,
+   "lon": -123.07864,
+   "products": 400
+  },
+  "wc381": {
+   "downslope_los": -0.7538,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 40.05748,
+   "lon": -123.09007,
+   "products": 400
+  },
+  "wc382": {
+   "downslope_los": -0.7485,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 40.03456,
+   "lon": -123.11489,
+   "products": 400
+  },
+  "wc383": {
+   "downslope_los": -0.7203,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 40.01099,
+   "lon": -123.12241,
+   "products": 400
+  },
+  "wc386": {
+   "downslope_los": -0.8555,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.97296,
+   "lon": -122.87715,
+   "products": 400
+  },
+  "wc387": {
+   "downslope_los": -0.6802,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.96634,
+   "lon": -122.81122,
+   "products": 400
+  },
+  "wc388": {
+   "downslope_los": -0.6784,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.99666,
+   "lon": -123.04057,
+   "products": 296
+  },
+  "wc389": {
+   "downslope_los": -0.7371,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.89206,
+   "lon": -123.54616,
+   "products": 271
+  },
+  "wc401": {
+   "downslope_los": -0.8887,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.74407,
+   "lon": -122.95847,
+   "products": 400
+  },
+  "wc402": {
+   "downslope_los": -0.9123,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.71128,
+   "lon": -122.93183,
+   "products": 400
+  },
+  "wc403": {
+   "downslope_los": -0.729,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.69312,
+   "lon": -122.9229,
+   "products": 400
+  },
+  "wc404": {
+   "downslope_los": -0.7209,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.68584,
+   "lon": -122.92003,
+   "products": 400
+  },
+  "wc406": {
+   "downslope_los": -0.7625,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.57707,
+   "lon": -123.08854,
+   "products": 400
+  },
+  "wc408": {
+   "downslope_los": -0.7766,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.78887,
+   "lon": -123.41701,
+   "products": 271
+  },
+  "wc411": {
+   "downslope_los": -0.6787,
+   "frame": 3326,
+   "geometry": "judged",
+   "lat": 40.92832,
+   "lon": -123.99075,
+   "products": 307
+  },
+  "wc412": {
+   "downslope_los": -0.4014,
+   "frame": 3326,
+   "geometry": "judged",
+   "lat": 40.83613,
+   "lon": -124.03459,
+   "products": 307
+  },
+  "wc414": {
+   "downslope_los": -0.4244,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.85553,
+   "lon": -123.55836,
+   "products": 261
+  },
+  "wc418": {
+   "downslope_los": -0.8293,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.59585,
+   "lon": -123.03661,
+   "products": 261
+  },
+  "wc419": {
+   "downslope_los": -0.7384,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 41.20284,
+   "lon": -122.30135,
+   "products": 240
+  },
+  "wc420": {
+   "downslope_los": -0.7747,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 41.15819,
+   "lon": -122.52241,
+   "products": 240
+  },
+  "wc421": {
+   "downslope_los": -0.7623,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.99928,
+   "lon": -122.75074,
+   "products": 240
+  },
+  "wc422": {
+   "downslope_los": -0.8081,
+   "frame": 9159,
+   "geometry": "judged",
+   "lat": 40.5109,
+   "lon": -122.78106,
+   "products": 240
+  },
+  "wc424": {
+   "downslope_los": -0.3106,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.87498,
+   "lon": -122.80802,
+   "products": 400
+  },
+  "wc427": {
+   "downslope_los": -0.5036,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.32357,
+   "lon": -122.74371,
+   "products": 400
+  },
+  "wc428": {
+   "downslope_los": -0.7836,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.55742,
+   "lon": -123.97486,
+   "products": 272
+  },
+  "wc429": {
+   "downslope_los": -0.6276,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.55971,
+   "lon": -123.94956,
+   "products": 272
+  },
+  "wc430": {
+   "downslope_los": -0.7865,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.58345,
+   "lon": -123.9322,
+   "products": 272
+  },
+  "wc433": {
+   "downslope_los": -0.7789,
+   "frame": 3327,
+   "geometry": "judged",
+   "lat": 40.4262,
+   "lon": -124.15249,
+   "products": 301
+  },
+  "wc435": {
+   "downslope_los": -0.7772,
+   "frame": 3327,
+   "geometry": "judged",
+   "lat": 40.24735,
+   "lon": -124.14132,
+   "products": 301
+  },
+  "wc437": {
+   "downslope_los": -0.4165,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.20142,
+   "lon": -123.91174,
+   "products": 271
+  },
+  "wc439": {
+   "downslope_los": -0.7755,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.21774,
+   "lon": -123.9043,
+   "products": 271
+  },
+  "wc440": {
+   "downslope_los": -0.7204,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.23913,
+   "lon": -123.91131,
+   "products": 296
+  },
+  "wc441": {
+   "downslope_los": -0.5152,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.1927,
+   "lon": -123.87285,
+   "products": 271
+  },
+  "wc446": {
+   "downslope_los": -0.8052,
+   "frame": 3327,
+   "geometry": "judged",
+   "lat": 40.2243,
+   "lon": -124.3134,
+   "products": 301
+  },
+  "wc447": {
+   "downslope_los": -0.8488,
+   "frame": 3327,
+   "geometry": "judged",
+   "lat": 40.21072,
+   "lon": -124.2884,
+   "products": 301
+  },
+  "wc449": {
+   "downslope_los": -0.8996,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.95123,
+   "lon": -123.81104,
+   "products": 271
+  },
+  "wc450": {
+   "downslope_los": -0.5962,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 39.96217,
+   "lon": -123.76966,
+   "products": 271
+  },
+  "wc452": {
+   "downslope_los": -0.728,
+   "frame": 3326,
+   "geometry": "judged",
+   "lat": 40.49224,
+   "lon": -124.37952,
+   "products": 307
+  },
+  "wc453": {
+   "downslope_los": -0.6226,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.47619,
+   "lon": -124.27854,
+   "products": 272
+  },
+  "wc455": {
+   "downslope_los": -0.6502,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.25481,
+   "lon": -124.10202,
+   "products": 271
+  },
+  "wc457": {
+   "downslope_los": -0.9211,
+   "frame": 18904,
+   "geometry": "judged",
+   "lat": 33.79365,
+   "lon": -118.40588,
+   "products": 414
+  },
+  "wc459": {
+   "downslope_los": -0.914,
+   "frame": 18904,
+   "geometry": "judged",
+   "lat": 34.54994,
+   "lon": -118.7146,
+   "products": 414
+  },
+  "wc460": {
+   "downslope_los": -0.9626,
+   "frame": 36540,
+   "geometry": "judged",
+   "lat": 34.64547,
+   "lon": -118.52667,
+   "products": 444
+  },
+  "wc464": {
+   "downslope_los": -0.7398,
+   "frame": 9155,
+   "geometry": "judged",
+   "lat": 36.24249,
+   "lon": -120.79372,
+   "products": 403
+  },
+  "wc467": {
+   "downslope_los": -0.526,
+   "frame": 38502,
+   "geometry": "judged",
+   "lat": 36.02029,
+   "lon": -120.57084,
+   "products": 419
+  },
+  "wc469": {
+   "downslope_los": -0.7474,
+   "frame": 38502,
+   "geometry": "judged",
+   "lat": 35.96829,
+   "lon": -120.52893,
+   "products": 419
+  },
+  "wc471": {
+   "downslope_los": -0.5865,
+   "frame": 38502,
+   "geometry": "judged",
+   "lat": 35.9852,
+   "lon": -120.48108,
+   "products": 419
+  },
+  "wc472": {
+   "downslope_los": -0.8384,
+   "frame": 38503,
+   "geometry": "judged",
+   "lat": 34.89396,
+   "lon": -120.64011,
+   "products": 420
+  },
+  "wc473": {
+   "downslope_los": -0.8886,
+   "frame": 11116,
+   "geometry": "judged",
+   "lat": 36.06456,
+   "lon": -121.59179,
+   "products": 425
+  },
+  "wc474": {
+   "downslope_los": -0.8386,
+   "frame": 11116,
+   "geometry": "judged",
+   "lat": 36.18869,
+   "lon": -121.70676,
+   "products": 425
+  },
+  "wc475": {
+   "downslope_los": -0.5722,
+   "frame": 11116,
+   "geometry": "judged",
+   "lat": 35.88344,
+   "lon": -121.45839,
+   "products": 425
+  },
+  "wc477": {
+   "downslope_los": -0.6207,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.84335,
+   "lon": -123.8697,
+   "products": 296
+  },
+  "wc478": {
+   "downslope_los": -0.8598,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.43531,
+   "lon": -122.9909,
+   "products": 400
+  },
+  "wc479": {
+   "downslope_los": -0.7813,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.54694,
+   "lon": -123.97984,
+   "products": 272
+  },
+  "wc480": {
+   "downslope_los": -0.7722,
+   "frame": 3326,
+   "geometry": "judged",
+   "lat": 40.45076,
+   "lon": -124.22375,
+   "products": 307
+  },
+  "wc482": {
+   "downslope_los": -0.8184,
+   "frame": 28758,
+   "geometry": "judged",
+   "lat": 40.19578,
+   "lon": -123.81601,
+   "products": 271
+  },
+  "wc484": {
+   "downslope_los": -0.578,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.73787,
+   "lon": -123.4162,
+   "products": 261
+  },
+  "wc485": {
+   "downslope_los": -0.6766,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.3797,
+   "lon": -123.73243,
+   "products": 261
+  },
+  "wc488": {
+   "downslope_los": -0.3385,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.67748,
+   "lon": -123.72465,
+   "products": 272
+  },
+  "wc489": {
+   "downslope_los": -0.8468,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.60714,
+   "lon": -123.70954,
+   "products": 272
+  },
+  "wc490": {
+   "downslope_los": -0.7858,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 40.61438,
+   "lon": -123.64567,
+   "products": 296
+  },
+  "wc491": {
+   "downslope_los": -0.6943,
+   "frame": 28759,
+   "geometry": "judged",
+   "lat": 40.50873,
+   "lon": -123.70393,
+   "products": 272
+  },
+  "wc495": {
+   "downslope_los": -0.3213,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.98808,
+   "lon": -123.44497,
+   "products": 296
+  },
+  "wc496": {
+   "downslope_los": -0.4866,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.92274,
+   "lon": -123.11875,
+   "products": 296
+  },
+  "wc497": {
+   "downslope_los": -0.7789,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.91837,
+   "lon": -123.09804,
+   "products": 296
+  },
+  "wc498": {
+   "downslope_los": -0.5691,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.85632,
+   "lon": -123.0368,
+   "products": 296
+  },
+  "wc499": {
+   "downslope_los": -0.5892,
+   "frame": 9158,
+   "geometry": "judged",
+   "lat": 39.7868,
+   "lon": -122.87488,
+   "products": 400
+  },
+  "wc501": {
+   "downslope_los": -0.5098,
+   "frame": 30713,
+   "geometry": "judged",
+   "lat": 39.75446,
+   "lon": -122.79978,
+   "products": 296
+  },
+  "wc502": {
+   "downslope_los": -0.2086,
+   "frame": 30714,
+   "geometry": "judged",
+   "lat": 39.42207,
+   "lon": -123.01476,
+   "products": 308
+  },
+  "wc505": {
+   "downslope_los": -0.6454,
+   "frame": 9163,
+   "geometry": "judged",
+   "lat": 45.81511,
+   "lon": -123.8212,
+   "products": 269
+  },
+  "wc506": {
+   "downslope_los": -0.8234,
+   "frame": 3323,
+   "geometry": "judged",
+   "lat": 45.49018,
+   "lon": -123.95679,
+   "products": 230
+  },
+  "wc508": {
+   "downslope_los": -0.3909,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.91843,
+   "lon": -124.42408,
+   "products": 271
+  },
+  "wc513": {
+   "downslope_los": -0.7796,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.64614,
+   "lon": -124.40376,
+   "products": 267
+  },
+  "wc514": {
+   "downslope_los": -0.5751,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.62282,
+   "lon": -124.15428,
+   "products": 267
+  },
+  "wc515": {
+   "downslope_los": -0.832,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.5423,
+   "lon": -123.94641,
+   "products": 267
+  },
+  "wc524": {
+   "downslope_los": -0.7985,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.4895,
+   "lon": -124.17904,
+   "products": 267
+  },
+  "wc526": {
+   "downslope_los": -0.2347,
+   "frame": 28760,
+   "geometry": "judged",
+   "lat": 42.38191,
+   "lon": -124.31313,
+   "products": 271
+  },
+  "wc528": {
+   "downslope_los": -0.4775,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.21996,
+   "lon": -124.37229,
+   "products": 267
+  },
+  "wc530": {
+   "downslope_los": -0.7614,
+   "frame": 30709,
+   "geometry": "judged",
+   "lat": 46.02255,
+   "lon": -122.07951,
+   "products": 171
+  },
+  "wc531": {
+   "downslope_los": -0.8527,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.34803,
+   "lon": -124.42202,
+   "products": 267
+  },
+  "wc532": {
+   "downslope_los": -0.718,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 42.01905,
+   "lon": -123.20753,
+   "products": 261
+  },
+  "wc534": {
+   "downslope_los": -0.9051,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.73775,
+   "lon": -123.13767,
+   "products": 261
+  },
+  "wc535": {
+   "downslope_los": -0.7068,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.75354,
+   "lon": -123.17458,
+   "products": 261
+  },
+  "wc536": {
+   "downslope_los": -0.8159,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 42.20966,
+   "lon": -123.35651,
+   "products": 261
+  },
+  "wc540": {
+   "downslope_los": -0.6957,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.43601,
+   "lon": -124.11757,
+   "products": 267
+  },
+  "wc541": {
+   "downslope_los": -0.5104,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.3465,
+   "lon": -123.97647,
+   "products": 267
+  },
+  "wc544": {
+   "downslope_los": -0.7979,
+   "frame": 9160,
+   "geometry": "judged",
+   "lat": 41.92665,
+   "lon": -123.50339,
+   "products": 261
+  },
+  "wc549": {
+   "downslope_los": -0.7619,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.69884,
+   "lon": -124.45324,
+   "products": 267
+  },
+  "wc550": {
+   "downslope_los": -0.8818,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.69699,
+   "lon": -123.89246,
+   "products": 267
+  },
+  "wc551": {
+   "downslope_los": -0.8105,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.55918,
+   "lon": -123.85702,
+   "products": 267
+  },
+  "wc553": {
+   "downslope_los": -0.8114,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.39177,
+   "lon": -124.00408,
+   "products": 267
+  },
+  "wc554": {
+   "downslope_los": -0.404,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.38909,
+   "lon": -124.33286,
+   "products": 267
+  },
+  "wc555": {
+   "downslope_los": -0.8039,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.36831,
+   "lon": -124.31271,
+   "products": 267
+  },
+  "wc557": {
+   "downslope_los": -0.5551,
+   "frame": 3325,
+   "geometry": "judged",
+   "lat": 42.25013,
+   "lon": -124.27506,
+   "products": 267
+  },
+  "wc561": {
+   "downslope_los": -0.4568,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.36362,
+   "lon": -121.843,
+   "products": 140
+  },
+  "wc563": {
+   "downslope_los": -0.6953,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.41884,
+   "lon": -121.97901,
+   "products": 140
+  },
+  "wc565": {
+   "downslope_los": -0.4499,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.39844,
+   "lon": -122.16691,
+   "products": 140
+  },
+  "wc566": {
+   "downslope_los": -0.4882,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.45988,
+   "lon": -122.07746,
+   "products": 140
+  },
+  "wc567": {
+   "downslope_los": -0.6259,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 48.58413,
+   "lon": -121.59045,
+   "products": 133
+  },
+  "wc568": {
+   "downslope_los": -0.626,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.20648,
+   "lon": -121.91377,
+   "products": 140
+  },
+  "wc571": {
+   "downslope_los": -0.4043,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.18826,
+   "lon": -121.73173,
+   "products": 140
+  },
+  "wc573": {
+   "downslope_los": -0.8061,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.30942,
+   "lon": -121.7265,
+   "products": 150
+  },
+  "wc574": {
+   "downslope_los": -0.3728,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 48.08863,
+   "lon": -121.68777,
+   "products": 133
+  },
+  "wc577": {
+   "downslope_los": -0.273,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 45.8359,
+   "lon": -121.83844,
+   "products": 172
+  },
+  "wc582": {
+   "downslope_los": -0.6076,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.36401,
+   "lon": -121.9759,
+   "products": 172
+  },
+  "wc583": {
+   "downslope_los": -0.5034,
+   "frame": 30708,
+   "geometry": "judged",
+   "lat": 46.25029,
+   "lon": -121.94118,
+   "products": 152
+  },
+  "wc586": {
+   "downslope_los": -0.7599,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.69296,
+   "lon": -122.56638,
+   "products": 172
+  },
+  "wc592": {
+   "downslope_los": -0.3938,
+   "frame": 30709,
+   "geometry": "judged",
+   "lat": 45.96182,
+   "lon": -121.99802,
+   "products": 171
+  },
+  "wc593": {
+   "downslope_los": -0.8258,
+   "frame": 30709,
+   "geometry": "judged",
+   "lat": 45.97129,
+   "lon": -121.89689,
+   "products": 171
+  },
+  "wc594": {
+   "downslope_los": -0.5823,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.00133,
+   "lon": -122.25416,
+   "products": 172
+  },
+  "wc595": {
+   "downslope_los": -0.9886,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.22341,
+   "lon": -121.85183,
+   "products": 172
+  },
+  "wc601": {
+   "downslope_los": -0.6891,
+   "frame": 3321,
+   "geometry": "judged",
+   "lat": 47.65671,
+   "lon": -123.51112,
+   "products": 188
+  },
+  "wc607": {
+   "downslope_los": -0.7359,
+   "frame": 22921,
+   "geometry": "judged",
+   "lat": 48.11243,
+   "lon": -124.42314,
+   "products": 119
+  },
+  "wc608": {
+   "downslope_los": -0.7378,
+   "frame": 22921,
+   "geometry": "judged",
+   "lat": 48.09884,
+   "lon": -124.44209,
+   "products": 119
+  },
+  "wc609": {
+   "downslope_los": -0.5806,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.91974,
+   "lon": -124.46267,
+   "products": 217
+  },
+  "wc613": {
+   "downslope_los": -0.7684,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.5729,
+   "lon": -123.88232,
+   "products": 217
+  },
+  "wc615": {
+   "downslope_los": -0.6284,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 47.67057,
+   "lon": -121.83176,
+   "products": 140
+  },
+  "wc620": {
+   "downslope_los": -0.749,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.59288,
+   "lon": -121.11579,
+   "products": 172
+  },
+  "wc621": {
+   "downslope_los": -0.7147,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.60567,
+   "lon": -121.13119,
+   "products": 172
+  },
+  "wc624": {
+   "downslope_los": -0.4737,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.77172,
+   "lon": -121.10879,
+   "products": 172
+  },
+  "wc626": {
+   "downslope_los": -0.5575,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.76945,
+   "lon": -121.18621,
+   "products": 172
+  },
+  "wc627": {
+   "downslope_los": 0.1617,
+   "frame": 30708,
+   "geometry": "poor (reported, not judged)",
+   "lat": 46.79583,
+   "lon": -121.16107,
+   "products": 152
+  },
+  "wc628": {
+   "downslope_los": -0.6657,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.8116,
+   "lon": -121.16793,
+   "products": 172
+  },
+  "wc631": {
+   "downslope_los": -0.9074,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.70601,
+   "lon": -121.90105,
+   "products": 172
+  },
+  "wc632": {
+   "downslope_los": -0.9559,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 46.94781,
+   "lon": -121.48159,
+   "products": 168
+  },
+  "wc633": {
+   "downslope_los": -0.9083,
+   "frame": 30708,
+   "geometry": "judged",
+   "lat": 46.98821,
+   "lon": -121.67918,
+   "products": 152
+  },
+  "wc634": {
+   "downslope_los": -0.7713,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.91111,
+   "lon": -121.15373,
+   "products": 172
+  },
+  "wc637": {
+   "downslope_los": -0.7582,
+   "frame": 30706,
+   "geometry": "judged",
+   "lat": 48.80439,
+   "lon": -121.75276,
+   "products": 115
+  },
+  "wc640": {
+   "downslope_los": -0.7222,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.61418,
+   "lon": -121.90784,
+   "products": 150
+  },
+  "wc643": {
+   "downslope_los": -0.7668,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.74422,
+   "lon": -122.09229,
+   "products": 140
+  },
+  "wc644": {
+   "downslope_los": -0.5081,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.7535,
+   "lon": -121.94101,
+   "products": 150
+  },
+  "wc646": {
+   "downslope_los": -0.9698,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.61132,
+   "lon": -121.51305,
+   "products": 150
+  },
+  "wc647": {
+   "downslope_los": -0.8912,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 48.72206,
+   "lon": -120.95459,
+   "products": 133
+  },
+  "wc648": {
+   "downslope_los": -0.5848,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 47.64946,
+   "lon": -120.47603,
+   "products": 140
+  },
+  "wc650": {
+   "downslope_los": -0.5964,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.28509,
+   "lon": -120.75033,
+   "products": 159
+  },
+  "wc653": {
+   "downslope_los": -0.7109,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.3206,
+   "lon": -120.74295,
+   "products": 159
+  },
+  "wc654": {
+   "downslope_los": -0.3676,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.2953,
+   "lon": -120.44617,
+   "products": 159
+  },
+  "wc655": {
+   "downslope_los": -0.3546,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.32006,
+   "lon": -120.88122,
+   "products": 159
+  },
+  "wc656": {
+   "downslope_los": -0.5602,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.33409,
+   "lon": -120.87803,
+   "products": 159
+  },
+  "wc657": {
+   "downslope_los": -0.4906,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.34219,
+   "lon": -120.88233,
+   "products": 159
+  },
+  "wc661": {
+   "downslope_los": -0.5827,
+   "frame": 30708,
+   "geometry": "judged",
+   "lat": 46.79861,
+   "lon": -121.05326,
+   "products": 152
+  },
+  "wc663": {
+   "downslope_los": -0.8809,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 46.771,
+   "lon": -120.72237,
+   "products": 159
+  },
+  "wc666": {
+   "downslope_los": -0.6436,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 46.74871,
+   "lon": -120.46334,
+   "products": 159
+  },
+  "wc669": {
+   "downslope_los": -0.5432,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.00077,
+   "lon": -120.6466,
+   "products": 172
+  },
+  "wc672": {
+   "downslope_los": -0.6786,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.37203,
+   "lon": -121.69688,
+   "products": 150
+  },
+  "wc673": {
+   "downslope_los": -0.9252,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 47.07641,
+   "lon": -121.72974,
+   "products": 168
+  },
+  "wc675": {
+   "downslope_los": -0.359,
+   "frame": 16950,
+   "geometry": "judged",
+   "lat": 47.35947,
+   "lon": -121.28745,
+   "products": 159
+  },
+  "wc677": {
+   "downslope_los": -0.3803,
+   "frame": 30707,
+   "geometry": "judged",
+   "lat": 48.69413,
+   "lon": -121.78884,
+   "products": 140
+  },
+  "wc680": {
+   "downslope_los": -0.8283,
+   "frame": 30708,
+   "geometry": "judged",
+   "lat": 46.7376,
+   "lon": -121.60283,
+   "products": 152
+  },
+  "wc683": {
+   "downslope_los": -0.7447,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 49.08276,
+   "lon": -121.00336,
+   "products": 133
+  },
+  "wc685": {
+   "downslope_los": -0.5501,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 47.87869,
+   "lon": -123.18523,
+   "products": 168
+  },
+  "wc686": {
+   "downslope_los": -0.407,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.99535,
+   "lon": -123.70172,
+   "products": 217
+  },
+  "wc687": {
+   "downslope_los": -0.9567,
+   "frame": 22921,
+   "geometry": "judged",
+   "lat": 48.05511,
+   "lon": -123.74613,
+   "products": 119
+  },
+  "wc688": {
+   "downslope_los": -0.3579,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 47.74409,
+   "lon": -123.52738,
+   "products": 168
+  },
+  "wc689": {
+   "downslope_los": -0.4967,
+   "frame": 22921,
+   "geometry": "judged",
+   "lat": 47.75472,
+   "lon": -123.5021,
+   "products": 119
+  },
+  "wc690": {
+   "downslope_los": -0.937,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.9393,
+   "lon": -123.54282,
+   "products": 217
+  },
+  "wc691": {
+   "downslope_los": -0.4511,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 47.77399,
+   "lon": -123.31524,
+   "products": 168
+  },
+  "wc694": {
+   "downslope_los": -0.7329,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.63373,
+   "lon": -123.4038,
+   "products": 217
+  },
+  "wc695": {
+   "downslope_los": -0.3482,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.72804,
+   "lon": -121.12053,
+   "products": 172
+  },
+  "wc696": {
+   "downslope_los": -0.6614,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.67499,
+   "lon": -121.15658,
+   "products": 172
+  },
+  "wc698": {
+   "downslope_los": -0.6046,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 49.08631,
+   "lon": -120.19959,
+   "products": 133
+  },
+  "wc699": {
+   "downslope_los": -0.7595,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 49.23819,
+   "lon": -119.97354,
+   "products": 133
+  },
+  "wc702": {
+   "downslope_los": 0.2262,
+   "frame": 16951,
+   "geometry": "judged",
+   "lat": 48.14037,
+   "lon": -119.97961,
+   "products": 133
+  },
+  "wc704": {
+   "downslope_los": -0.5016,
+   "frame": 11108,
+   "geometry": "judged",
+   "lat": 46.65726,
+   "lon": -119.41588,
+   "products": 128
+  },
+  "wc706": {
+   "downslope_los": -0.9588,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.99338,
+   "lon": -123.70925,
+   "products": 217
+  },
+  "wc707": {
+   "downslope_los": -0.9422,
+   "frame": 9164,
+   "geometry": "judged",
+   "lat": 47.76507,
+   "lon": -123.48074,
+   "products": 217
+  },
+  "wc709": {
+   "downslope_los": -0.7853,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.3996,
+   "lon": -121.8799,
+   "products": 150
+  },
+  "wc710": {
+   "downslope_los": -0.902,
+   "frame": 36551,
+   "geometry": "judged",
+   "lat": 48.31392,
+   "lon": -121.58314,
+   "products": 150
+  },
+  "wc712": {
+   "downslope_los": -0.6563,
+   "frame": 36550,
+   "geometry": "judged",
+   "lat": 46.972,
+   "lon": -121.50577,
+   "products": 168
+  },
+  "wc713": {
+   "downslope_los": -0.3178,
+   "frame": 36549,
+   "geometry": "judged",
+   "lat": 46.91347,
+   "lon": -121.15746,
+   "products": 172
+  }
+ },
+ "first": "20160701",
+ "geometry_counts": {
+  "judged": 298,
+  "poor (reported, not judged)": 4
+ },
+ "last": "20261130",
+ "no_frame": {},
+ "product_reads_by_frame": {
+  "11107": 98,
+  "11108": 128,
+  "11109": 137,
+  "11116": 425,
+  "16942": 392,
+  "16948": 135,
+  "16950": 159,
+  "16951": 133,
+  "18904": 414,
+  "22921": 119,
+  "28757": 262,
+  "28758": 271,
+  "28759": 272,
+  "28760": 271,
+  "30706": 115,
+  "30707": 140,
+  "30708": 152,
+  "30709": 171,
+  "30711": 144,
+  "30712": 168,
+  "30713": 296,
+  "30714": 308,
+  "3321": 188,
+  "3323": 230,
+  "3325": 267,
+  "3326": 307,
+  "3327": 301,
+  "36540": 444,
+  "36542": 439,
+  "36548": 155,
+  "36549": 172,
+  "36550": 168,
+  "36551": 150,
+  "38500": 307,
+  "38502": 419,
+  "38503": 420,
+  "9155": 403,
+  "9158": 400,
+  "9159": 240,
+  "9160": 261,
+  "9161": 227,
+  "9163": 269,
+  "9164": 217
+ },
+ "rule": "max |downslope share along line of sight|; ties: more products, lower frame"
+}

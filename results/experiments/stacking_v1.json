@@ -1,0 +1,273 @@
+{
+ "by_hazard": {
+  "landslide": {
+   "events": {
+    "bin_end_days": [
+     -330,
+     -300,
+     -270,
+     -240,
+     -210,
+     -180,
+     -150,
+     -120,
+     -90,
+     -60,
+     -30,
+     0
+    ],
+    "event_dates": 73,
+    "hi95_mm": [
+     0.36,
+     0.6,
+     0.79,
+     0.4,
+     0.53,
+     2.51,
+     1.15,
+     0.41,
+     0.03,
+     -0.11,
+     0.31,
+     1.05
+    ],
+    "last_90_days_95": [
+     -5.26,
+     0.62
+    ],
+    "last_90_days_mean_mm": -2.06,
+    "lo95_mm": [
+     -0.56,
+     -1.0,
+     -0.97,
+     -0.36,
+     -1.11,
+     0.49,
+     -0.15,
+     -0.73,
+     -0.95,
+     -5.15,
+     -5.19,
+     -6.57
+    ],
+    "mean_mm": [
+     -0.11,
+     -0.16,
+     -0.08,
+     0.03,
+     -0.29,
+     1.46,
+     0.49,
+     -0.12,
+     -0.43,
+     -2.47,
+     -2.17,
+     -2.54
+    ],
+    "sites": 88
+   },
+   "placebo_one_year_earlier": {
+    "bin_end_days": [
+     -330,
+     -300,
+     -270,
+     -240,
+     -210,
+     -180,
+     -150,
+     -120,
+     -90,
+     -60,
+     -30,
+     0
+    ],
+    "event_dates": 56,
+    "hi95_mm": [
+     0.51,
+     1.29,
+     1.96,
+     3.14,
+     1.18,
+     1.93,
+     0.59,
+     0.74,
+     0.45,
+     3.5,
+     5.94,
+     5.71
+    ],
+    "last_90_days_95": [
+     0.2,
+     5.54
+    ],
+    "last_90_days_mean_mm": 2.66,
+    "lo95_mm": [
+     -0.85,
+     -0.73,
+     -0.93,
+     -0.75,
+     -1.21,
+     0.05,
+     -1.2,
+     -0.77,
+     -1.09,
+     -1.53,
+     0.48,
+     -0.11
+    ],
+    "mean_mm": [
+     -0.17,
+     0.2,
+     0.24,
+     1.25,
+     0.02,
+     1.01,
+     -0.29,
+     -0.03,
+     -0.3,
+     0.65,
+     2.95,
+     2.64
+    ],
+    "sites": 71
+   }
+  },
+  "volcano": {
+   "events": {
+    "bin_end_days": [
+     -330,
+     -300,
+     -270,
+     -240,
+     -210,
+     -180,
+     -150,
+     -120,
+     -90,
+     -60,
+     -30,
+     0
+    ],
+    "event_dates": 12,
+    "hi95_mm": [
+     3.73,
+     1.38,
+     3.97,
+     15.08,
+     7.53,
+     6.99,
+     -0.92,
+     3.59,
+     4.73,
+     10.4,
+     9.74,
+     7.8
+    ],
+    "last_90_days_95": [
+     -15.83,
+     9.51
+    ],
+    "last_90_days_mean_mm": -1.82,
+    "lo95_mm": [
+     -1.25,
+     -4.91,
+     -11.32,
+     -1.61,
+     -5.43,
+     -0.71,
+     -6.91,
+     -4.12,
+     -5.33,
+     -9.84,
+     -16.22,
+     -22.06
+    ],
+    "mean_mm": [
+     1.2,
+     -1.7,
+     -2.25,
+     5.21,
+     1.35,
+     2.72,
+     -3.45,
+     -0.3,
+     -0.36,
+     1.01,
+     -1.51,
+     -4.95
+    ],
+    "sites": 12
+   },
+   "placebo_one_year_earlier": {
+    "bin_end_days": [
+     -330,
+     -300,
+     -270,
+     -240,
+     -210,
+     -180,
+     -150,
+     -120,
+     -90,
+     -60,
+     -30,
+     0
+    ],
+    "event_dates": 12,
+    "hi95_mm": [
+     1.3,
+     2.7,
+     5.13,
+     17.51,
+     6.05,
+     2.44,
+     4.11,
+     -0.16,
+     3.25,
+     12.66,
+     15.36,
+     17.38
+    ],
+    "last_90_days_95": [
+     -19.04,
+     13.14
+    ],
+    "last_90_days_mean_mm": -0.75,
+    "lo95_mm": [
+     -6.88,
+     -8.33,
+     -1.42,
+     1.67,
+     -2.7,
+     -6.95,
+     -3.93,
+     -7.26,
+     -2.16,
+     -1.77,
+     -15.36,
+     -17.38
+    ],
+    "mean_mm": [
+     -1.93,
+     -2.92,
+     1.84,
+     8.64,
+     1.26,
+     -1.69,
+     0.19,
+     -3.54,
+     0.32,
+     4.72,
+     0.2,
+     -0.26
+    ],
+    "sites": 12
+   }
+  }
+ },
+ "caveats": "Training side only. Event dates in catalogues can be days or weeks off. Line-of-sight sign depends on slope facing, so landslides moving in different directions partly cancel in a plain average; the placebo uses the same sites and season. A flat stack means no shared run-up visible at this data quality, not that none exists.",
+ "kind": "measurement (training side only)",
+ "recipe": "cube v2 tiles, inner 0, continuous chain; sites rated observable on the continuous chain (rating v1)",
+ "title": "Stacking: is there a shared run-up before events the radar could see?",
+ "unit": "mm along the line of sight, residual from the baseline straight line; positive = towards the satellite"
+}

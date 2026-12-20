@@ -62,6 +62,8 @@
  ],
  "caveats": "Planted signals sit on training quiet time only, so the noise is real but the run-up shape is ours (t-squared over 120 days). MDC uses Z = 3 noise units; detector v0 uses its own noise and a threshold set by the false-alarm budget, so the rate at ratio 1 is not expected to be 50%. What matters is whether the rate rises with the ratio.",
  "detector": "speed_change/v0",
+ "half_catch_note": "Planted change / MDC at which detector v0 catches half (logistic fit on log ratio). Multiply a site's MDC by it for the change detector v0 actually needs.",
+ "half_catch_ratio": 3.34,
  "kind": "measurement (training side only)",
  "mdc_mm_yr_median": 57.1,
  "planted_signals_used": 904,
