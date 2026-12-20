@@ -1,5 +1,5 @@
 {
- "status": "REVIEWED by Claude Fable, 20 Dec 2026: approved to lock as written here. No radar at these points has been read (checked: no tile file for frame 18904 and no event site within 10 km on the data branch).",
+ "status": "REVIEWED by Claude Fable, 20 Dec 2026: approved to lock as written here. No radar at these points has been read (checked: no tile file for frame 18904 and no event site within 10 km on the data branch). LOCKED 2026-12-20T01:39:28.961561+00:00 as experiments/registered/pc-palos-verdes-v1.json, fingerprint be9a9cda5e30.",
  "spec": {
   "id": "pc-palos-verdes-v1",
   "idea": "positive-control-published-case",
