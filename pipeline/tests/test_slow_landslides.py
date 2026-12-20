@@ -70,3 +70,21 @@ def test_split_is_fixed_by_name_and_drops_rock_glaciers(tmp_path):
     tr, ho = slow.sites(tmp_path, "train"), slow.sites(tmp_path, "heldout")
     assert len(tr) + len(ho) == 198 and not set(tr.name) & set(ho.name)
     assert slow.held_out("wc312") == slow.held_out("wc312") and 60 < len(ho) < 140
+
+
+def test_frame_choice_uses_geometry_only_and_skips_layover():
+    import pandas as pd
+
+    from watchtower.accuracy.slow_sight import choose_frames, downslope_los
+    # east-facing 30 degree slope moves east and down: seen from the west it moves away strongly, from the east barely
+    assert downslope_los((-0.6, 0.0, 0.8), 30, 90) == pytest.approx(-0.92, abs=0.01)
+    assert downslope_los((0.6, 0.0, 0.8), 30, 90) == pytest.approx(0.12, abs=0.01)
+    st = pd.DataFrame([
+        {"frame": 1, "sta": "wc1", "lon": -123, "lat": 41, "los_east": 0.6, "los_north": 0, "los_up": 0.8, "layover_shadow": 0, "dem_m": 1, "slope_deg": 30, "aspect_deg": 90},
+        {"frame": 2, "sta": "wc1", "lon": -123, "lat": 41, "los_east": -0.6, "los_north": 0, "los_up": 0.8, "layover_shadow": 0, "dem_m": 1, "slope_deg": 30, "aspect_deg": 90},
+        {"frame": 3, "sta": "wc1", "lon": -123, "lat": 41, "los_east": 0.0, "los_north": 1, "los_up": 0.0, "layover_shadow": 1, "dem_m": 1, "slope_deg": 30, "aspect_deg": 90},
+        {"frame": 2, "sta": "wc2", "lon": -123, "lat": 41, "los_east": -0.6, "los_north": 0, "los_up": 0.8, "layover_shadow": 1, "dem_m": 1, "slope_deg": 30, "aspect_deg": 90},
+    ])
+    c = choose_frames(st, {1: 10, 2: 300, 3: 300})
+    assert c["by_site"]["wc1"]["frame"] == 2 and abs(c["by_site"]["wc1"]["downslope_los"]) > 0.2
+    assert "wc2" in c["no_frame"] and c["product_reads_by_frame"] == {str(c["by_site"]["wc1"]["frame"]): c["by_site"]["wc1"]["products"]}
