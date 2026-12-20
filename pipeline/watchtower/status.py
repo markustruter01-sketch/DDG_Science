@@ -22,7 +22,7 @@ SCHEMA = 1
 
 # Daily loaders. Slow, weekly sources run in their own workflow (see .github/workflows/weekly.yml).
 LOADERS = ("smithsonian_gvp", "usgs_hans", "usgs_landslide_inventory", "usgs_earthquakes", "uglc", "ngl_gps")
-WEEKLY = ("iffi",)
+WEEKLY = ("iffi", "usgs_slow_landslides")
 # Radar reads remote NASA files with a token; its own workflow (see .github/workflows/radar.yml).
 RADAR = ("opera_disp_s1", "opera_disp_sites", "opera_disp_static", "opera_disp_control")
 

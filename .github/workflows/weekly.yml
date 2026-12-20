@@ -31,7 +31,7 @@ jobs:
       - name: Run loaders
         id: run
         continue-on-error: true
-        run: watchtower run data iffi
+        run: watchtower run data iffi usgs_slow_landslides
       - name: Watch for data releases the plan is waiting on
         continue-on-error: true
         run: python pipeline/tools/watch_releases.py data

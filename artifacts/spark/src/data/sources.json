@@ -805,6 +805,36 @@
    ]
   },
   {
+   "access": "ScienceBase (zipped shapefile)",
+   "coverage": "California, Oregon, Washington",
+   "gives": "Outlines of slow-moving landslides seen moving by L-band radar; which satellite saw each; area. No failure dates",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "usgs_slow_landslides",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "Public domain (USGS data release, read 20 Dec 2026); cite doi:10.5066/P9OY7FZK",
+   "limits": [],
+   "loader_blockers": [],
+   "login_secrets": [],
+   "name": "USGS slow-moving landslides near the U.S. West Coast (ALOS, ALOS-2 InSAR, 2007-2019)",
+   "open_checks": [],
+   "owner_terms": "",
+   "provider": "USGS",
+   "raw_redistribution": true,
+   "role": "labels",
+   "span": "2007 to 2019 (2020 release)",
+   "tier": "T1",
+   "urls": [
+    "https://doi.org/10.5066/P9OY7FZK",
+    "https://www.sciencebase.gov/catalog/item/5f7c952382ce1d74e7db53c3"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
    "access": "NASA map services",
    "coverage": "Global; 11,000+ reports",
    "gives": "Landslide reports",

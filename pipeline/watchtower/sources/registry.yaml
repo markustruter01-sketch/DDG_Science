@@ -396,6 +396,27 @@ sources:
     urls:
       - https://usgs.gov/data/landslide-inventories-across-united-states-ver-30-february-2025
 
+  - id: usgs_slow_landslides
+    name: USGS slow-moving landslides near the U.S. West Coast (ALOS, ALOS-2 InSAR, 2007-2019)
+    provider: USGS
+    role: labels
+    hazards: [landslide]
+    gives: Outlines of slow-moving landslides seen moving by L-band radar; which satellite saw each; area. No failure dates
+    coverage: California, Oregon, Washington
+    span: 2007 to 2019 (2020 release)
+    access: ScienceBase (zipped shapefile)
+    login_secrets: []
+    licence_class: ANY-USE
+    licence_note: Public domain (USGS data release, read 20 Dec 2026); cite doi:10.5066/P9OY7FZK
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: []
+    probe_note: Probed 20 Dec 2026 (probe-disp run 50568336621). wcSlides_polygons.zip, shapefile in WGS84, POLYGONZ, 706 records, fields Name, Area, Flag, Comments (text)
+    urls:
+      - https://doi.org/10.5066/P9OY7FZK
+      - https://www.sciencebase.gov/catalog/item/5f7c952382ce1d74e7db53c3
+
   - id: nasa_coolr
     name: NASA COOLR / Global Landslide Catalog
     provider: NASA
