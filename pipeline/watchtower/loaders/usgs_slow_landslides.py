@@ -5,6 +5,7 @@ Layout read from the live file on 20 Dec 2026 (probe-disp run 50568336621):
   wcSlides_polygons.zip holds a shapefile wcSlides.* in WGS84 degrees, POLYGONZ, 706 records,
   fields Name, Area, Flag, Comments (all text). Flag: 1 ALOS only, 2 ALOS-2 only, 3 both, 4 rock glacier.
 These are known slow movers (moving in 2007-2019), not dated failures: context for the step-3 question, never labels.
+Some records carry an empty shape (no outline): they are kept with blank position and counted as no_outline.
 Writes context/usgs_slow_landslides.csv (one row per polygon) and context/usgs_slow_landslides.geojson.gz (outlines).
 """
 
@@ -74,13 +75,16 @@ def read(z: zipfile.ZipFile) -> tuple[pd.DataFrame, list]:
         raise RuntimeError(f"{SOURCE_ID}: projection is no longer WGS84")
     rows, feats = [], []
     for sr in r.iterShapeRecords():
-        rec = sr.record.as_dict()
+        rec = {k: (str(v).strip() if v is not None else "") for k, v in sr.record.as_dict().items()}
+        if sr.shape.shapeType == shapefile.NULL or not sr.shape.points:     # kept, with no position; counted in the report
+            rows.append({**rec, "lat": None, "lon": None, "min_lon": None, "min_lat": None, "max_lon": None,
+                         "max_lat": None, "rings": 0})
+            continue
         rings, lat, lon = outline(sr.shape)
         x0, y0, x1, y1 = sr.shape.bbox
-        rows.append({**{k: (str(v).strip() if v is not None else "") for k, v in rec.items()},
-                     "lat": round(lat, 5), "lon": round(lon, 5), "min_lon": round(x0, 5), "min_lat": round(y0, 5),
+        rows.append({**rec, "lat": round(lat, 5), "lon": round(lon, 5), "min_lon": round(x0, 5), "min_lat": round(y0, 5),
                      "max_lon": round(x1, 5), "max_lat": round(y1, 5), "rings": len(rings)})
-        feats.append({"type": "Feature", "properties": {"name": rows[-1]["Name"]},
+        feats.append({"type": "Feature", "properties": {"name": rec["Name"]},
                       "geometry": {"type": "Polygon", "coordinates": rings}})
     return pd.DataFrame(rows), feats
 
@@ -96,7 +100,8 @@ def load(out_dir: Path, fetch=get) -> dict:
     previous = json.loads(prev_path.read_text()) if prev_path.exists() else None
     rep = require_pass(run_checks(df[FIELDS], SOURCE_ID, key=["Name"], numeric_cols=["Area", "Flag"], previous=previous))
     bad_flag = int((~df["Flag"].isin(FLAGS)).sum())
-    outside = int((~df["lon"].between(BOX[0], BOX[2]) | ~df["lat"].between(BOX[1], BOX[3])).sum())
+    placed = df["lat"].notna()
+    outside = int((placed & (~df["lon"].between(BOX[0], BOX[2]) | ~df["lat"].between(BOX[1], BOX[3]))).sum())
     if bad_flag or outside:
         raise RuntimeError(f"{SOURCE_ID}: {bad_flag} unknown flags, {outside} outlines outside the West Coast box")
     out = pd.DataFrame({"name": df["Name"], "flag": df["Flag"].astype(int), "seen_by": df["Flag"].map(FLAGS),
@@ -113,4 +118,4 @@ def load(out_dir: Path, fetch=get) -> dict:
     prev_path.write_text(json.dumps(rep.to_dict(), indent=1, sort_keys=True))
     return {"source_id": SOURCE_ID, "rows_in": len(df), "rows_out": len(out),
             "by_flag": out["seen_by"].value_counts().sort_index().to_dict(),
-            "multi_ring": int((out["rings"] > 1).sum()), "area_m2_median": int(out["area_m2"].median())}
+            "no_outline": int((out["rings"] == 0).sum()), "multi_ring": int((out["rings"] > 1).sum()), "area_m2_median": int(out["area_m2"].median())}

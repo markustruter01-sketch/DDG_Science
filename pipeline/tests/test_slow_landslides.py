@@ -15,7 +15,7 @@ def _zip(records, fields=("Name", "Area", "Flag", "Comments"), prj='GEOGCS["GCS_
     for f in fields:
         w.field(f, "C", 254)
     for rings, rec in records:
-        w.polyz(rings)
+        w.polyz(rings) if rings else w.null()
         w.record(*rec)
     w.close()
     out = io.BytesIO()
@@ -37,13 +37,15 @@ def _fetch(blob):
 def test_loads_outlines_centroids_and_flags(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "require_loadable", lambda sid: None)
     blob = _zip([(SQUARE, ["wc1", "104066", "2", "ALOS2 captured only (2015-2019)"]),
-                 (SQUARE, ["wc2", "5000", "4", "rock glacier"])])
+                 (SQUARE, ["wc2", "5000", "4", "rock glacier"]), (None, ["wc3", "7", "1", ""])])
     rep = L.load(tmp_path, fetch=_fetch(blob))
-    assert rep["rows_in"] == rep["rows_out"] == 2 and rep["by_flag"] == {"ALOS-2": 1, "rock glacier": 1}
+    assert rep["rows_in"] == rep["rows_out"] == 3 and rep["no_outline"] == 1
+    assert rep["by_flag"] == {"ALOS": 1, "ALOS-2": 1, "rock glacier": 1}
     import pandas as pd
     df = pd.read_csv(tmp_path / "context" / "usgs_slow_landslides.csv")
     assert df.loc[0, "lat"] == pytest.approx(41.005) and df.loc[0, "lon"] == pytest.approx(-122.995)
     gj = json.loads(gzip.decompress((tmp_path / "context" / "usgs_slow_landslides.geojson.gz").read_bytes()))
+    assert df.loc[2, "lat"] != df.loc[2, "lat"]                   # blank, not invented
     assert len(gj["features"]) == 2 and len(gj["features"][0]["geometry"]["coordinates"][0][0]) == 2
 
 
