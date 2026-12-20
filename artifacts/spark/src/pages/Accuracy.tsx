@@ -1,3 +1,4 @@
+import { ObservabilityPanel } from '@/components/Observability';
 import { Status } from '@/components/Status';
 import { AgreementScatter, ResidualHistogram } from '@/components/charts';
 import { num, usePublished } from '@/data/published';
@@ -131,6 +132,7 @@ export default function Accuracy() {
         </section>
       ))}
       <QuakeCheck />
+      <ObservabilityPanel />
       {idx.data && <p className="note">Checks registered for this question: {idx.data.variants_registered}. All are shown.</p>}
       {progress.data && <section className="panel"><h2>Radar reading progress</h2><RadarProgress progress={progress.data} /></section>}
     </main>

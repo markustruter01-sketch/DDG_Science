@@ -1,3 +1,4 @@
+import { TestVisibility } from '@/components/Observability';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
 
@@ -13,9 +14,9 @@ const TITLES: Record<string, string> = {
   'p3-block-background-v1-heldout-v1': 'Test 2: same rule, site against its whole 7.7 km block',
 };
 
-function OneTest({ id }: { id: string }) {
+function OneTest({ id, recipe }: { id: string; recipe?: string }) {
   const r = usePublished<Test>(`results/${id}.json`);
-  return r.data ? <section className="panel"><TestResult t={r.data} id={id} /></section> : null;
+  return r.data ? <section className="panel"><TestResult t={r.data} id={id} /><TestVisibility id={id} sameProduct={recipe === 'tiles'} /></section> : null;
 }
 
 function TestResult({ t, id }: { t: Test; id: string }) {
@@ -107,7 +108,7 @@ export default function Scoreboard() {
         </table>
         <p className="note">The held-out split (by time and by one-degree cell) was locked before any detector existed.</p>
       </section>
-      {[...(track.data?.tests ?? [])].reverse().map((x) => <OneTest key={x.id} id={x.id} />)}
+      {[...(track.data?.tests ?? [])].reverse().map((x) => <OneTest key={x.id} id={x.id} recipe={x.recipe} />)}
       {(!track.data || track.data.tests.length === 0) && (
         <section className="panel empty">
           <Status kind="none">No registered test has run yet</Status>

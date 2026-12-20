@@ -161,3 +161,15 @@ def test_registered_runner_uses_the_rating_only_if_it_is_the_locked_rule(tmp_pat
     assert bad is None and "changed since the test was locked" in why
     assert by_class({"evt-ok": True, "evt-blind": False}, ok) == {"observable": {"events": 1, "caught": 1},
                                                                    "blind": {"events": 1, "caught": 0}}
+
+
+def test_planted_change_is_the_speed_change_of_the_planted_part_only():
+    from watchtower.lab.detectability import planted_change
+    from watchtower.suites.factory import Series
+    d = np.datetime64("2020-01-01") + np.arange(0, 480, 6).astype("timedelta64[D]")
+    s = Series("x+40mm", "synthetic", "none", 0.0, 0.0, 1, d, np.zeros(len(d)), event_date=d[-1] - np.timedelta64(120, "D"),
+               meta={"added_mm": 40})
+    dv = planted_change(s)
+    assert 100 < dv < 250            # about 40 mm put on in the last 90 days, against almost nothing before
+    s0 = Series("x+0mm", "synthetic", "none", 0.0, 0.0, 1, d, np.zeros(len(d)), event_date=s.event_date, meta={"added_mm": 0})
+    assert abs(planted_change(s0)) < 1e-9
