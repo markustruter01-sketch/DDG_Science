@@ -44,6 +44,7 @@ class Series:
     quiet_until: np.datetime64 | None = None   # last date that counts as quiet time
     meta: dict = field(default_factory=dict)
     eval_from: np.datetime64 | None = None     # held-out quiet part: earlier dates are input only, never scored
+    segment: np.ndarray | None = None          # segment ids when built with chain="segments": offsets between segments unknown
 
     @property
     def held_out(self) -> bool:

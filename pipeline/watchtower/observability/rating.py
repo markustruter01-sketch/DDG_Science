@@ -190,7 +190,7 @@ def rate_event(info: dict, rows: list[dict]) -> dict:
     base = {"hazard": info["hazard"], "type": info.get("type"), "date": info["date"], "frames_listed": len(info.get("frames", [])),
             "frames_read": len(rows), "frames_observable": 0, "best_frame": None, "window_usable": 0, "baseline_usable": 0,
             "mdc_mm_yr_at_event": None, "noise_mm": None, "downslope_seen": None, "geometry": "unknown",
-            "observable_on_continuous_chain": False}
+            "observable_on_continuous_chain": False, "class_continuous_chain": "blind"}
     if not info.get("frames"):
         return {**base, "class": "blind", "reason": "no radar frame covers the site"}
     if not rows:
@@ -205,6 +205,9 @@ def rate_event(info: dict, rows: list[dict]) -> dict:
            "geometry": best["geometry"] if info["hazard"] == "landslide" else "n/a"}
     chain_ok = any(r["window_on_chain"] >= MIN_IN_WINDOW and r["baseline_on_chain"] >= MIN_IN_BASELINE for r in usable)
     out["observable_on_continuous_chain"] = chain_ok
+    # The same three classes, counting only dates on the one continuous chain (what a continuous-chain recipe can score).
+    bc = max(usable, key=lambda r: (r["window_on_chain"], r["baseline_on_chain"]))
+    out["class_continuous_chain"] = ("observable" if chain_ok else "blind" if bc["window_on_chain"] == 0 else "thin")
     if best["window_usable"] == 0:
         return {**out, "class": "blind", "reason": f"no usable date in the window: {_main_loss(best)}"}
     if best["window_usable"] < MIN_IN_WINDOW:
@@ -247,6 +250,7 @@ def build(data_dir: Path) -> dict:
     ev = pd.DataFrame(events)
     ev.to_csv(out / "events.csv", index=False)
     doc = summary(ev, pd.DataFrame(per), bool(static))
+    doc["events_sha256"] = hashlib.sha256((out / "events.csv").read_bytes()).hexdigest()   # a test stores this to freeze its rating
     (out / "rating.json").write_text(json.dumps(doc, indent=1, sort_keys=True, default=str) + "\n")
     return doc
 
@@ -270,6 +274,7 @@ def summary(ev: pd.DataFrame, per: pd.DataFrame, geometry_read: bool) -> dict:
         "blind_and_thin_reasons": _counts(ev[ev["class"] != "observable"].reason.str.replace(r"\d+ usable", "1-2 usable", regex=True)),
         "observable_seen_from_two_or_more_frames": int((obs.frames_observable >= 2).sum()),
         "observable_on_continuous_chain": int(ev.observable_on_continuous_chain.sum()),
+        "by_class_continuous_chain": _counts(ev["class_continuous_chain"]),
         "observable_mdc_mm_yr": {"median": _q(mdc, 50), "p25": _q(mdc, 25), "p75": _q(mdc, 75), "n": int(len(mdc))},
         "geometry_read": geometry_read,
         "observable_landslide_geometry": _counts(obs[obs.hazard == "landslide"].geometry),

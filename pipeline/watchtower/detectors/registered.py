@@ -95,6 +95,11 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
                "variants_registered_for_idea": experiments.variant_count(reg_dir, spec["idea"]),
                "tests_run_on_this_held_out_set": sum(1 for q in reg_dir.glob("p3-*.json")),
                "suites": suite_counts(train, held), "verdict": verdict(spec, res), "detectors": res}
+        if obs is not None:   # freeze the exact rating this test used (audit, 20 Dec 2026, finding 3)
+            from watchtower.observability import rating
+            doc["observability"] = {"rule": rating.RULE, "rule_hash": rating.rule_hash(),
+                                    "events_sha256": json.loads((data_dir / rating.OUT / "rating.json").read_text())["events_sha256"],
+                                    "chain": th["observability"].get("chain", "continuous")}
         res_path.parent.mkdir(parents=True, exist_ok=True)
         res_path.write_text(json.dumps(doc, indent=1, sort_keys=True, default=float) + "\n")
         out.append({"id": spec["id"], "status": "result recorded", "verdict": doc["verdict"]})
@@ -102,7 +107,12 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
 
 
 def observability_classes(data_dir: Path, ob: dict) -> tuple[dict | None, str]:
-    """{site: class} from the published rating, only if it was built by the exact rule the test locked."""
+    """{site: class} from the published rating, only if it was built by the exact rule the test locked.
+
+    ob["chain"] says which data the test's recipe can score: "continuous" (default; the series stops at the first broken
+    ministack join, as tile_series does) or "segments" (keeps later data, offsets unknown). The class must match it, or
+    sites the recipe cannot score would count as misses (audit, 20 Dec 2026, finding 1).
+    """
     import pandas as pd
 
     from watchtower.observability import rating
@@ -112,7 +122,8 @@ def observability_classes(data_dir: Path, ob: dict) -> tuple[dict | None, str]:
     if not meta.exists() or json.loads(meta.read_text()).get("rule_hash") != ob["rule_hash"]:
         return None, "the published rating was not built by the locked rule; run `watchtower observability` first"
     ev = pd.read_csv(data_dir / rating.OUT / "events.csv")
-    return dict(zip(ev.site, ev["class"])), ""
+    col = "class" if ob.get("chain", "continuous") == "segments" else "class_continuous_chain"
+    return dict(zip(ev.site, ev[col])), ""
 
 
 def by_class(hits: dict, classes: dict) -> dict:

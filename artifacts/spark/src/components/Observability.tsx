@@ -12,7 +12,7 @@ type Rating = {
   settings: { lead_days: number; baseline_days: number; min_in_window: number; min_in_baseline: number };
 };
 type Detect = { by_ratio: { planted_change_over_mdc: string; planted: number; caught: number; catch_rate: number | null }[];
-  planted_signals_used: number };
+  planted_signals_used: number; half_catch_ratio?: number | null };
 
 const CLASSES = ['observable', 'thin', 'blind'] as const;
 const WORD: Record<string, string> = { observable: 'Could see it', thin: 'Too little data', blind: 'Blind' };
@@ -31,7 +31,10 @@ export function ObservabilityPanel() {
         Of <span className="hi">{x.event_sites}</span> real landslides and eruptions, the radar could see <span className="hi">{c('observable')}</span> in the {s.lead_days} days before.
       </p>
       <ShareBar see={c('observable')} thin={c('thin')} blind={c('blind')} />
-      <p className="note">Most blind sites lost the radar signal itself, which happens over <span className="second">forest, snow or water</span>.</p>
+      <p className="note">Most blind sites lost the radar signal itself, which happens over <span className="second">forest, snow or water</span> (which of these has not been measured yet).</p>
+      {m.median != null && d.data?.half_catch_ratio && (
+        <p className="finding">In practice the current detector needs about <span className="hi">{Math.round(m.median * d.data.half_catch_ratio)} mm/yr</span> of speed change to catch half: {d.data.half_catch_ratio}× the theoretical {m.median}.</p>
+      )}
       <Fold title="Why sites were blind, by hazard">
       <div className="scroll-x">
         <table className="table">
@@ -50,7 +53,7 @@ export function ObservabilityPanel() {
       <p className="note">
         "Could see it" means at least {s.min_in_window} usable radar dates in the {s.lead_days} days before the event and {s.min_in_baseline} in
         the {s.baseline_days} days before that. It says nothing about whether a detector caught it.
-        {m.median != null && <> At those sites the smallest speed change the radar could have picked out was a median {m.median} mm/yr (middle half {m.p25}–{m.p75}).</>}
+        {m.median != null && <> At those sites the smallest speed change the radar could pick out, in theory, is a median {m.median} mm/yr (middle half {m.p25}–{m.p75}).</>}
         {' '}{x.observable_on_continuous_chain} of them are usable without keeping data after a broken ministack join; the rest need it.
       </p>
       </Fold>

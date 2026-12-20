@@ -51,25 +51,30 @@ def tile_rows(data_dir: Path, inner: int = 0, layer: str = "displacement"):
             yield frame, sta, g.assign(chained=rebase(refs, vals, secs), seg_value=sv, segment=sid)
 
 
-def tile_series(data_dir: Path, inner: int = 0, layer: str = "displacement") -> list[Series]:
+def tile_series(data_dir: Path, inner: int = 0, layer: str = "displacement", chain: str = "continuous") -> list[Series]:
+    """chain="continuous" (the recipe of the tests already run): stop at the first broken join.
+    chain="segments": keep later data with Series.segment set; a detector using it must fit one offset per segment."""
     sites = json.loads((data_dir / "radar" / "opera_disp_sites" / "progress.json").read_text())["sites"]
     pilot = json.loads((data_dir / "radar" / "opera_disp_s1" / "progress.json").read_text())["frames"]
     gps = {f"gps-{s}": (la, lo) for fp in pilot.values() for s, lo, la in fp["stations"]}
     out = []
     for frame, sta, g in tile_rows(data_dir, inner, layer):
-        ch = g.chained.to_numpy(float)
+        ch = (g.chained if chain == "continuous" else g.seg_value).to_numpy(float)
+        sg = g.segment.to_numpy(int) if chain == "segments" else None
         ok = np.isfinite(ch)
         if ok.sum() < MIN_EPOCHS:
             continue
         d = pd.to_datetime(g.secondary[ok], format="%Y%m%dT%H%M%SZ").values.astype("datetime64[D]")
         if sta in gps:
             la, lo = gps[sta]
-            out.append(Series(f"{sta}@{frame}", "quiet", "none", la, lo, frame, d, ch[ok], quiet_until=d[-1]))
+            out.append(Series(f"{sta}@{frame}", "quiet", "none", la, lo, frame, d, ch[ok], quiet_until=d[-1],
+                              segment=None if sg is None else sg[ok]))
         elif sta in sites:
             info = sites[sta]
             ev = np.datetime64(info["date"])
             out.append(Series(sta, "event", info["hazard"], info["lat"], info["lon"], frame, d, ch[ok], event_date=ev,
-                              quiet_until=ev - np.timedelta64(QUIET_GAP_DAYS, "D"), meta={"type": info["type"]}))
+                              quiet_until=ev - np.timedelta64(QUIET_GAP_DAYS, "D"), meta={"type": info["type"]},
+                              segment=None if sg is None else sg[ok]))
     return out
 
 

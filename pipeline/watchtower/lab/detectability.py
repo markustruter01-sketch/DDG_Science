@@ -43,6 +43,24 @@ def planted_change(s) -> float:
     return _speed(t[r], y[r]) - _speed(t[b], y[b])
 
 
+def half_catch_ratio(ratio: np.ndarray, caught: np.ndarray) -> float | None:
+    """Planted change / MDC at which half are caught: logistic fit of caught on log(ratio) (Newton steps, no library)."""
+    ok = ratio > 0
+    x, y = np.log(ratio[ok]), caught[ok].astype(float)
+    if len(x) < 20 or y.min() == y.max():
+        return None
+    X = np.column_stack([np.ones_like(x), x])
+    w = np.zeros(2)
+    for _ in range(50):
+        p = 1 / (1 + np.exp(-(X @ w)))
+        H = X.T @ (X * (p * (1 - p))[:, None]) + 1e-9 * np.eye(2)
+        step = np.linalg.solve(H, X.T @ (y - p))
+        w += step
+        if np.abs(step).max() < 1e-8:
+            break
+    return float(np.exp(-w[0] / w[1])) if w[1] > 0 else None
+
+
 def run(data_dir: Path) -> dict:
     train, _ = suites(data_dir, inner=0)
     fn = DETECTORS["speed_change/v0"]
@@ -77,6 +95,9 @@ def run(data_dir: Path) -> dict:
            "rule": R.RULE, "detector": "speed_change/v0", "threshold_from_training": round(thr, 4), "budget_per_site_year": BUDGET,
            "planted_signals_used": len(rows), "by_ratio": table, "by_planted_size_mm": by_size,
            "mdc_mm_yr_median": round(float(np.median([r["mdc"] for r in rows])), 1) if rows else None,
+           "half_catch_ratio": (lambda h: round(h, 2) if h else None)(half_catch_ratio(ratio, caught)),
+           "half_catch_note": "Planted change / MDC at which detector v0 catches half (logistic fit on log ratio). "
+                              "Multiply a site's MDC by it for the change detector v0 actually needs.",
            "caveats": "Planted signals sit on training quiet time only, so the noise is real but the run-up shape is ours "
                       "(t-squared over 120 days). MDC uses Z = 3 noise units; detector v0 uses its own noise and a threshold set "
                       "by the false-alarm budget, so the rate at ratio 1 is not expected to be 50%. What matters is whether the "

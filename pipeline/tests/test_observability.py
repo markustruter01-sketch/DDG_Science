@@ -173,3 +173,30 @@ def test_planted_change_is_the_speed_change_of_the_planted_part_only():
     assert 100 < dv < 250            # about 40 mm put on in the last 90 days, against almost nothing before
     s0 = Series("x+0mm", "synthetic", "none", 0.0, 0.0, 1, d, np.zeros(len(d)), event_date=s.event_date, meta={"added_mm": 0})
     assert abs(planted_change(s0)) < 1e-9
+
+
+def test_continuous_chain_class_and_frozen_rating(tmp_path):
+    from watchtower.detectors.registered import observability_classes
+    _tile_dataset(tmp_path)
+    doc = R.build(tmp_path)
+    assert len(doc["events_sha256"]) == 64 and doc["by_class_continuous_chain"]["observable"] == 1
+    seg, _ = observability_classes(tmp_path, {"rule": R.RULE, "rule_hash": R.rule_hash(), "chain": "segments"})
+    cont, _ = observability_classes(tmp_path, {"rule": R.RULE, "rule_hash": R.rule_hash()})
+    assert seg["evt-ok"] == cont["evt-ok"] == "observable"
+
+
+def test_segment_series_keeps_data_after_a_broken_join(tmp_path):
+    from watchtower.suites.tiles import tile_series
+    _tile_dataset(tmp_path)
+    s = tile_series(tmp_path, chain="segments")
+    assert s and all(x.segment is not None and len(x.segment) == len(x.mm) for x in s)
+    assert all(x.segment is None for x in tile_series(tmp_path))
+
+
+def test_half_catch_ratio_finds_the_midpoint():
+    from watchtower.lab.detectability import half_catch_ratio
+    rng = np.random.default_rng(1)
+    r = np.exp(rng.uniform(-2, 3, 4000))
+    p = 1 / (1 + np.exp(-3 * (np.log(r) - np.log(3.0))))      # true midpoint at ratio 3
+    caught = rng.random(4000) < p
+    assert 2.6 < half_catch_ratio(r, caught) < 3.4
