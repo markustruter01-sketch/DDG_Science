@@ -1,6 +1,7 @@
 {
  "inform_model": {
-  "error": "HTTPError: HTTP Error 403: rate limit exceeded"
+  "releases": [],
+  "weights_listed": false
  },
  "opera_disp_ni": {
   "collections": [],

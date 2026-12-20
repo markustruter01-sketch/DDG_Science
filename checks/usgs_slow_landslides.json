@@ -1,0 +1,25 @@
+{
+ "columns": [
+  "Name",
+  "Area",
+  "Flag",
+  "Comments"
+ ],
+ "date_max": null,
+ "date_min": null,
+ "duplicate_keys": 0,
+ "duplicate_rows": 0,
+ "encoding_problems": 0,
+ "failures": [],
+ "null_rates": {
+  "Area": 0.0,
+  "Comments": 0.0,
+  "Flag": 0.0,
+  "Name": 0.0
+ },
+ "passed": true,
+ "reviews": [],
+ "rows": 706,
+ "source_id": "usgs_slow_landslides",
+ "type_problems": {}
+}

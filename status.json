@@ -1,5 +1,5 @@
 {
- "code_commit": "e89ce6f7b2f47beae301c7b3ebe65a0b7163261a",
+ "code_commit": "7ba3ac9ee24b60eede8c7151157856c68f1618de",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,7 +12,7 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T02:08:52.627708+00:00",
+ "generated_at": "2026-12-20T02:10:46.476949+00:00",
  "loads": [
   {
    "landslides": 620796,
@@ -21,8 +21,18 @@
    "source_id": "iffi"
   },
   {
-   "error": "AttributeError: 'NullShape' object has no attribute 'bbox'",
-   "ok": false,
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
    "source_id": "usgs_slow_landslides"
   },
   {
@@ -199,6 +209,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50568648454",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50568795940",
  "schema": 1
 }
