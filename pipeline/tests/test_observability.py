@@ -200,3 +200,19 @@ def test_half_catch_ratio_finds_the_midpoint():
     p = 1 / (1 + np.exp(-3 * (np.log(r) - np.log(3.0))))      # true midpoint at ratio 3
     caught = rng.random(4000) < p
     assert 2.6 < half_catch_ratio(r, caught) < 3.4
+
+
+def test_stack_finds_a_shared_drop_and_counts_a_storm_once():
+    from watchtower.lab.stacking import BINS, residual_bins, stack
+    rng = np.random.default_rng(0)
+    rows = []
+    for k in range(40):
+        ev = np.datetime64("2020-06-01") + np.timedelta64(k * 9, "D")
+        d = ev - np.arange(0, 400, 6)[::-1].astype("timedelta64[D]")
+        rel = (d - ev).astype(int).astype(float)
+        mm = 0.01 * rel + rng.normal(0, 1, len(d)) - 6 * (rel > -60)       # a 6 mm drop in the last 60 days
+        b = residual_bins(d, mm, ev)
+        rows += [(str(ev), b)] * (5 if k == 0 else 1)                    # first event repeated: one storm, many sites
+    s = stack(rows, rng)
+    assert s["event_dates"] == 40 and s["sites"] == 44 and len(s["mean_mm"]) == len(BINS) - 1
+    assert s["last_90_days_mean_mm"] < -2 and s["last_90_days_95"][1] < 0
