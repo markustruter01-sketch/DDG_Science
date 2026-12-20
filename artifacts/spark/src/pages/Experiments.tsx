@@ -37,20 +37,22 @@ function Card({ e, results }: { e: Exp; results: Measure[] }) {
         <div><p className="label">{kind} · {e.id}</p><h2>{u.question}</h2></div>
         {results.length ? <Status kind="working">Results in</Status> : <Status kind="none">Not run yet</Status>}
       </div>
-      {results.map((m) => (
-        <div key={m.title}>
-          <p className="finding">{m.headline}</p>
-          {m.table && <details className="source"><summary><span>See the numbers</span></summary><Table rows={m.table} /></details>}
-          {m.caveats && <p className="note">Read with care: {m.caveats}</p>}
-        </div>
-      ))}
-      <dl className="uses">
-        <dt>What we hope to learn</dt><dd>{u.hope}</dd>
-        <dt>Best use of the answer</dt><dd>{u.best_use}</dd>
-        <dt>Who it helps</dt><dd>{u.who.join(' · ')}</dd>
-        <dt>How it could help, or be offered</dt><dd>{u.value}</dd>
-      </dl>
-      {!results.length && <p className="note">Status: {e.status}</p>}
+      {results.map((m) => <p key={m.title} className="finding">{m.headline}</p>)}
+      <p className="best"><b>Best use:</b> {u.best_use}</p>
+      <div className="tags">{u.who.map((w) => <span key={w} className="tag">{w}</span>)}</div>
+      <Fold title="More: aim, value, the numbers">
+        <dl className="uses">
+          <dt>What we hope to learn</dt><dd>{u.hope}</dd>
+          <dt>How it could help, or be offered</dt><dd>{u.value}</dd>
+          {!results.length && <><dt>Status</dt><dd>{e.status}</dd></>}
+        </dl>
+        {results.map((m) => (
+          <div key={m.title}>
+            {m.table && <Table rows={m.table} />}
+            {m.caveats && <p className="note">Read with care: {m.caveats}</p>}
+          </div>
+        ))}
+      </Fold>
     </section>
   );
 }
@@ -67,19 +69,17 @@ export default function Experiments() {
       <Intro href="/experiments" />
       <h1>What else the same data can tell us.</h1>
       <section className="panel">
-        <p className="finding">These are measurements, not pass-or-fail tests.</p>
-        <p className="note">
-          Each method was fixed in code before its numbers were read. Each card says what we hope to learn,
-          the best use of the answer, and who it could help. Those are aims, not results. The results are the numbers
-          on the card, from a small test area in California so far. Anything surprising is a lead, to be confirmed by a locked test.
-        </p>
+        <p className="finding">These are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
+        <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. Results so far come from a small test area in California.</p>
       </section>
       {b1.isLoading && <section className="panel empty"><Status kind="none">Checking</Status></section>}
       <p className="label">Results in · {done.length}</p>
-      {done.map((e) => <Card key={e.id} e={e} results={resultsFor(e)} />)}
-      <Fold title="Planned and waiting" count={todo.length}>
-        {todo.map((e) => <Card key={e.id} e={e} results={[]} />)}
-      </Fold>
+      <div className="cards">{done.map((e) => <Card key={e.id} e={e} results={resultsFor(e)} />)}</div>
+      <section className="panel">
+        <Fold title="Planned and waiting" count={todo.length}>
+          <div className="cards">{todo.map((e) => <Card key={e.id} e={e} results={[]} />)}</div>
+        </Fold>
+      </section>
       {b1.data && <p className="note">Radar: {b1.data.source}.</p>}
       <Next href="/experiments" />
     </main>

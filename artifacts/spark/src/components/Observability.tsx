@@ -1,3 +1,4 @@
+import { Fold, ShareBar } from '@/components/Journey';
 import { usePublished } from '@/data/published';
 
 // Observability rating v1 (pipeline: watchtower/observability/rating.py). Every number here is read from the
@@ -27,16 +28,11 @@ export function ObservabilityPanel() {
       <p className="label">Observability rating · every real event site</p>
       <h2>Could the radar see it?</h2>
       <p className="finding">
-        Of {x.event_sites} real event sites, the radar could see {c('observable')} in the {s.lead_days} days before the event.
-        {' '}{c('thin')} had too little data to judge, and {c('blind')} were blind.
+        Of <span className="hi">{x.event_sites}</span> real landslides and eruptions, the radar could see <span className="hi">{c('observable')}</span> in the {s.lead_days} days before.
       </p>
-      <div className="figures four">
-        <div className="figure"><span className="label">Event sites</span><span className="number">{x.event_sites}</span><span className="note">Grade A landslides and eruptions</span></div>
-        {CLASSES.map((k) => (
-          <div className="figure" key={k}><span className="label">{WORD[k]}</span><span className="number">{c(k)}</span>
-            <span className="note">{k === 'observable' ? `${x.observable_seen_from_two_or_more_frames} seen from two or more frames` : k === 'thin' ? 'a few usable dates only' : 'no usable date in the window'}</span></div>
-        ))}
-      </div>
+      <ShareBar see={c('observable')} thin={c('thin')} blind={c('blind')} />
+      <p className="note">Most blind sites lost the radar signal itself, which happens over <span className="second">forest, snow or water</span>.</p>
+      <Fold title="Why sites were blind, by hazard">
       <div className="scroll-x">
         <table className="table">
           <thead><tr><th>Why a site was blind or thin</th><th>Sites</th></tr></thead>
@@ -49,12 +45,15 @@ export function ObservabilityPanel() {
           </tbody>
         </table>
       </div>
+      </Fold>
+      <Fold title="What 'could see it' means">
       <p className="note">
         "Could see it" means at least {s.min_in_window} usable radar dates in the {s.lead_days} days before the event and {s.min_in_baseline} in
         the {s.baseline_days} days before that. It says nothing about whether a detector caught it.
         {m.median != null && <> At those sites the smallest speed change the radar could have picked out was a median {m.median} mm/yr (middle half {m.p25}–{m.p75}).</>}
         {' '}{x.observable_on_continuous_chain} of them are usable without keeping data after a broken ministack join; the rest need it.
       </p>
+      </Fold>
       {x.geometry_read && Object.keys(geo).length > 0 && (
         <p className="note">
           Landslides the radar could see, by how much of downslope movement the satellite's view picks up:
@@ -63,7 +62,7 @@ export function ObservabilityPanel() {
         </p>
       )}
       {d.data && (
-        <>
+        <Fold title="Does the rating predict what gets caught? Yes">
           <h2>Does the rating predict what gets caught?</h2>
           <p className="note">Signals planted on {d.data.planted_signals_used} real quiet stretches (training data only), scored by detector v0 at the false-alarm budget.</p>
           <table className="table">
@@ -73,7 +72,7 @@ export function ObservabilityPanel() {
                 <td>{b.catch_rate == null ? '—' : `${Math.round(b.catch_rate * 100)}%`}</td></tr>))}
             </tbody>
           </table>
-        </>
+        </Fold>
       )}
       <p className="note mono">Rule {x.rule} · <a href="https://github.com/markustruter01-sketch/DDG_Science/blob/main/pipeline/watchtower/observability/rating.py" target="_blank" rel="noreferrer">see the rule</a></p>
     </section>
@@ -95,7 +94,9 @@ export function TestVisibility({ id, sameProduct }: { id: string; sameProduct: b
   const blindMisses = missed.filter((r) => r.rating_class !== 'observable').length;
   return (
     <>
-      <p className="finding">{blindMisses} of the {missed.length} misses were at sites the radar could not see, or saw too little of.</p>
+      <p className="finding"><span className="hi">{blindMisses}</span> of the {missed.length} misses were at sites the radar could not see well.</p>
+      <ShareBar see={by('observable').length} thin={by('thin').length} blind={by('blind').length} />
+      <Fold title="Caught, by what the radar could see">
       <table className="table">
         <thead><tr><th>Could the radar see it?</th><th>Held-out events</th><th>Caught</th></tr></thead>
         <tbody>{CLASSES.map((k) => (
@@ -108,6 +109,7 @@ export function TestVisibility({ id, sameProduct }: { id: string; sameProduct: b
         {!sameProduct && <> This test used the four-point ring recipe; the rating is for the block-background product.</>}
       </p>
       <p className="note">The verdict above stands as recorded. This breakdown was added afterwards (audit, 20 Dec 2026).</p>
+      </Fold>
     </>
   );
 }

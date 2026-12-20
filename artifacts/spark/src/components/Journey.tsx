@@ -43,3 +43,21 @@ export function Fold({ title, count, children, open = false }: { title: string; 
     </details>
   );
 }
+
+/** A share bar for the three observability classes. */
+export function ShareBar({ see, thin, blind }: { see: number; thin: number; blind: number }) {
+  const t = see + thin + blind || 1;
+  const pct = (n: number) => `${(100 * n) / t}%`;
+  return (
+    <>
+      <div className="stack" role="img" aria-label={`Could see it ${see}, too little data ${thin}, blind ${blind}`}>
+        <span className="s-see" style={{ width: pct(see) }} /><span className="s-thin" style={{ width: pct(thin) }} /><span className="s-blind" style={{ width: pct(blind) }} />
+      </div>
+      <div className="stack-key">
+        <span><i className="s-see" style={{ background: 'var(--ng-ice)' }} />Could see it <b className="hi">{see}</b></span>
+        <span><i style={{ background: 'var(--ng-violet)' }} />Too little data <b className="second">{thin}</b></span>
+        <span><i style={{ background: 'var(--ng-edge)' }} />Blind <b>{blind}</b></span>
+      </div>
+    </>
+  );
+}

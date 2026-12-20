@@ -163,3 +163,54 @@ body { overflow-x: hidden; }
 .uses dt { color: var(--ng-text-3); font: 11px var(--ng-mono); text-transform: uppercase; letter-spacing: 1px; padding-top: 3px; }
 .uses dd { margin: 0; color: var(--ng-text-2); }
 @media (max-width: 760px) { .uses { grid-template-columns: 1fr; } .uses dd { margin-bottom: 6px; } }
+
+/* Readability and colour pass (20 Dec 2026), after Apple's Human Interface Guidelines:
+   readable sizes (no text under 12px), no thin weights, hierarchy by size + weight + colour, one meaning per colour,
+   never colour alone, content uses the window. Colours are Night Glass tokens only:
+   Ice = key numbers, headings and links (links also underlined), Mint = good, Violet = second item, Amber = problems only. */
+body { font-size: 15px; }
+.page, .page.wide { max-width: 1680px; padding: 92px 24px 64px; }
+@media (max-width: 759px) { .page, .page.wide { padding: 72px 12px calc(96px + env(safe-area-inset-bottom)); } }
+h1 { font-size: 38px; font-weight: 500; max-width: 32ch; letter-spacing: -0.3px; }
+h2 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.nav a, .btn, .lockup { text-decoration: none; }
+.label { font-size: 12px; color: var(--ng-ice); }
+.mono { font-size: 12px; color: var(--ng-text-2); }
+.note { font-size: 14px; color: var(--ng-text-2); line-height: 1.55; }
+.panel .note { max-width: 100ch; }
+.number { font-size: 34px; font-weight: 500; color: var(--ng-ice); }
+.figure .label { color: var(--ng-text-2); }
+.finding { font-size: 19px; font-weight: 500; color: var(--ng-text); max-width: 80ch; padding-left: 12px; border-left: 3px solid var(--ng-ice); }
+.table { font-size: 14px; }
+.table th { font-size: 12px; color: var(--ng-ice); }
+.table td { color: var(--ng-text); }
+.status { font-size: 14px; color: var(--ng-text); }
+.panel { padding: 18px 22px; }
+.tour .label { color: var(--ng-mint); }
+.tour-line { font-size: 18px; color: var(--ng-text); }
+.btn { border-color: var(--ng-ice); color: var(--ng-ice); font-size: 15px; }
+.fold > summary { font-size: 17px; font-weight: 600; }
+.fold > summary::before { color: var(--ng-ice); font-size: 16px; }
+.fold > summary .note { color: var(--ng-ice); font-weight: 500; }
+.uses dt { color: var(--ng-ice); font-size: 12px; }
+.uses dd { color: var(--ng-text); font-size: 15px; }
+.source summary { font-size: 15px; }
+.source dl { font-size: 14px; color: var(--ng-text); }
+.source dt { color: var(--ng-ice); }
+.good { color: var(--ng-mint); font-weight: 600; }
+.hi { color: var(--ng-ice); font-weight: 600; }
+.second { color: var(--ng-violet); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 0 16px; align-items: start; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--ng-violet); color: var(--ng-violet); }
+.best { font-size: 16px; color: var(--ng-text); margin: 10px 0 4px; }
+.best b { color: var(--ng-mint); font-weight: 600; }
+/* Stacked share bar: every segment also carries its word and count, never colour alone */
+.stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--ng-hairline); margin: 14px 0 8px; }
+.stack span { height: 100%; }
+.stack .s-see { background: var(--ng-ice); }
+.stack .s-thin { background: var(--ng-violet); }
+.stack .s-blind { background: var(--ng-edge); }
+.stack-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.stack-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
