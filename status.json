@@ -1,5 +1,5 @@
 {
- "code_commit": "04e548260fa41a2217e56b28479b3003f4ef4a51",
+ "code_commit": "e89ce6f7b2f47beae301c7b3ebe65a0b7163261a",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,8 +12,19 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T01:46:47.458558+00:00",
+ "generated_at": "2026-12-20T02:08:52.627708+00:00",
  "loads": [
+  {
+   "landslides": 620796,
+   "ok": true,
+   "skipped": "refreshed less than 7 days ago",
+   "source_id": "iffi"
+  },
+  {
+   "error": "AttributeError: 'NullShape' object has no attribute 'bbox'",
+   "ok": false,
+   "source_id": "usgs_slow_landslides"
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -185,15 +196,9 @@
    "stations_failed_total": 0,
    "stations_in_region": 1892,
    "stations_passed_total": 897
-  },
-  {
-   "landslides": 620796,
-   "ok": true,
-   "skipped": "refreshed less than 7 days ago",
-   "source_id": "iffi"
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50566307034",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50568648454",
  "schema": 1
 }
