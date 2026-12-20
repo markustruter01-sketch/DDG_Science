@@ -214,3 +214,21 @@ a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thic
 .stack .s-blind { background: var(--ng-edge); }
 .stack-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .stack-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Home without a panel (20 Dec 2026): numbers across the top, a short pitch, the globe as the picture. */
+.globe { inset: 0; }
+.home-stats { position: absolute; z-index: 2; top: 76px; left: 24px; right: 24px; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 24px; pointer-events: none; }
+.stat { display: grid; gap: 2px; }
+.stat .number { font-size: 40px; font-weight: 500; color: var(--ng-ice); text-shadow: 0 2px 18px var(--ng-night); }
+.stat .label { color: var(--ng-text); font-size: 12px; }
+.home-hero { position: absolute; z-index: 2; left: 24px; bottom: 48px; max-width: 560px; }
+.home-hero h1 { font-size: 46px; margin: 6px 0 8px; text-shadow: 0 2px 24px var(--ng-night); }
+.home-hero .tour-line { text-shadow: 0 1px 12px var(--ng-night); }
+.home-run { margin-top: 12px; }
+@media (max-width: 759px) {
+  .home-stats { position: relative; top: auto; left: auto; right: auto; padding: 0 12px; grid-template-columns: 1fr 1fr; }
+  .stat .number { font-size: 30px; }
+  .home-hero { position: relative; left: auto; bottom: auto; padding: 16px 12px 0; }
+  .home-hero h1 { font-size: 32px; }
+}
