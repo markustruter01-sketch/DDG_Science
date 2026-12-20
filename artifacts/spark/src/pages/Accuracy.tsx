@@ -1,4 +1,5 @@
 import { ObservabilityPanel } from '@/components/Observability';
+import { PositiveControl } from '@/components/PositiveControl';
 import { Intro, Next } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { AgreementScatter, ResidualHistogram } from '@/components/charts';
@@ -132,6 +133,7 @@ export default function Accuracy() {
           {c.status === 'done' && <Done id={c.id} />}
         </section>
       ))}
+      <PositiveControl />
       <QuakeCheck />
       <ObservabilityPanel />
       {idx.data && <p className="note">Checks registered for this question: {idx.data.variants_registered}. All are shown.</p>}
