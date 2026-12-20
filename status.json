@@ -1,5 +1,5 @@
 {
- "code_commit": "410b3b003ef4a35b50e94f5c405a70f0a09fffb8",
+ "code_commit": "4e429a7da07c2b0cac9d81fdf2ed9b45f9de0c05",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,29 +12,8 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T02:45:52.286753+00:00",
+ "generated_at": "2026-12-20T05:36:40.439733+00:00",
  "loads": [
-  {
-   "landslides": 620796,
-   "ok": true,
-   "skipped": "refreshed less than 7 days ago",
-   "source_id": "iffi"
-  },
-  {
-   "area_m2_median": 333357,
-   "by_flag": {
-    "ALOS": 146,
-    "ALOS-2": 242,
-    "both": 229,
-    "rock glacier": 89
-   },
-   "multi_ring": 0,
-   "no_outline": 1,
-   "ok": true,
-   "rows_in": 706,
-   "rows_out": 706,
-   "source_id": "usgs_slow_landslides"
-  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -58,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 1.5,
+   "minutes": 1.6,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -110,7 +89,7 @@
   {
    "chosen_frames": 43,
    "frames_listed": 97,
-   "minutes": 1.6,
+   "minutes": 2.0,
    "movement_reads": "not started: slow-sight-v1 is not locked",
    "ok": true,
    "product_reads_planned": 10694,
@@ -120,6 +99,27 @@
    "static_failures_sample": [],
    "static_sites_read": 0,
    "train_sites": 302
+  },
+  {
+   "landslides": 620796,
+   "ok": true,
+   "skipped": "refreshed less than 7 days ago",
+   "source_id": "iffi"
+  },
+  {
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
+   "source_id": "usgs_slow_landslides"
   },
   {
    "failed": 0,
@@ -223,6 +223,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50571998680",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50586450383",
  "schema": 1
 }
