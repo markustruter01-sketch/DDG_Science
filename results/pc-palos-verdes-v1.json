@@ -1,0 +1,258 @@
+{
+ "code_commit": "04e548260fa41a2217e56b28479b3003f4ef4a51",
+ "control_abs_delta_p95_mm_yr": 18.95,
+ "control_before_speed_mm_yr": {
+  "median": 0.62,
+  "p5": -2.25,
+  "p95": 1.72
+ },
+ "control_cells": 370,
+ "id": "pc-palos-verdes-v1",
+ "interpretations": [
+  "pixel spacing 30 m for the control distance",
+  "speed: least squares with one free offset per segment; SE = 1.4826 x MAD(residuals) / sqrt(within-segment sum of squared time deviations)",
+  "placebo year not computable if its window has fewer than the minimum usable dates; D needs at least 3 computable years"
+ ],
+ "locked_at": "2026-12-20T01:39:28.961561+00:00",
+ "pass_bar": "A point passes if (A) its before speed is negative (away from the satellite; the product's convention is positive = towards the satellite, read from the live files and recorded in watchtower/radar/disp.py) and at least 3 standard errors from zero, (B) its speed change is negative and at least 3 standard errors from zero, (C) the size of its speed change is larger than the 95th percentile of the sizes at the control cells, and (D) the size of its 2023 speed change is larger than the size of its January-August change in every placebo year 2018 to 2022 (so an ordinary wet-season speed-up cannot pass). PASS if at least 2 of the 4 points pass. INSUFFICIENT if fewer than 2 points have at least 10 usable dates in each period, or fewer than 20 control cells have them. Otherwise FAIL. All numbers here are Claude's choices (PROPOSED), not taken from the published post.",
+ "points": [
+  {
+   "block": [
+    3840,
+    3072
+   ],
+   "change": null,
+   "lat": 33.74234,
+   "lon": -118.36355,
+   "passes": false,
+   "placebo": [
+    {
+     "delta": 8.169995901930612,
+     "n_window": 20,
+     "year": 2018
+    },
+    {
+     "delta": 12.682814642937586,
+     "n_window": 22,
+     "year": 2019
+    },
+    {
+     "delta": -10.519409074725182,
+     "n_window": 38,
+     "year": 2020
+    },
+    {
+     "delta": -0.39643801372167786,
+     "n_window": 39,
+     "year": 2021
+    },
+    {
+     "delta": -0.3527714186490485,
+     "n_window": 21,
+     "year": 2022
+    }
+   ],
+   "point": "pt1",
+   "products": 314,
+   "read": true,
+   "segments_2016_to_mid_2023": 1,
+   "total_los_mm_2016_to_mid_2023": -325.8,
+   "usable_share_after_blindness_date": 0.0,
+   "usable_share_before_blindness_date": 0.947
+  },
+  {
+   "A_moving_away": true,
+   "B_sped_up": true,
+   "C_beats_control": true,
+   "D_beats_placebo_years": true,
+   "block": [
+    4096,
+    3072
+   ],
+   "change": {
+    "after": {
+     "n": 20,
+     "se": 2.779832455176307,
+     "segments": 1,
+     "v": -28.471649436090217
+    },
+    "before": {
+     "n": 247,
+     "se": 0.1232544482810555,
+     "segments": 1,
+     "v": -7.336472748854794
+    },
+    "delta": -21.135176687235422,
+    "se": 2.7825635909845086
+   },
+   "lat": 33.73874,
+   "lon": -118.35694,
+   "passes": true,
+   "placebo": [
+    {
+     "delta": 7.2900287612303485,
+     "n_window": 20,
+     "year": 2018
+    },
+    {
+     "delta": -4.139685753520262,
+     "n_window": 22,
+     "year": 2019
+    },
+    {
+     "delta": -2.0693912884663836,
+     "n_window": 38,
+     "year": 2020
+    },
+    {
+     "delta": -1.0404968386040787,
+     "n_window": 39,
+     "year": 2021
+    },
+    {
+     "delta": -0.2266105607930884,
+     "n_window": 21,
+     "year": 2022
+    }
+   ],
+   "point": "pt2",
+   "products": 314,
+   "read": true,
+   "segments_2016_to_mid_2023": 1,
+   "total_los_mm_2016_to_mid_2023": -56.5,
+   "usable_share_after_blindness_date": 1.0,
+   "usable_share_before_blindness_date": 1.0
+  },
+  {
+   "A_moving_away": true,
+   "B_sped_up": true,
+   "C_beats_control": true,
+   "D_beats_placebo_years": true,
+   "block": [
+    3840,
+    2816
+   ],
+   "change": {
+    "after": {
+     "n": 20,
+     "se": 2.7962792215658845,
+     "segments": 1,
+     "v": -48.38303806390975
+    },
+    "before": {
+     "n": 247,
+     "se": 0.2383935641157224,
+     "segments": 1,
+     "v": -11.153459209873228
+    },
+    "delta": -37.229578854036525,
+    "se": 2.806422807841489
+   },
+   "lat": 33.74539,
+   "lon": -118.37189,
+   "passes": true,
+   "placebo": [
+    {
+     "delta": 0.8092415850776362,
+     "n_window": 20,
+     "year": 2018
+    },
+    {
+     "delta": -8.66168010350548,
+     "n_window": 22,
+     "year": 2019
+    },
+    {
+     "delta": -11.523624829607668,
+     "n_window": 38,
+     "year": 2020
+    },
+    {
+     "delta": -11.730210709932203,
+     "n_window": 39,
+     "year": 2021
+    },
+    {
+     "delta": -11.043488928093188,
+     "n_window": 21,
+     "year": 2022
+    }
+   ],
+   "point": "pt3",
+   "products": 314,
+   "read": true,
+   "segments_2016_to_mid_2023": 1,
+   "total_los_mm_2016_to_mid_2023": -87.9,
+   "usable_share_after_blindness_date": 0.348,
+   "usable_share_before_blindness_date": 1.0
+  },
+  {
+   "A_moving_away": true,
+   "B_sped_up": true,
+   "C_beats_control": true,
+   "D_beats_placebo_years": true,
+   "block": [
+    3840,
+    2816
+   ],
+   "change": {
+    "after": {
+     "n": 20,
+     "se": 4.043799345752632,
+     "segments": 1,
+     "v": -78.47840225563905
+    },
+    "before": {
+     "n": 247,
+     "se": 0.5735162949599887,
+     "segments": 1,
+     "v": -43.10259751497241
+    },
+    "delta": -35.375804740666645,
+    "se": 4.08426665256984
+   },
+   "lat": 33.74172,
+   "lon": -118.37466,
+   "passes": true,
+   "placebo": [
+    {
+     "delta": 21.995187576441506,
+     "n_window": 20,
+     "year": 2018
+    },
+    {
+     "delta": -13.377537133804317,
+     "n_window": 22,
+     "year": 2019
+    },
+    {
+     "delta": -25.909843820805776,
+     "n_window": 38,
+     "year": 2020
+    },
+    {
+     "delta": -14.626881821833628,
+     "n_window": 39,
+     "year": 2021
+    },
+    {
+     "delta": -23.23821113839243,
+     "n_window": 21,
+     "year": 2022
+    }
+   ],
+   "point": "pt4",
+   "products": 314,
+   "read": true,
+   "segments_2016_to_mid_2023": 1,
+   "total_los_mm_2016_to_mid_2023": -276.3,
+   "usable_share_after_blindness_date": 0.674,
+   "usable_share_before_blindness_date": 1.0
+  }
+ ],
+ "points_passing": 3,
+ "points_with_enough_data": 3,
+ "spec_hash": "be9a9cda5e3006290db5cc458a3b8f856bd9b046c8aa1691095fd5c7cdf8579b",
+ "variants_registered_for_idea": 1,
+ "verdict": "PASS"
+}

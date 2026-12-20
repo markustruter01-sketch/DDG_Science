@@ -136,7 +136,7 @@
    },
    "table": [
     {
-     "pairs": 35,
+     "pairs": 37,
      "radar_minus_gps_mm_yr": 5.6,
      "sta": "KNOL",
      "window": "2017-2020"
