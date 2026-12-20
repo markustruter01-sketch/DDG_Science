@@ -50,6 +50,8 @@ def ledger_step(data_dir: Path, detector: str, threshold: float, version_note: s
             e = json.loads(line)["payload"]
             seen[e["site_id"]] = max(seen.get(e["site_id"], ""), e["data_through"])
     fn = DETECTORS[detector]
+    from watchtower.radar.availability import lookup, product_times
+    made = lookup(product_times(data_dir))
     added = 0
     series = [s for s in all_series(data_dir) if s.kind != "synthetic"]
     newest = max((s.dates[-1] for s in series), default=None)
@@ -67,8 +69,11 @@ def ledger_step(data_dir: Path, detector: str, threshold: float, version_note: s
         ok = bool(np.isfinite(v))
         chain.append(path, {"site_id": s.site, "detector_version": detector, "status": version_note,
                             "decision": "blind" if not ok else ("alert" if v >= threshold else "quiet"),
-                            # The radar date the decision rests on; written_at (added by the chain) is when we saw it.
-                            "data_available_at": last, "data_through": last, "hazard": s.hazard, "frame": s.frame,
+                            # Step 4 (20 Dec 2026): when NASA made the product this rests on (latest version; earlier
+                            # entries hold the pass date here). pass_date is the satellite pass; written_at is when we saw it.
+                            "data_available_at": made.get((int(s.frame), last), last), "pass_date": last,
+                            "available_at_source": "nasa_generated_latest_version" if (int(s.frame), last) in made else "pass_date",
+                            "data_through": last, "hazard": s.hazard, "frame": s.frame,
                             "score": round(float(v), 4) if ok else None, "threshold": threshold})
         added += 1
     if added:

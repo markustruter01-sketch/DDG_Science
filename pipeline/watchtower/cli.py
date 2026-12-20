@@ -92,11 +92,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "lab":
-        from watchtower.lab import batch1, batch2, detectability, gps_audit, observability, stacking
+        from watchtower.lab import batch1, batch2, delay, detectability, gps_audit, observability, stacking
         heads = {}
         ga = gps_audit.run_v4(Path(args.data_dir))  # first: batch 1 reads its candidates
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
+        dl = delay.run(Path(args.data_dir))
+        heads["delay_p90_days_forward"] = dl["forward_era"].get("p90_days")
         st = stacking.run(Path(args.data_dir))
         heads["stacking"] = {h: v["events"].get("last_90_days_mean_mm") for h, v in st["by_hazard"].items()}
         dt = detectability.run(Path(args.data_dir))

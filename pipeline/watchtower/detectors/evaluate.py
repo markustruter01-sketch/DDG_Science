@@ -8,6 +8,8 @@
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from watchtower.detectors.v0 import BEFORE_DAYS, RECENT_DAYS
@@ -55,12 +57,17 @@ def quiet_alarms(d, sc, until, thr) -> tuple[int, float]:
     return alarms, years
 
 
-def hit(d, sc, event, thr) -> tuple[bool, float | None]:
+def hit(d, sc, event, thr, delay_days: float = 0.0) -> tuple[bool, float | None]:
+    """delay_days (build-order step 4): an alert counts only if its data was out before the event (pass date plus the
+    registered delay), and lead time runs from when it was out. 0 keeps the rule of the tests already run."""
     m = (d <= event) & (d > event - np.timedelta64(LEAD_DAYS, "D"))
+    lag = np.timedelta64(int(math.ceil(delay_days)), "D")
+    if delay_days:
+        m &= (d + lag) <= event
     a = np.nan_to_num(sc[m], nan=-np.inf) >= thr
     if not a.any():
         return False, None
-    return True, float((event - d[m][a][0]).astype(float))
+    return True, float((event - (d[m][a][0] + lag)).astype(float))
 
 
 def calibrate(scored: list[tuple[Series, np.ndarray, np.ndarray]], budget_per_site_year: float) -> float:
@@ -78,7 +85,7 @@ def calibrate(scored: list[tuple[Series, np.ndarray, np.ndarray]], budget_per_si
     return float("inf")
 
 
-def score_set(scored, thr: float) -> dict:
+def score_set(scored, thr: float, delay_days: float = 0.0) -> dict:
     out = {"event": {"suites": 0, "hits": 0, "lead_days": []}, "synthetic": {}, "quiet": {"alarms": 0, "site_years": 0.0}}
     for s, d, sc in scored:
         if s.quiet_until is not None and s.kind != "synthetic":
@@ -86,7 +93,7 @@ def score_set(scored, thr: float) -> dict:
             out["quiet"]["alarms"] += n
             out["quiet"]["site_years"] += y
         if s.kind == "event":
-            h, lead = hit(d, sc, s.event_date, thr)
+            h, lead = hit(d, sc, s.event_date, thr, delay_days)
             out["event"]["suites"] += 1
             out["event"]["hits"] += int(h)
             if lead is not None:

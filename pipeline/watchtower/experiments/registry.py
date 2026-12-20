@@ -30,6 +30,11 @@ def register(reg_dir: Path, spec: dict) -> dict:
     missing = [k for k in REQUIRED if k not in spec]
     if missing:
         raise RegistrationError(f"missing fields {missing}")
+    th = spec.get("thresholds", {})
+    if "budget_false_alarms_per_site_year" in th:   # a detector test (build-order step 4, from 20 Dec 2026)
+        lacking = [k for k in ("noise_budget", "delay_days") if k not in th]
+        if lacking:
+            raise RegistrationError(f"detector tests must state {lacking} before locking (watchtower.experiments.noise, lab.delay)")
     p = _path(reg_dir, spec["id"])
     if p.exists():
         raise RegistrationError(f"{spec['id']} already registered; a change is a new variant with a new id")

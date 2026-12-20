@@ -39,7 +39,8 @@ def verdict(spec: dict, res: dict) -> str:
         return "INSUFFICIENT"
     fa = champ["quiet"]["alarms_per_site_year"]
     ok_fa = fa is not None and fa <= th["max_held_out_false_alarms_per_site_year"]
-    return "PASS" if ok_fa and champ["event"]["hits"] > base["event"]["hits"] else "FAIL"
+    margin = th.get("noise_budget", {}).get("catch_margin_events", 0)   # step 4: a win must exceed the noise
+    return "PASS" if ok_fa and champ["event"]["hits"] - base["event"]["hits"] > margin else "FAIL"
 
 
 def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | None = None) -> list[dict]:
@@ -77,11 +78,12 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
             tr = [(s, *E.scores(s, fn)) for s in train]
             thr = 0.5 if name == "always_quiet/baseline" else E.calibrate(tr, spec["thresholds"]["budget_false_alarms_per_site_year"])
             scored_ho = [(s, *E.scores(s, fn)) for s in held]
-            ho = E.score_set(scored_ho, thr)
+            delay = float(th.get("delay_days", 0.0))     # step 4: 0 for tests locked before delay-aware scoring
+            ho = E.score_set(scored_ho, thr, delay)
             by = {}
             for s, d, sc in scored_ho:
                 if s.kind == "event":
-                    by[s.site] = by.get(s.site, False) or E.hit(d, sc, s.event_date, thr)[0]
+                    by[s.site] = by.get(s.site, False) or E.hit(d, sc, s.event_date, thr, delay)[0]
             if th.get("count_events_by") == "site":  # a site seen by several radar frames is one event
                 ho["event"].update({"series": ho["event"]["suites"], "suites": len(by), "hits": int(sum(by.values()))})
             if obs is not None:
@@ -90,7 +92,7 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
                     seen = ho["event"]["by_observability"].get("observable", {"events": 0, "caught": 0})
                     ho["event"].update({"suites": seen["events"], "hits": seen["caught"]})
             ho["event"]["hit_rate_95"] = wilson(ho["event"]["hits"], ho["event"]["suites"])
-            res[name] = {"threshold_from_training": thr if np.isfinite(thr) else None, "training": E.score_set(tr, thr), "held_out": ho}
+            res[name] = {"threshold_from_training": thr if np.isfinite(thr) else None, "training": E.score_set(tr, thr, delay), "held_out": ho}
         doc = {"id": spec["id"], "spec_hash": reg["spec_hash"], "locked_at": reg["locked_at"], "code_commit": code_commit,
                "variants_registered_for_idea": experiments.variant_count(reg_dir, spec["idea"]),
                "tests_run_on_this_held_out_set": sum(1 for q in reg_dir.glob("p3-*.json")),
