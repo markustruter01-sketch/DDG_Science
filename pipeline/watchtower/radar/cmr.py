@@ -43,8 +43,9 @@ def search(short_name: str, bbox: tuple[float, float, float, float], fetch=None,
             if any_file:
                 out.append({"name": u["GranuleUR"], "url": urls[0] if urls else None, "urls": urls})
             elif m and urls:
+                ins = next((d["Date"] for d in u.get("ProviderDates", []) if d.get("Type") == "Insert"), None)
                 out.append({**m.groupdict(), "frame": int(m["frame"]), "name": u["GranuleUR"], "url": urls[0],
-                            "polygon": _polygon(u)})
+                            "polygon": _polygon(u), "inserted": ins})
         if not items or not after_next:
             return out
         after = after_next
