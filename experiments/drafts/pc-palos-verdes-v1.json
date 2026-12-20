@@ -1,0 +1,33 @@
+{
+ "status": "DRAFT, not locked. To be reviewed by Claude Fable before locking (handoff D55). No radar at these points has been read for this check.",
+ "spec": {
+  "id": "pc-palos-verdes-v1",
+  "idea": "positive-control-published-case",
+  "hazard": "landslide (positive control: can our chain see a slow landslide speed up, where NASA's own team says the same product shows it?)",
+  "detector_version": "positive_control/1",
+  "suite_set": "The Palos Verdes Peninsula landslides, Los Angeles. Published source: Handwerger and Fielding, 'Tracking the Palos Verdes Landslides with OPERA DISP-S1', OPERA blog, 2 Nov 2025, which uses NASA OPERA DISP-S1 descending frame F18904. The four points named in that post's portal links: (-118.36355, 33.74234), (-118.35694, 33.73874), (-118.37189, 33.74539), (-118.37466, 33.74172). Every DISP-S1 product NASA lists for frame F18904 with secondary date from 2016-08-01 to 2024-12-31.",
+  "thresholds": {
+   "frame": 18904,
+   "points": [[-118.36355, 33.74234], [-118.35694, 33.73874], [-118.37189, 33.74539], [-118.37466, 33.74172]],
+   "product": "cube v2 tile: the point's 480 m cell minus the median of its 7.7 km block; segment-aware chaining (radar.disp.rebase_segments)",
+   "before_period": ["2017-01-01", "2022-12-31"],
+   "after_period": ["2023-01-01", "2023-08-31"],
+   "min_usable_dates_each_period": 10,
+   "z": 3,
+   "control_min_km": 3,
+   "control_percentile": 95,
+   "min_points_passing": 2,
+   "blindness_reported_from": "2023-07-01"
+  },
+  "held_out_split": "Not a detector test: nothing is fitted or tuned. A check of the whole chain on a case published by others with the same product. Rules locked before any radar at these points is read.",
+  "primary_measure": "At each point: (A) speed over the before period, line of sight, mm/yr, fitted with one free offset per segment; (B) change in speed, after period minus before period; (C) the same change at every cell of the same block at least 3 km from all four points (negative control).",
+  "pass_bar": "A point passes if (A) its before speed is negative (moving away from the satellite, as published: down and west) and at least 3 standard errors from zero, (B) its speed change is negative and at least 3 standard errors from zero, and (C) the size of its speed change is larger than the 95th percentile of the sizes at the control cells. PASS if at least 2 of the 4 points pass. INSUFFICIENT if fewer than 2 points have at least 10 usable dates in each period. Otherwise FAIL. All numbers here are Claude's choices (PROPOSED), not taken from the published post.",
+  "description": "Positive control for the Phase 3 gate (roadmap 8: 'reproduce one published case'). Standard errors from the robust spread of residuals around each period's fit (1.4826 x MAD), white-noise assumption. Also reported, not judged: the share of usable dates at the points after 2023-07-01 (the post says the motion then became too fast for Sentinel-1 radar, so data loss is expected), and the before-period speed at every control cell. The published total of 'up to 0.4 m' (2016-2024) is not used as a bar because it includes the fast phase."
+ },
+ "review_questions_for_fable": [
+  "Are the four portal points all on moving ground? The post does not say. The bar needs only 2 of 4.",
+  "Is 2023-08-31 the right end for the after period, given the post says motion became too fast to track after summer 2023?",
+  "Is a block-cell negative control at 3 km fair on a peninsula where much of the block may be sea (no data) or other slides?",
+  "Is 3 standard errors right for one site with correlated noise, given the detectability check suggests real noise is not white?"
+ ]
+}
