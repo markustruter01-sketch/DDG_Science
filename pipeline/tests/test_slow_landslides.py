@@ -57,3 +57,16 @@ def test_refuses_a_changed_file(tmp_path, monkeypatch):
         L.load(tmp_path, fetch=_fetch(_zip([(SQUARE, ["wc1", "1", "2", ""])], prj="PROJCS[UTM]")))
     with pytest.raises(RuntimeError, match="unknown flags"):
         L.load(tmp_path, fetch=_fetch(_zip([(SQUARE, ["wc1", "1", "9", ""])])))
+
+
+def test_split_is_fixed_by_name_and_drops_rock_glaciers(tmp_path):
+    import pandas as pd
+
+    from watchtower.suites import slow
+    (tmp_path / "context").mkdir()
+    rows = [{"name": f"wc{i}", "flag": 4 if i == 0 else 3, "lat": 40.0 if i != 1 else None, "lon": -123.0,
+             "area_m2": 1, "seen_by": "both"} for i in range(200)]
+    pd.DataFrame(rows).to_csv(tmp_path / "context" / "usgs_slow_landslides.csv", index=False)
+    tr, ho = slow.sites(tmp_path, "train"), slow.sites(tmp_path, "heldout")
+    assert len(tr) + len(ho) == 198 and not set(tr.name) & set(ho.name)
+    assert slow.held_out("wc312") == slow.held_out("wc312") and 60 < len(ho) < 140
