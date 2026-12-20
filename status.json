@@ -12,8 +12,19 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T05:36:40.439733+00:00",
+ "generated_at": "2026-12-20T06:07:13.000474+00:00",
  "loads": [
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 2.0,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -122,17 +133,6 @@
    "source_id": "usgs_slow_landslides"
   },
   {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.8,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
-  {
    "check_reviews": [],
    "labels_by_grade": {
     "A": 5778,
@@ -223,6 +223,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50586450383",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50589169820",
  "schema": 1
 }
