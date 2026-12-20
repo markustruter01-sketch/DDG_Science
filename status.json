@@ -1,5 +1,5 @@
 {
- "code_commit": "6910cc1a862e93b3ddc68c8748579e71637b79d6",
+ "code_commit": "21e89e09cb9c483fab52bf78a925eb1e2d1d0bcb",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,13 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T00:10:27.701934+00:00",
+ "generated_at": "2026-12-20T00:26:47.914739+00:00",
  "loads": [
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.2,
+   "minutes": 0.0,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -37,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 3.3,
+   "minutes": 1.8,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -63,10 +63,10 @@
   {
    "failed_frames": 0,
    "failures_sample": [],
-   "frames_read": 128,
+   "frames_read": 0,
    "ok": true,
    "sites_left": 0,
-   "sites_read": 1354,
+   "sites_read": 0,
    "source_id": "opera_disp_static"
   },
   {
@@ -177,6 +177,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50557092570",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50559093723",
  "schema": 1
 }

@@ -1,0 +1,71 @@
+{
+ "budget_per_site_year": 0.01,
+ "by_planted_size_mm": {
+  "10": {
+   "caught_where_ratio_at_least_1": "8 of 63",
+   "caught_where_ratio_below_1": "5 of 163",
+   "planted": 226
+  },
+  "20": {
+   "caught_where_ratio_at_least_1": "33 of 170",
+   "caught_where_ratio_below_1": "2 of 56",
+   "planted": 226
+  },
+  "40": {
+   "caught_where_ratio_at_least_1": "107 of 206",
+   "caught_where_ratio_below_1": "2 of 20",
+   "planted": 226
+  },
+  "5": {
+   "caught_where_ratio_at_least_1": "0 of 10",
+   "caught_where_ratio_below_1": "5 of 216",
+   "planted": 226
+  }
+ },
+ "by_ratio": [
+  {
+   "catch_rate": 0.024,
+   "caught": 6,
+   "planted": 247,
+   "planted_change_over_mdc": "0-0.5"
+  },
+  {
+   "catch_rate": 0.038,
+   "caught": 8,
+   "planted": 208,
+   "planted_change_over_mdc": "0.5-1"
+  },
+  {
+   "catch_rate": 0.097,
+   "caught": 20,
+   "planted": 206,
+   "planted_change_over_mdc": "1-2"
+  },
+  {
+   "catch_rate": 0.418,
+   "caught": 71,
+   "planted": 170,
+   "planted_change_over_mdc": "2-4"
+  },
+  {
+   "catch_rate": 0.762,
+   "caught": 48,
+   "planted": 63,
+   "planted_change_over_mdc": "4-8"
+  },
+  {
+   "catch_rate": 0.9,
+   "caught": 9,
+   "planted": 10,
+   "planted_change_over_mdc": "8-up"
+  }
+ ],
+ "caveats": "Planted signals sit on training quiet time only, so the noise is real but the run-up shape is ours (t-squared over 120 days). MDC uses Z = 3 noise units; detector v0 uses its own noise and a threshold set by the false-alarm budget, so the rate at ratio 1 is not expected to be 50%. What matters is whether the rate rises with the ratio.",
+ "detector": "speed_change/v0",
+ "kind": "measurement (training side only)",
+ "mdc_mm_yr_median": 57.1,
+ "planted_signals_used": 904,
+ "rule": "observability-rating/v1",
+ "threshold_from_training": 10.7136,
+ "title": "Does the minimum detectable change predict what is caught?"
+}
