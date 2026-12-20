@@ -1,3 +1,4 @@
+import { Fold, Intro, Next } from '@/components/Journey';
 import { TestVisibility } from '@/components/Observability';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
@@ -90,7 +91,7 @@ export default function Scoreboard() {
   const n = (k: string, sp: string) => by.filter((r) => r.kind === k && r.split === sp).reduce((a, r) => a + r.series, 0);
   return (
     <main className="page dusk">
-      <p className="label">Scoreboard</p>
+      <Intro href="/scoreboard" />
       <h1>How often the warning signs came before a real event.</h1>
       <p className="note">
         Every registered test will be listed here, pass or fail, with its misses and false alarms.
@@ -108,13 +109,16 @@ export default function Scoreboard() {
         </table>
         <p className="note">The held-out split (by time and by one-degree cell) was locked before any detector existed.</p>
       </section>
-      {[...(track.data?.tests ?? [])].reverse().map((x) => <OneTest key={x.id} id={x.id} recipe={x.recipe} />)}
+      {[...(track.data?.tests ?? [])].reverse().map((x, i) => i === 0
+        ? <OneTest key={x.id} id={x.id} recipe={x.recipe} />
+        : <Fold key={x.id} title={`Earlier test: ${TITLES[x.id] ?? x.id}`}><OneTest id={x.id} recipe={x.recipe} /></Fold>)}
       {(!track.data || track.data.tests.length === 0) && (
         <section className="panel empty">
           <Status kind="none">No registered test has run yet</Status>
         </section>
       )}
       <p className="note">The next registered test runs by itself as soon as its data is complete, and joins the record above.</p>
+      <Next href="/scoreboard" />
     </main>
   );
 }

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Fold, Intro, Next } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
 import { day } from '@/data/radar';
@@ -44,9 +46,11 @@ export default function Ledger() {
   const s = usePublished<Summary>('ledger/summary.json');
   const rows = s.data?.latest ?? [];
   const alerts = rows.filter((r) => r.decision === 'alert').length;
+  const [q, setQ] = useState('');
+  const shown = rows.filter((r) => !q || `${r.site} ${r.decision} ${r.data_through}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <main className="page dusk">
-      <p className="label">Forward ledger</p>
+      <Intro href="/ledger" />
       <h1>Decisions written down before the outcome is known.</h1>
       <p className="note">
         Every time new radar arrives, the detector's decision for each watched site is added here. Each entry is chained
@@ -70,11 +74,13 @@ export default function Ledger() {
             <p className="note mono">Chain head {s.data.head?.slice(0, 16)}</p>
           </section>
           <section className="panel">
-            <h2>Newest decision per site</h2>
+            <Fold title="Newest decision per site" count={rows.length}>
+            <input className="search" type="search" placeholder="Search by site, decision or date (YYYY-MM-DD)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search decisions" />
+            <div className="scroll-y">
             <table className="table">
               <thead><tr><th>Site</th><th>Decision</th><th>Score</th><th>Radar to</th><th>Written</th></tr></thead>
               <tbody>
-                {rows.map((r) => (
+                {shown.map((r) => (
                   <tr key={r.site}>
                     <td className="mono">{r.site}</td>
                     <td><Status kind={KIND[r.decision]}>{WORD[r.decision]}</Status></td>
@@ -85,10 +91,13 @@ export default function Ledger() {
                 ))}
               </tbody>
             </table>
+            </div>
             <p className="note">Score / threshold. The threshold is set on training data to meet the false-alarm budget; v0 is unvalidated until its held-out test.</p>
+            </Fold>
           </section>
         </>
       )}
+      <Next href="/ledger" />
     </main>
   );
 }

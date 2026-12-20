@@ -1,0 +1,229 @@
+{
+ "programme": "DDG Kestrel experiments",
+ "adopted": "2026-12-19 (owner)",
+ "rules": [
+  "Tests are registered and run once. Measurements have their method fixed in code before the numbers are read.",
+  "Anything surprising from a measurement or a subgroup is exploratory until a registered test confirms it on fresh data.",
+  "Batches are corrected for the number of tests when significance is claimed (roadmap I7)."
+ ],
+ "experiments": [
+  {
+   "id": "S1",
+   "title": "Precursor census: what share of dated failures sped up first, and how often does speeding-up lead to nothing",
+   "kind": "test",
+   "wave": 1,
+   "status": "first test run: FAIL (p3-speed-change-v0-heldout-v1)",
+   "for": "hazard science",
+   "needs": "event-site radar (read)"
+  },
+  {
+   "id": "S2",
+   "title": "GPS audit from space: stations where radar and GPS disagree",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "candidates published (batch 1); step removal and GPS re-read still to do",
+   "for": "geodesy",
+   "needs": "pilot radar + GPS"
+  },
+  {
+   "id": "SA",
+   "title": "Detectability atlas: smallest movement and acceleration detectable at each site",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "to build (batch 2)",
+   "for": "all",
+   "needs": "data in hand"
+  },
+  {
+   "id": "SB",
+   "title": "NASA product self-audit: 6-day vs 12-day noise; reference-change mark",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "published (batch 1)",
+   "for": "NASA, radar specialists",
+   "needs": "pilot radar"
+  },
+  {
+   "id": "SC",
+   "title": "Known-earthquake check: 2019 Ridgecrest shift, radar vs GPS",
+   "kind": "test",
+   "wave": 1,
+   "status": "to build (batch 2)",
+   "for": "radar specialists",
+   "needs": "pilot radar + GPS"
+  },
+  {
+   "id": "S7",
+   "title": "How predictable is the ground: forecast league",
+   "kind": "measurement then test",
+   "wave": 1,
+   "status": "hindcast baselines published (batch 1); forward league to start",
+   "for": "modellers, asset owners",
+   "needs": "data in hand"
+  },
+  {
+   "id": "S5",
+   "title": "Rain-to-movement delay map",
+   "kind": "measurement",
+   "wave": 2,
+   "status": "waiting",
+   "for": "landslide science; cuts false alarms",
+   "needs": "rainfall loader; slow-landslide map"
+  },
+  {
+   "id": "S3",
+   "title": "Earthquakes waking slopes",
+   "kind": "test",
+   "wave": 2,
+   "status": "waiting",
+   "for": "seismic hazard, reinsurance",
+   "needs": "slow-landslide map"
+  },
+  {
+   "id": "SD",
+   "title": "Seasonal breathing map",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "published for pilot (batch 1)",
+   "for": "water, agriculture",
+   "needs": "data in hand"
+  },
+  {
+   "id": "S10",
+   "title": "Glaciers before outburst floods",
+   "kind": "test",
+   "wave": "parallel",
+   "status": "waiting",
+   "for": "glacier hazard",
+   "needs": "glacier-speed loader (no radar)"
+  },
+  {
+   "id": "S4",
+   "title": "Volcano clock",
+   "kind": "benchmark only",
+   "wave": 3,
+   "status": "demoted by council",
+   "for": "volcanology",
+   "needs": "UK LiCSAR archive"
+  },
+  {
+   "id": "S6",
+   "title": "Atlas of unexplained motion",
+   "kind": "exploration",
+   "wave": 3,
+   "status": "parked until InFORM weights are published",
+   "for": "discovery",
+   "needs": "InFORM weights"
+  },
+  {
+   "id": "S8",
+   "title": "Earthquake null test",
+   "kind": "test",
+   "wave": 3,
+   "status": "cut unless SA shows it has power",
+   "for": "seismology",
+   "needs": "SA"
+  },
+  {
+   "id": "S9",
+   "title": "Fire, then creep",
+   "kind": "test",
+   "wave": 3,
+   "status": "demoted by council",
+   "for": "post-fire hazard",
+   "needs": "fire loader"
+  },
+  {
+   "id": "I1",
+   "title": "Data delay: how old is the newest radar, and how late is each product made",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "published (batch 1)",
+   "for": "emergency managers, every user",
+   "needs": "data in hand"
+  },
+  {
+   "id": "I2",
+   "title": "Coordinate shelf life: years until a mark moves 20 mm relative to neighbours",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "published (batch 1)",
+   "for": "surveyors, construction, precision agriculture",
+   "needs": "data in hand"
+  },
+  {
+   "id": "I3",
+   "title": "Up/down and east/west movement from two radar directions",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "published (batch 1); GPS check to do",
+   "for": "engineers, water, insurers",
+   "needs": "data in hand"
+  },
+  {
+   "id": "I4",
+   "title": "Relative risk: were event sites moving more than their surroundings in the three years before",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "to build (batch 2)",
+   "for": "insurers, lenders",
+   "needs": "event-site radar (read)"
+  },
+  {
+   "id": "I5",
+   "title": "Road and rail embankments: the census split by failure type",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "to build (batch 2); subgroup, so exploratory",
+   "for": "transport owners",
+   "needs": "event-site radar (read)"
+  },
+  {
+   "id": "I6",
+   "title": "Onset dating: how precisely can the start of a movement be dated",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "to build (batch 2), on synthetic suites",
+   "for": "forensic engineers, loss adjusters, lawyers",
+   "needs": "data in hand"
+  },
+  {
+   "id": "I7",
+   "title": "Inspection triage: what share of sites holds most of the movement",
+   "kind": "measurement",
+   "wave": 1,
+   "status": "to build (batch 2)",
+   "for": "asset owners",
+   "needs": "data in hand"
+  },
+  {
+   "id": "I8",
+   "title": "Geothermal and caldera watch: Coso and Long Valley series",
+   "kind": "showcase",
+   "wave": 1,
+   "status": "to build (batch 2)",
+   "for": "geothermal operators, volcano observatories",
+   "needs": "pilot radar"
+  },
+  {
+   "id": "I9",
+   "title": "Wet-year response: did the ground record the 2023 wet winter",
+   "kind": "measurement",
+   "wave": 2,
+   "status": "waiting: needs a reference the whole frame does not share",
+   "for": "water managers",
+   "needs": "GPS or a stable reference"
+  },
+  {
+   "id": "I10",
+   "title": "Open benchmark set for anomaly-detection models",
+   "kind": "release",
+   "wave": 3,
+   "status": "needs owner yes and a licence check (roadmap P6)",
+   "for": "AI researchers",
+   "needs": "suites"
+  }
+ ],
+ "sha256": "03b41bae16d4f73889ecd069b43749956328fcc831cb2d463845d185a908fe72",
+ "written_at": "2026-12-19T04:38:09.999200+00:00"
+}

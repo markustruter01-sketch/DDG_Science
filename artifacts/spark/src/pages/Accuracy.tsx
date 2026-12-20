@@ -1,4 +1,5 @@
 import { ObservabilityPanel } from '@/components/Observability';
+import { Intro, Next } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { AgreementScatter, ResidualHistogram } from '@/components/charts';
 import { num, usePublished } from '@/data/published';
@@ -109,7 +110,7 @@ export default function Accuracy() {
   const progress = usePublished<ProgressFile>(FRAMES_PATH);
   return (
     <main className="page dusk">
-      <p className="label">Phase 2 · Accuracy</p>
+      <Intro href="/accuracy" />
       <h1>Does the radar agree with GPS on the ground?</h1>
       <p className="note">
         Before any detector is trusted, its input is checked. We compare NASA's radar against GPS stations, pair by pair,
@@ -135,6 +136,7 @@ export default function Accuracy() {
       <ObservabilityPanel />
       {idx.data && <p className="note">Checks registered for this question: {idx.data.variants_registered}. All are shown.</p>}
       {progress.data && <section className="panel"><h2>Radar reading progress</h2><RadarProgress progress={progress.data} /></section>}
+      <Next href="/accuracy" />
     </main>
   );
 }

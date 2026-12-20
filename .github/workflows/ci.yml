@@ -25,3 +25,6 @@ jobs:
       - name: Dashboard sources file is in step with the registry
         working-directory: .
         run: watchtower sources-json | diff - artifacts/spark/src/data/sources.json
+      - name: Dashboard copies of the experiment list match the repo
+        working-directory: .
+        run: diff experiments/program.json artifacts/spark/src/data/program.json && diff experiments/uses.json artifacts/spark/src/data/uses.json

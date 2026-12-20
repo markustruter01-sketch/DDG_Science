@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { RegionMap } from '@/components/RegionMap';
+import { Intro, Next } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { TimeChart } from '@/components/charts';
 import { usePublished } from '@/data/published';
@@ -90,7 +91,7 @@ export default function Movement() {
 
   return (
     <main className="page dusk wide">
-      <p className="label">Ground movement · NASA radar at GPS stations</p>
+      <Intro href="/movement" />
       <h1>How the ground moved, seen from orbit.</h1>
       <p className="note">
         Each dot is a GPS station. Its colour is how far the ground there moved along the radar's line of sight since the
@@ -170,6 +171,7 @@ export default function Movement() {
           )}
         </>
       )}
+      <Next href="/movement" />
     </main>
   );
 }

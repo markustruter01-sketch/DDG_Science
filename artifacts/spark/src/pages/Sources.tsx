@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Fold, Intro, Next } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { registryVersion, sources, type Source } from '@/data/registry';
 
@@ -32,23 +34,28 @@ function Row({ s }: { s: Source }) {
 }
 
 export default function Sources() {
+  const [q, setQ] = useState('');
+  const match = (s: Source) => !q || `${s.name} ${s.provider} ${s.gives}`.toLowerCase().includes(q.toLowerCase());
   return (
     <main className="page dusk">
-      <p className="label">Sources and licences</p>
+      <Intro href="/sources" />
       <h1>Every data source, and whether we may use it yet.</h1>
       <p className="note">
         {sources.length} sources catalogued. Facts were read on {registryVersion}. No data is loaded from a source
         until its licence and details have been read at the source itself. Open a row to see what is left to check.
       </p>
-      {TIERS.map((t) => {
-        const rows = sources.filter((s) => s.tier === t.id);
+      <input className="search" type="search" placeholder="Search sources, e.g. NASA, landslide, GPS" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search sources" />
+      {TIERS.map((t, i) => {
+        const rows = sources.filter((s) => s.tier === t.id && match(s));
         return (
           <section key={t.id} className="panel">
-            <h2>{t.title} <span className="note">{rows.length} sources. {t.note}</span></h2>
-            {rows.map((s) => <Row key={s.id} s={s} />)}
+            <Fold title={`${t.title}. ${t.note}`} count={rows.length} open={i === 0 || !!q}>
+              {rows.map((s) => <Row key={s.id} s={s} />)}
+            </Fold>
           </section>
         );
       })}
+      <Next href="/sources" />
     </main>
   );
 }

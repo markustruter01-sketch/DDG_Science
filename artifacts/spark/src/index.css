@@ -144,3 +144,22 @@ body { overflow-x: hidden; }
   .nav { overflow-x: auto; justify-content: flex-start; }
   .nav a { flex: none; padding: 0 10px; font-size: 12px; }
 }
+
+/* Tour, folds and search (20 Dec 2026). Tokens only. */
+.tour { margin-bottom: 4px; }
+.tour-line { color: var(--ng-text-2); font-size: 15px; margin: 2px 0 10px; max-width: 62ch; }
+.tour-next { display: flex; align-items: center; gap: 14px; margin: 26px 0 8px; }
+.fold > summary { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px; color: var(--ng-text); list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: '+'; font: 13px var(--ng-mono); color: var(--ng-text-3); margin-right: 8px; }
+.fold[open] > summary::before { content: '–'; }
+.fold > summary > span:first-child { flex: 1; }
+.fold-body { padding-top: 4px; }
+.search { width: 100%; max-width: 420px; margin: 4px 0 12px; padding: 9px 12px; background: transparent; color: var(--ng-text);
+  border: 1px solid var(--ng-hairline); border-radius: 10px; font: inherit; }
+.search:focus { outline: 2px solid var(--ng-ice); outline-offset: 1px; }
+.scroll-y { max-height: 420px; overflow-y: auto; }
+.uses { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 16px; margin: 12px 0 4px; font-size: 13.5px; }
+.uses dt { color: var(--ng-text-3); font: 11px var(--ng-mono); text-transform: uppercase; letter-spacing: 1px; padding-top: 3px; }
+.uses dd { margin: 0; color: var(--ng-text-2); }
+@media (max-width: 760px) { .uses { grid-template-columns: 1fr; } .uses dd { margin-bottom: 6px; } }

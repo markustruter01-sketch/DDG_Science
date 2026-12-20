@@ -1,4 +1,5 @@
 import { Link, Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
+import { TOUR } from './components/Journey';
 import Overview from './pages/Overview';
 import Sources from './pages/Sources';
 import Scoreboard from './pages/Scoreboard';
@@ -7,15 +8,7 @@ import Movement from './pages/Movement';
 import Accuracy from './pages/Accuracy';
 import Experiments from './pages/Experiments';
 
-const PAGES = [
-  { href: '/', label: 'Overview' },
-  { href: '/movement', label: 'Movement' },
-  { href: '/accuracy', label: 'Accuracy' },
-  { href: '/experiments', label: 'Experiments' },
-  { href: '/sources', label: 'Sources' },
-  { href: '/scoreboard', label: 'Scoreboard' },
-  { href: '/ledger', label: 'Ledger' },
-];
+const PAGES = TOUR;
 
 function Nav() {
   const [location] = useLocation();

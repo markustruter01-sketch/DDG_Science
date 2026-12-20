@@ -1,0 +1,197 @@
+{
+ "note": "What each adopted experiment (experiments/program.json) is for, in plain words. These are aims and intended uses (PROPOSED), not results. Results come only from the published files. Written 20 Dec 2026 at the owner's request.",
+ "experiments": {
+  "S1": {
+   "question": "Before a slope fails or a volcano erupts, does the ground speed up first, and how often does speeding up lead to nothing?",
+   "hope": "A share of real failures that showed a visible speed-up beforehand, and how many false starts there are for every true one.",
+   "best_use": "The honest answer to 'can satellites warn before landslides and eruptions?', with numbers attached. It sets what an early-warning service can and cannot promise.",
+   "who": ["geological surveys", "emergency managers", "road and rail owners", "insurers"],
+   "value": "The foundation claim for any warning product. A measured hit rate and false-alarm rate is what agencies and insurers ask for first.",
+   "measurement_keys": []
+  },
+  "S2": {
+   "question": "Which GPS stations disagree with the radar around them?",
+   "hope": "A short list of stations whose GPS record is suspect (bad days, equipment trouble) or whose ground moves differently from its surroundings.",
+   "best_use": "A free health check of GPS networks from space: tell the operator which stations to look at.",
+   "who": ["GPS network operators", "geodesists", "surveyors"],
+   "value": "A monitoring report for network operators, who keep thousands of stations running.",
+   "measurement_keys": ["gps-audit-candidates"]
+  },
+  "SA": {
+   "question": "At each place, how big must a movement be before the radar can see it?",
+   "hope": "A map of the smallest change the radar can pick out, site by site, and proof that it predicts what gets caught.",
+   "best_use": "Tells anyone using satellite radar where it works and where it is blind, before they rely on it.",
+   "who": ["anyone buying satellite monitoring", "engineers", "insurers", "researchers"],
+   "value": "A 'can we see your site?' check before a monitoring contract is signed. Built as the observability rating on the Accuracy page.",
+   "measurement_keys": ["detectability"]
+  },
+  "SB": {
+   "question": "Is NASA's newer, more frequent radar data noisier, and do its processing seams leave a mark?",
+   "hope": "Measured noise for each kind of data and each processing seam.",
+   "best_use": "Feedback to NASA on its own product, and correct error bars for everyone who uses it.",
+   "who": ["NASA's product team", "radar specialists"],
+   "value": "Credibility: an independent check of a public product, published openly.",
+   "measurement_keys": ["nasa-self-audit"]
+  },
+  "SC": {
+   "question": "When a known earthquake moved the ground, did the radar measure the shift at the size GPS recorded?",
+   "hope": "Radar and GPS agree on a real, sudden ground shift.",
+   "best_use": "Proof that the radar measures real ground movement correctly, on an event nobody disputes.",
+   "who": ["earthquake scientists", "radar specialists", "disaster response"],
+   "value": "Trust in the instrument. Result is on the Accuracy page (failed its bar by 0.01 mm; the audit explains why the bar was set too tight).",
+   "measurement_keys": []
+  },
+  "S7": {
+   "question": "How well can the ground's movement be forecast weeks to a year ahead?",
+   "hope": "A forecaster that beats 'nothing changes' by a clear margin, scored on forecasts written down before the data existed.",
+   "best_use": "Planning: how far ahead an asset owner can trust a forecast of movement at a site.",
+   "who": ["asset owners", "engineers", "planners", "forecast modellers"],
+   "value": "A forecast service is only worth paying for if it beats the simple guess. This league measures exactly that, in public.",
+   "measurement_keys": ["forecast-baselines"]
+  },
+  "S5": {
+   "question": "How long after heavy rain does each slope start to move?",
+   "hope": "A rain-to-movement delay for each slope.",
+   "best_use": "Turns rain forecasts into slope warnings: if a slope moves 20 days after big rain, a forecast of big rain is a 20-day heads-up.",
+   "who": ["road and rail owners", "emergency managers", "landslide scientists"],
+   "value": "The main way to make the system forward-looking: weather forecasts are the only free data about the future.",
+   "measurement_keys": []
+  },
+  "S3": {
+   "question": "Do earthquakes wake up slopes that were quiet?",
+   "hope": "A measured increase in slope movement after nearby earthquakes, and how long it lasts.",
+   "best_use": "Where to look first after an earthquake.",
+   "who": ["disaster response", "reinsurers", "seismic hazard modellers"],
+   "value": "Faster, better-aimed inspections after an earthquake.",
+   "measurement_keys": []
+  },
+  "SD": {
+   "question": "How much does the ground rise and fall each year?",
+   "hope": "A map of the yearly 'breathing' of the ground.",
+   "best_use": "Separates normal seasonal movement from real trouble, and shows where groundwater is being drawn and refilled.",
+   "who": ["water managers", "farmers", "engineers"],
+   "value": "Fewer false alarms for any monitoring product, and a groundwater signal for water agencies.",
+   "measurement_keys": ["seasonal-breathing"]
+  },
+  "S10": {
+   "question": "Do glaciers speed up before the lakes they hold back burst?",
+   "hope": "A visible change in glacier speed before outburst floods.",
+   "best_use": "Early warning for valleys below glacial lakes.",
+   "who": ["mountain communities", "hydropower operators", "disaster agencies"],
+   "value": "Protection for downstream towns and dams.",
+   "measurement_keys": []
+  },
+  "S4": {
+   "question": "How long before an eruption does the ground start to swell?",
+   "hope": "A typical lead time between swelling and eruption.",
+   "best_use": "A benchmark against published volcano methods (demoted by the council: kept as a comparison, not a main test).",
+   "who": ["volcano observatories", "aviation"],
+   "value": "Comparison with the established methods.",
+   "measurement_keys": []
+  },
+  "S6": {
+   "question": "Where is the ground moving that nobody has explained?",
+   "hope": "A list of places moving for no known reason.",
+   "best_use": "New sinking, slipping or swelling found before it becomes a problem.",
+   "who": ["geological surveys", "councils", "researchers"],
+   "value": "Discovery. Parked until the InFORM foundation model is published.",
+   "measurement_keys": []
+  },
+  "S8": {
+   "question": "Does the ground give any warning before earthquakes?",
+   "hope": "A clean 'no' or 'yes', measured properly.",
+   "best_use": "Settling a claim that comes up again and again. Run only if the radar is sensitive enough to answer.",
+   "who": ["seismologists"],
+   "value": "Scientific record.",
+   "measurement_keys": []
+  },
+  "S9": {
+   "question": "After wildfires, do burnt slopes start creeping?",
+   "hope": "Measured creep on burnt slopes in the months after a fire.",
+   "best_use": "Where to put debris-flow defences after a fire (demoted by the council).",
+   "who": ["fire and land agencies", "road owners"],
+   "value": "Better-aimed post-fire work.",
+   "measurement_keys": []
+  },
+  "I1": {
+   "question": "How old is the newest radar, and how late does each file arrive?",
+   "hope": "An honest delay figure for every user.",
+   "best_use": "Anyone planning to use satellite radar for warnings knows how fresh the data really is.",
+   "who": ["emergency managers", "every user"],
+   "value": "Sets expectations. A warning cannot arrive sooner than its data.",
+   "measurement_keys": ["data-delay"]
+  },
+  "I2": {
+   "question": "How long until a survey mark has moved 20 mm relative to its neighbours?",
+   "hope": "A 'shelf life' for coordinates at each place.",
+   "best_use": "Tells surveyors and builders when a coordinate is out of date and needs re-measuring.",
+   "who": ["surveyors", "construction", "precision agriculture", "mapping agencies"],
+   "value": "A re-survey schedule service: re-measure where the ground moves, skip where it does not.",
+   "measurement_keys": ["coordinate-shelf-life"]
+  },
+  "I3": {
+   "question": "Is the ground sinking or sliding sideways?",
+   "hope": "Up/down and east/west movement from combining the two radar directions.",
+   "best_use": "Engineers need to know which way the ground moves, not just that it moves.",
+   "who": ["engineers", "water managers", "insurers"],
+   "value": "Turns raw radar into the movement directions engineers design for.",
+   "measurement_keys": ["up-east"]
+  },
+  "I4": {
+   "question": "Were damaged sites moving more than their surroundings beforehand?",
+   "hope": "A clear difference in movement before damage.",
+   "best_use": "Risk scoring: if moving ground predicts damage, it can price risk.",
+   "who": ["insurers", "lenders", "property buyers"],
+   "value": "A ground-movement risk score for property and infrastructure.",
+   "measurement_keys": ["relative-risk"]
+  },
+  "I5": {
+   "question": "Do road and rail embankments warn differently from natural slopes?",
+   "hope": "Whether man-made slopes give a clearer warning.",
+   "best_use": "Where transport owners should watch most closely.",
+   "who": ["road and rail owners"],
+   "value": "Better-targeted embankment inspections. Small numbers so far: a lead, not a finding.",
+   "measurement_keys": ["embankments-vs-slopes"]
+  },
+  "I6": {
+   "question": "How precisely can the start of a movement be dated?",
+   "hope": "A start date accurate to within weeks.",
+   "best_use": "Answers 'when did this start?' after damage: before or after the works, the storm, the sale.",
+   "who": ["forensic engineers", "loss adjusters", "lawyers"],
+   "value": "Evidence in claims and disputes.",
+   "measurement_keys": ["onset-dating"]
+  },
+  "I7": {
+   "question": "What share of sites holds most of the movement?",
+   "hope": "Evidence that a small share of sites holds most of the movement.",
+   "best_use": "Spend a fixed inspection budget where the ground actually moves.",
+   "who": ["asset owners", "councils", "utilities"],
+   "value": "An inspection-priority list.",
+   "measurement_keys": ["inspection-triage"]
+  },
+  "I8": {
+   "question": "What has the ground done over ten years at two geothermal and volcanic areas?",
+   "hope": "Clear long-term movement records at Coso and Long Valley.",
+   "best_use": "A showcase for operators and observatories of what a long, open record looks like.",
+   "who": ["geothermal operators", "volcano observatories"],
+   "value": "A sample report for a monitoring service.",
+   "measurement_keys": ["watch-areas"]
+  },
+  "I9": {
+   "question": "Did the ground record the very wet 2023 winter?",
+   "hope": "A visible rise as groundwater refilled.",
+   "best_use": "A check of how well radar tracks groundwater.",
+   "who": ["water managers"],
+   "value": "Groundwater monitoring from space. Waiting for a fair reference point.",
+   "measurement_keys": []
+  },
+  "I10": {
+   "question": "Can our tested data become a public benchmark for AI models?",
+   "hope": "A released set of real ground series with known answers.",
+   "best_use": "Lets anyone test their own method on the same data, which is how fields build trust.",
+   "who": ["AI researchers", "universities"],
+   "value": "Reputation and outside review. Needs the owner's yes and a licence check.",
+   "measurement_keys": []
+  }
+ }
+}

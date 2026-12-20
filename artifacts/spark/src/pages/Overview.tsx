@@ -1,4 +1,5 @@
 import { useGetStatus } from '@workspace/api-client-react';
+import { Link } from 'wouter';
 import { Globe } from '@/components/Globe';
 import { Status } from '@/components/Status';
 import { cleared, registryVersion, sources } from '@/data/registry';
@@ -24,9 +25,18 @@ export default function Overview() {
     <main className="home">
       <Globe />
       <section className="home-panel glass-photo" aria-label="Headline figures">
-        <p className="label">Phase 3 · First detector tested</p>
+        <p className="label">DDG Kestrel · by Digital Dynamics Group</p>
         <h1>Watching slow ground hazards from space, and keeping score in the open.</h1>
-        <p className="note">Data is loaded and checked, and NASA radar passed its check against GPS. The first simple detector was tested on real events and failed; see the Scoreboard. Better ones are being built.</p>
+        <p className="note">
+          Satellites now measure how the ground moves, to the millimetre, across whole continents, and NASA gives the data away free.
+          Kestrel reads it alongside GPS stations and catalogues of real landslides and eruptions, and asks one question:
+          can the ground's movement warn us before it fails? Every test is locked before it runs, and every miss is shown.
+        </p>
+        <p className="note">
+          Where it stands: the data is loaded and checked, and NASA's radar passed its check against GPS.
+          The first simple detectors were tested on real events and failed. Better ones are being built.
+        </p>
+        <p><Link href="/sources" className="btn">Take the tour: what it takes in →</Link></p>
         <div className="figures">
           <Figure label="Sources catalogued" value={sources.length} note={`Source registry, read ${registryVersion}`} />
           <Figure label="Sources cleared to load" value={cleared.length} note="Licence and details read at the source" />
