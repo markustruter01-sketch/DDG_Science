@@ -77,25 +77,34 @@ def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_read
                for f in choice["product_reads_by_frame"]}
     (out_dir / OUT / "frames.json").write_text(json.dumps(choice, indent=1, sort_keys=True) + "\n")
     (out_dir / OUT / "listing.json").write_text(json.dumps(listing, indent=1, sort_keys=True) + "\n")
-    cov = [c["coverage"] for c in choice["by_site"].values()]
+    cov = [c["coverage"] for c in choice["by_site"].values() if c.get("coverage") is not None]
     return {"static_sites_read": len(rows), "static_failed_frames": len(failures), "static_failures_sample": failures[:3],
             "sites_with_a_frame": len(choice["by_site"]), "chosen_frames": len(choice["product_reads_by_frame"]),
             "product_reads_planned": sum(len(v) for v in listing.values()), "coverage_failed_frames": cov_fail,
             "sites_coverage_at_least_half": sum(1 for c in cov if c >= slow_sight.MIN_COVERAGE)}
 
 
-def read_header(g: dict) -> dict:
-    """Grid only: pixel-centre x and y and the CRS of one product. No displacement layer is opened."""
+def read_header(g: dict, tries: int = 4, wait_s: float = 20.0) -> dict:
+    """Grid only: pixel-centre x and y and the CRS of one product. No displacement layer is opened.
+    NASA answered 502 for 24 of 43 frames on 22 Dec 2026 while 19 worked; transient errors are retried with a wait,
+    and a frame that still fails is reported, never given a made-up cover."""
     import h5py
 
     from watchtower.radar.remote import open_remote
-    f = open_remote(g["url"], 256 * 1024)
-    try:
-        with h5py.File(f, "r") as h:
-            wkt = h["spatial_ref"].attrs["crs_wkt"]
-            return {"x": h["x"][:], "y": h["y"][:], "wkt": wkt.decode() if isinstance(wkt, bytes) else wkt}
-    finally:
-        f.close()
+    last = None
+    for k in range(tries):
+        try:
+            f = open_remote(g["url"], 256 * 1024)
+            try:
+                with h5py.File(f, "r") as h:
+                    wkt = h["spatial_ref"].attrs["crs_wkt"]
+                    return {"x": h["x"][:], "y": h["y"][:], "wkt": wkt.decode() if isinstance(wkt, bytes) else wkt}
+            finally:
+                f.close()
+        except Exception as e:
+            last = e
+            time.sleep(wait_s * (k + 1))
+    raise last
 
 
 def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_header) -> list[str]:
@@ -119,7 +128,8 @@ def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_h
         h = hdr[f]
         rc = rowcol(h["x"], h["y"], h["wkt"], c["lon"], c["lat"]) if h else None
         if rc is None:
-            c.update(coverage=0.0, site_cell=None, block_row=None, block_col=None, coverage_note="no grid header or outside grid")
+            c.update(coverage=None, site_cell=None, block_row=None, block_col=None,
+                     coverage_note="no grid header" if not h else "outside grid")
             continue
         r0, c0 = (rc[0] // BLOCK) * BLOCK, (rc[1] // BLOCK) * BLOCK
         cov = slow_sight.cell_coverage(rings[name], h["wkt"], h["x"], h["y"], r0, c0)
