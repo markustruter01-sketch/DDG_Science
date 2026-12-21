@@ -107,6 +107,40 @@ def read_header(g: dict, tries: int = 4, wait_s: float = 20.0) -> dict:
     raise last
 
 
+GRIDS = OUT / "grids"     # a frame's pixel grid never changes: read once, kept (speed-up, 22 Dec 2026)
+
+
+def frame_grids(out_dir: Path, wanted: list[int], frames: dict, header_reader, workers: int = 12) -> tuple[dict, list[str]]:
+    """Grid (x, y, CRS) per frame: from the saved copy if there is one, else read, all missing frames at once."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    d = out_dir / GRIDS
+    hdr, todo, failed = {}, [], []
+    for f in wanted:
+        p = d / f"F{f}.npz"
+        if p.exists():
+            with np.load(p) as z:
+                hdr[f] = {"x": z["x"], "y": z["y"], "wkt": str(z["wkt"])}
+        else:
+            todo.append(f)
+
+    def one(f):
+        g = next(g for g in frames[f] if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST)
+        return f, header_reader(g)
+
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(todo) or 1))) as ex:
+        futs = [ex.submit(one, f) for f in todo]
+        for fut, f in zip(futs, todo):
+            try:
+                _, h = fut.result()
+                hdr[f] = h
+                d.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(d / f"F{f}.npz", x=h["x"], y=h["y"], wkt=np.array(h["wkt"]))
+            except Exception as e:
+                failed.append(f"F{f}: {type(e).__name__}: {e}"[:200])
+    return hdr, failed
+
+
 def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_header) -> list[str]:
     """Review R1: per site, the block holding its centroid in the chosen frame, each cell's slide cover, and the site cell."""
     import gzip
@@ -115,17 +149,9 @@ def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_h
     from watchtower.radar.tiles import BLOCK, CELL
     gj = json.loads(gzip.decompress((out_dir / "context" / "usgs_slow_landslides.geojson.gz").read_bytes()))
     rings = {ft["properties"]["name"]: ft["geometry"]["coordinates"] for ft in gj["features"]}
-    failed, hdr = [], {}
+    hdr, failed = frame_grids(out_dir, sorted({c["frame"] for c in choice["by_site"].values()}), frames, header_reader)
     for name, c in choice["by_site"].items():
-        f = c["frame"]
-        if f not in hdr:
-            try:
-                g = next(g for g in frames[f] if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST)
-                hdr[f] = header_reader(g)
-            except Exception as e:
-                hdr[f] = None
-                failed.append(f"F{f}: {type(e).__name__}: {e}"[:200])
-        h = hdr[f]
+        h = hdr.get(c["frame"])
         rc = rowcol(h["x"], h["y"], h["wkt"], c["lon"], c["lat"]) if h else None
         if rc is None:
             c.update(coverage=None, site_cell=None, block_row=None, block_col=None,

@@ -111,3 +111,19 @@ def test_loader_freezes_files_after_lock(tmp_path):
     mod.require_loadable = lambda sid: None
     rep = L.load(tmp_path, search=boom, reg_dir=reg, workers=1)
     assert rep["product_reads_left"] == 0 and (tmp_path / "radar" / "slow" / "frames.json").read_bytes() == before
+
+
+def test_frame_grids_saved_once_and_failures_reported(tmp_path):
+    from watchtower.loaders import opera_disp_slow as L
+    calls = []
+
+    def reader(g):
+        calls.append(g["frame"])
+        if g["frame"] == 2:
+            raise RuntimeError("502")
+        return {"x": np.arange(3.0), "y": np.arange(3.0), "wkt": "W"}
+    frames = {f: [{"frame": f, "sec": "20200101T000000Z"}] for f in (1, 2)}
+    h, bad = L.frame_grids(tmp_path, [1, 2], frames, reader)
+    assert set(h) == {1} and len(bad) == 1 and bad[0].startswith("F2")
+    h2, bad2 = L.frame_grids(tmp_path, [1], frames, reader)
+    assert calls.count(1) == 1 and h2[1]["wkt"] == "W" and not bad2
