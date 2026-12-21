@@ -21,6 +21,18 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 op = urllib.request.build_opener(NoRedirect())
+try:
+    op.open(urllib.request.Request(g["url"], headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0"}), timeout=60)
+except urllib.error.HTTPError as e:
+    print("no-token", e.code, "->", urllib.parse.urlsplit(e.headers.get("Location") or "").netloc)
+static = [x for x in cmr.search("OPERA_L3_DISP-S1-STATIC_V1", (-118.35, 33.73, -118.33, 33.75), any_file=True)][:1]
+for x in static:
+    try:
+        op.open(urllib.request.Request(x["urls"][0], headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0",
+                                                             "Authorization": f"Bearer {tok}"}), timeout=60)
+        print("static first hop OK")
+    except urllib.error.HTTPError as e:
+        print("static first hop", e.code, urllib.parse.urlsplit(x["urls"][0]).netloc, e.read(120))
 url = g["url"]
 for step in range(6):
     host = urllib.parse.urlsplit(url).netloc
