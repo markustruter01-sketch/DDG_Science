@@ -1,0 +1,49 @@
+{
+ "locked_at": "2026-12-21T22:44:02.870025+00:00",
+ "result": null,
+ "spec": {
+  "description": "Before any detector is tested on slow landslides, this checks that the chain can see them at all. The USGS mapped these slides as moving with L-band radar (ALOS, ALOS-2) in 2007-2019, at 4 to 17 cm/yr along that radar's line of sight per the release. Our product is C-band Sentinel-1, 2016-2026, which loses more ground to vegetation, and some slides may have slowed or stopped since, so not every site is expected to show. What a PASS shows: on usable, well-viewed ground, the chain sees most known slow movers and ordinary ground nearby rarely passes the same test. It does not show the chain can see a slide speed up before failure. What a FAIL shows: at this data quality and recipe, known slow movers do not stand out from nearby ground often enough; the cause is investigated before any slow-mover detector test. Reported, not judged: blind share and causes over all 302 sites; S by which satellite saw the slide (ALOS, ALOS-2, both), by area third, and by geometry band (good >= 0.5, weak 0.2-0.5); the 4 poor-geometry sites; speeds at seen sites beside the release's 4-17 cm/yr (different radar, geometry and years); wet-season (Nov-Apr) minus dry-season (May-Oct) speed at seen sites and at their controls, median with a 95% range by resampling sites, to scope a later wet-winter question; S, C and the sign test again with one site per 7.7 km block (the lowest name), because sites in one block share their control cells and are not independent. Reported, not judged (review S3): the seen share with the sign ignored, because the expected sign comes from one 30 m terrain pixel at the centroid.",
+  "detector_version": "slow_sight/1",
+  "hazard": "landslide (known slow movers: can our chain see landslides that USGS mapped as moving?)",
+  "held_out_split": "Not a detector test: nothing is fitted or tuned on the result. Uses only the training half of slow-v1; the 314 held-out sites are not read, measured or charted, and stay for a later registered detector test. Separate from heldout-v1 (which this check does not touch). Read before lock: the slow-mover outlines (context data) and NASA's static geometry layers at the training sites, to choose frames. No movement value at any slow-mover site was read before lock. Some blocks may overlap blocks already read for event sites (radar/tiles); this check reads its own copy (radar/slow/) and uses nothing from radar/tiles. Disclosed (review S2): training site wc457 (26,100 m2) is about 7 km from the Palos Verdes points and may lie in a block read for that check; its value was never looked at on its own, and it is not judged (cover under half).",
+  "id": "slow-sight-v1",
+  "idea": "slow-mover-sight",
+  "pass_bar": "Counted per site (the landform is the unit). Judged sites only (geometry share at least 0.2, site cell at least half slide, seen moving by ALOS-2 or both). PASS if all three hold: (1) S >= 0.50; (2) S - C >= 0.25; (3) with one site per 7.7 km block (the lowest name) among judged usable sites with at least 10 usable control cells, S >= 0.50, S - C >= 0.25, and an exact one-sided binomial test of seen sites against rate C gives p < 0.01 (review R4). INSUFFICIENT if fewer than 30 judged sites are usable, or fewer than 20 of them have at least 10 usable control cells. Otherwise FAIL. All numbers are Claude's choices (PROPOSED), reviewed by Fable on 21 Dec 2026. The control cells are this check's noise budget.",
+  "primary_measure": "Per site, in its chosen frame, with cube v2 tiles (16 x 16 cells of 480 m per 7.7 km block): the series of the registered site cell (the cell of the centroid's block that the outline fills most, from frames.json) minus the block background (median of cells more than 2 cells from the site cell, at least 20 such cells with values), chained segment-aware (radar/disp.rebase_segments; one free offset per segment, offsets never guessed). A site is USABLE if it has at least 60 usable dates spanning at least 3 years and at least 4 calendar years with 10 or more usable dates; otherwise BLIND (reason recorded). Speed v: least-squares rate over all usable dates with one offset per segment, mm/yr along the line of sight, positive = towards the satellite. Yearly speeds v_y: the same fit within each calendar year with at least 10 usable dates. Uncertainty SE = standard deviation of v_y / sqrt(number of such years) (so seasonal and year-to-year swings count as noise). Expected sign = sign of the downslope share along the line of sight (slow_sight.downslope_los) at the chosen frame. SEEN MOVING: v has the expected sign, |v| >= 5 mm/yr, and the yearly speed has the expected sign in at least 80% of the years that have one (review R3; the draft's 3 SE rule is reported beside it, not judged). Negative control, per site: every cell of the same block whose centre is at least 1 km from the bounding box of every outline in the inventory (all 706, both halves), usable by the same rule, series = cell minus the same block background, put through the same SEEN MOVING test with the SITE's expected sign. Control share c_i = share of the site's usable control cells that pass. S = share of judged usable sites seen moving. C = mean of c_i over judged usable sites with at least 10 usable control cells.",
+  "suite_set": "USGS data release 'Slow-moving landslides near the U.S. West Coast mapped from ALOS and ALOS-2 InSAR, 2007-2019', doi:10.5066/P9OY7FZK, public domain, loaded as context/usgs_slow_landslides.csv (706 records: 617 landslides, 89 rock glaciers; 1 record has no outline). Sites: the TRAINING half of split slow-v1 (watchtower/suites/slow.py, fixed by name on 20 Dec 2026 before any radar at these sites was read): 302 landslides; rock glaciers and the record with no outline left out. Radar: NASA OPERA DISP-S1, latest product versions, every product with secondary date 2016-07-01 to 2026-11-30 inclusive, in ONE frame per site chosen by watchtower/accuracy/slow_sight.choose_frames from NASA's DISP-S1-STATIC geometry only (no movement values): the frame that sees the largest share of downslope motion, ties to more products then the lower frame. Result of that rule: radar/slow/frames.json, sha256 41c37cf17fc22353e654ce9b2b32f2df4c900a23e1e1fe475bd36fec946d49b4: 302 sites, 43 frames, 10,694 product reads; 298 sites with share at least 0.2 (judged), 4 below (reported, not judged). After Fable's review (21 Dec 2026, businesses/ddg-science/review-slow-sight-v1-2026-12-21.md): 302 training sites in 43 frames, 10,694 product reads frozen in radar/slow/listing.json (sha256 cb877a178ca80e44d710bd376c6cb46bf2c0293d60557a46a500a6902f69c54b). Frame choice and each cell's slide cover in radar/slow/frames.json (sha256 db575e34df2cd184dd8f469a166d18d39a64adfa865f54142fcc9e79fdda62fc). Judged: 139 sites (geometry share at least 0.2, site cell at least half slide, seen moving by ALOS-2 or both). Reported, not judged: 109 with cover under half, 50 seen by ALOS only (2007-2011), 4 with poor geometry.",
+  "thresholds": {
+   "background_excludes_within_cells": 2,
+   "control_min_km_from_outline_bbox": 1,
+   "first_secondary": "20160701",
+   "frame_choice_file": "radar/slow/frames.json",
+   "frame_choice_sha256": "db575e34df2cd184dd8f469a166d18d39a64adfa865f54142fcc9e79fdda62fc",
+   "half": "train",
+   "judged_seen_by": [
+    "ALOS-2",
+    "both"
+   ],
+   "last_secondary": "20261130",
+   "listing_file": "radar/slow/listing.json",
+   "listing_sha256": "cb877a178ca80e44d710bd376c6cb46bf2c0293d60557a46a500a6902f69c54b",
+   "min_background_cells": 20,
+   "min_control_cells": 10,
+   "min_coverage": 0.5,
+   "min_dates_per_year": 10,
+   "min_geometry_share": 0.2,
+   "min_judged_usable_sites": 30,
+   "min_sites_with_controls": 20,
+   "min_span_years": 3,
+   "min_speed_mm_yr": 5,
+   "min_usable_dates": 60,
+   "min_year_sign_share": 0.8,
+   "min_years": 4,
+   "pass_margin": 0.25,
+   "pass_p": 0.01,
+   "pass_seen_share": 0.5,
+   "product": "cube v2 tiles (16x16 cells, 480 m), OPERA DISP-S1 latest versions",
+   "split": "slow-v1",
+   "z": 3
+  }
+ },
+ "spec_hash": "7ec206aac43fb51d00d9e14a6c6dbfc6133560ef8e45ce6a475f8582f81424bc"
+}
