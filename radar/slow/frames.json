@@ -3,8 +3,8 @@
   "wc001": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.845,
    "frame": 30712,
    "geometry": "judged",
@@ -16,8 +16,8 @@
   "wc002": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.31,
    "frame": 30712,
    "geometry": "judged",
@@ -29,8 +29,8 @@
   "wc003": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4872,
    "frame": 28759,
    "geometry": "judged",
@@ -42,8 +42,8 @@
   "wc004": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9427,
    "frame": 28759,
    "geometry": "judged",
@@ -55,8 +55,8 @@
   "wc005": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9597,
    "frame": 30713,
    "geometry": "judged",
@@ -68,8 +68,8 @@
   "wc010": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8243,
    "frame": 28758,
    "geometry": "judged",
@@ -81,8 +81,8 @@
   "wc014": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7158,
    "frame": 30713,
    "geometry": "judged",
@@ -94,8 +94,8 @@
   "wc016": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5406,
    "frame": 28757,
    "geometry": "judged",
@@ -105,50 +105,36 @@
    "site_cell": null
   },
   "wc017": {
-   "block_col": 8704,
-   "block_row": 3328,
-   "centroid_cell": [
-    8,
-    0
-   ],
-   "centroid_cell_coverage": 0.5586,
-   "coverage": 0.5586,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8214,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.47796,
    "lon": -124.04708,
    "products": 271,
-   "site_cell": [
-    8,
-    0
-   ]
+   "site_cell": null
   },
   "wc019": {
-   "block_col": 8192,
-   "block_row": 3584,
-   "centroid_cell": [
-    0,
-    1
-   ],
-   "centroid_cell_coverage": 0.6133,
-   "coverage": 0.6133,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8675,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.44278,
    "lon": -124.23109,
    "products": 271,
-   "site_cell": [
-    0,
-    1
-   ]
+   "site_cell": null
   },
   "wc021": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7564,
    "frame": 28759,
    "geometry": "judged",
@@ -160,8 +146,8 @@
   "wc022": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7195,
    "frame": 30712,
    "geometry": "judged",
@@ -173,8 +159,8 @@
   "wc024": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7965,
    "frame": 28759,
    "geometry": "judged",
@@ -184,30 +170,23 @@
    "site_cell": null
   },
   "wc026": {
-   "block_col": 1536,
-   "block_row": 5120,
-   "centroid_cell": [
-    13,
-    2
-   ],
-   "centroid_cell_coverage": 0.1836,
-   "coverage": 0.1836,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5014,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.43734,
    "lon": -124.21686,
    "products": 240,
-   "site_cell": [
-    13,
-    2
-   ]
+   "site_cell": null
   },
   "wc028": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6009,
    "frame": 28758,
    "geometry": "judged",
@@ -217,30 +196,23 @@
    "site_cell": null
   },
   "wc030": {
-   "block_col": 3328,
-   "block_row": 2816,
-   "centroid_cell": [
-    14,
-    2
-   ],
-   "centroid_cell_coverage": 0.4922,
-   "coverage": 0.4922,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3533,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.73854,
    "lon": -123.27792,
    "products": 400,
-   "site_cell": [
-    14,
-    2
-   ]
+   "site_cell": null
   },
   "wc033": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6922,
    "frame": 30714,
    "geometry": "judged",
@@ -252,8 +224,8 @@
   "wc034": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7474,
    "frame": 30714,
    "geometry": "judged",
@@ -265,8 +237,8 @@
   "wc038": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7149,
    "frame": 28759,
    "geometry": "judged",
@@ -276,50 +248,36 @@
    "site_cell": null
   },
   "wc039": {
-   "block_col": 3584,
-   "block_row": 3840,
-   "centroid_cell": [
-    14,
-    8
-   ],
-   "centroid_cell_coverage": 0.4766,
-   "coverage": 0.9062,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8148,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.78189,
    "lon": -123.45985,
    "products": 240,
-   "site_cell": [
-    15,
-    7
-   ]
+   "site_cell": null
   },
   "wc040": {
-   "block_col": 3584,
-   "block_row": 4096,
-   "centroid_cell": [
-    2,
-    7
-   ],
-   "centroid_cell_coverage": 0.957,
-   "coverage": 0.957,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6744,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.76655,
    "lon": -123.46444,
    "products": 240,
-   "site_cell": [
-    2,
-    7
-   ]
+   "site_cell": null
   },
   "wc046": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": 0.2999,
    "frame": 28759,
    "geometry": "judged",
@@ -329,70 +287,49 @@
    "site_cell": null
   },
   "wc051": {
-   "block_col": 3584,
-   "block_row": 6144,
-   "centroid_cell": [
-    9,
-    7
-   ],
-   "centroid_cell_coverage": 0.8984,
-   "coverage": 0.8984,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3117,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.5013,
    "lon": -123.7764,
    "products": 261,
-   "site_cell": [
-    9,
-    7
-   ]
+   "site_cell": null
   },
   "wc052": {
-   "block_col": 4352,
-   "block_row": 6144,
-   "centroid_cell": [
-    13,
-    4
-   ],
-   "centroid_cell_coverage": 0.168,
-   "coverage": 0.168,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8744,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.48438,
    "lon": -123.51896,
    "products": 261,
-   "site_cell": [
-    13,
-    4
-   ]
+   "site_cell": null
   },
   "wc054": {
-   "block_col": 3840,
-   "block_row": 6656,
-   "centroid_cell": [
-    3,
-    0
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7742,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.38817,
    "lon": -123.72343,
    "products": 261,
-   "site_cell": [
-    3,
-    0
-   ]
+   "site_cell": null
   },
   "wc056": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3617,
    "frame": 28759,
    "geometry": "judged",
@@ -404,8 +341,8 @@
   "wc059": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6363,
    "frame": 28758,
    "geometry": "judged",
@@ -415,70 +352,49 @@
    "site_cell": null
   },
   "wc060": {
-   "block_col": 8192,
-   "block_row": 1792,
-   "centroid_cell": [
-    9,
-    0
-   ],
-   "centroid_cell_coverage": 0.3906,
-   "coverage": 0.5742,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7076,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.88777,
    "lon": -124.24067,
    "products": 271,
-   "site_cell": [
-    9,
-    1
-   ]
+   "site_cell": null
   },
   "wc061": {
-   "block_col": 8192,
-   "block_row": 1792,
-   "centroid_cell": [
-    0,
-    5
-   ],
-   "centroid_cell_coverage": 0.4609,
-   "coverage": 0.4609,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8493,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.92819,
    "lon": -124.21455,
    "products": 271,
-   "site_cell": [
-    0,
-    5
-   ]
+   "site_cell": null
   },
   "wc062": {
-   "block_col": 8192,
-   "block_row": 1536,
-   "centroid_cell": [
-    15,
-    8
-   ],
-   "centroid_cell_coverage": 0.1406,
-   "coverage": 0.2305,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8391,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.9293,
    "lon": -124.19464,
    "products": 271,
-   "site_cell": [
-    15,
-    9
-   ]
+   "site_cell": null
   },
   "wc064": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6873,
    "frame": 3325,
    "geometry": "judged",
@@ -488,90 +404,62 @@
    "site_cell": null
   },
   "wc066": {
-   "block_col": 8448,
-   "block_row": 2560,
-   "centroid_cell": [
-    4,
-    13
-   ],
-   "centroid_cell_coverage": 0.7383,
-   "coverage": 0.7383,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7168,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.70243,
    "lon": -124.0708,
    "products": 271,
-   "site_cell": [
-    4,
-    13
-   ]
+   "site_cell": null
   },
   "wc067": {
-   "block_col": 3072,
-   "block_row": 2048,
-   "centroid_cell": [
-    15,
-    13
-   ],
-   "centroid_cell_coverage": 0.8047,
-   "coverage": 0.8047,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.481,
    "frame": 9160,
    "geometry": "judged",
    "lat": 42.5825,
    "lon": -123.94051,
    "products": 261,
-   "site_cell": [
-    15,
-    13
-   ]
+   "site_cell": null
   },
   "wc072": {
-   "block_col": 8448,
-   "block_row": 4096,
-   "centroid_cell": [
-    11,
-    1
-   ],
-   "centroid_cell_coverage": 0.9805,
-   "coverage": 0.9805,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6871,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.25794,
    "lon": -124.13034,
    "products": 271,
-   "site_cell": [
-    11,
-    1
-   ]
+   "site_cell": null
   },
   "wc074": {
-   "block_col": 8192,
-   "block_row": 4352,
-   "centroid_cell": [
-    2,
-    11
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8775,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.22719,
    "lon": -124.16588,
    "products": 271,
-   "site_cell": [
-    2,
-    11
-   ]
+   "site_cell": null
   },
   "wc078": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8233,
    "frame": 28759,
    "geometry": "judged",
@@ -583,8 +471,8 @@
   "wc083": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.527,
    "frame": 30712,
    "geometry": "judged",
@@ -596,8 +484,8 @@
   "wc086": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8247,
    "frame": 30712,
    "geometry": "judged",
@@ -609,8 +497,8 @@
   "wc088": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7945,
    "frame": 30712,
    "geometry": "judged",
@@ -620,50 +508,36 @@
    "site_cell": null
   },
   "wc089": {
-   "block_col": 3072,
-   "block_row": 2048,
-   "centroid_cell": [
-    15,
-    4
-   ],
-   "centroid_cell_coverage": 0.7188,
-   "coverage": 0.7188,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8897,
    "frame": 9159,
    "geometry": "judged",
    "lat": 41.26375,
    "lon": -123.66857,
    "products": 240,
-   "site_cell": [
-    15,
-    4
-   ]
+   "site_cell": null
   },
   "wc090": {
-   "block_col": 3072,
-   "block_row": 2304,
-   "centroid_cell": [
-    0,
-    5
-   ],
-   "centroid_cell_coverage": 0.6914,
-   "coverage": 0.6914,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7753,
    "frame": 9159,
    "geometry": "judged",
    "lat": 41.25775,
    "lon": -123.6656,
    "products": 240,
-   "site_cell": [
-    0,
-    5
-   ]
+   "site_cell": null
   },
   "wc092": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6912,
    "frame": 3326,
    "geometry": "judged",
@@ -675,8 +549,8 @@
   "wc097": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8216,
    "frame": 30712,
    "geometry": "judged",
@@ -688,8 +562,8 @@
   "wc100": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7981,
    "frame": 30713,
    "geometry": "judged",
@@ -701,8 +575,8 @@
   "wc101": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7559,
    "frame": 30713,
    "geometry": "judged",
@@ -714,8 +588,8 @@
   "wc107": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7774,
    "frame": 30713,
    "geometry": "judged",
@@ -727,8 +601,8 @@
   "wc108": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8453,
    "frame": 30713,
    "geometry": "judged",
@@ -740,8 +614,8 @@
   "wc110": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8572,
    "frame": 28759,
    "geometry": "judged",
@@ -753,8 +627,8 @@
   "wc111": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6384,
    "frame": 30713,
    "geometry": "judged",
@@ -766,8 +640,8 @@
   "wc112": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7277,
    "frame": 28759,
    "geometry": "judged",
@@ -777,30 +651,23 @@
    "site_cell": null
   },
   "wc114": {
-   "block_col": 3328,
-   "block_row": 3584,
-   "centroid_cell": [
-    10,
-    0
-   ],
-   "centroid_cell_coverage": 0.5703,
-   "coverage": 0.5703,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8204,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.86785,
    "lon": -123.59627,
    "products": 240,
-   "site_cell": [
-    10,
-    0
-   ]
+   "site_cell": null
   },
   "wc116": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8024,
    "frame": 30713,
    "geometry": "judged",
@@ -812,8 +679,8 @@
   "wc117": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.1829,
    "frame": 30713,
    "geometry": "poor (reported, not judged)",
@@ -825,8 +692,8 @@
   "wc120": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.1579,
    "frame": 3327,
    "geometry": "poor (reported, not judged)",
@@ -838,8 +705,8 @@
   "wc122": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6793,
    "frame": 28758,
    "geometry": "judged",
@@ -851,8 +718,8 @@
   "wc123": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7425,
    "frame": 30713,
    "geometry": "judged",
@@ -862,30 +729,23 @@
    "site_cell": null
   },
   "wc127": {
-   "block_col": 3584,
-   "block_row": 4608,
-   "centroid_cell": [
-    4,
-    4
-   ],
-   "centroid_cell_coverage": 0.4727,
-   "coverage": 0.6055,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6524,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.62046,
    "lon": -123.48283,
    "products": 240,
-   "site_cell": [
-    4,
-    3
-   ]
+   "site_cell": null
   },
   "wc131": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7591,
    "frame": 30713,
    "geometry": "judged",
@@ -897,8 +757,8 @@
   "wc132": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.599,
    "frame": 30713,
    "geometry": "judged",
@@ -910,8 +770,8 @@
   "wc133": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4297,
    "frame": 30713,
    "geometry": "judged",
@@ -923,8 +783,8 @@
   "wc136": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7966,
    "frame": 30713,
    "geometry": "judged",
@@ -936,8 +796,8 @@
   "wc138": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7655,
    "frame": 30713,
    "geometry": "judged",
@@ -949,8 +809,8 @@
   "wc141": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7827,
    "frame": 30713,
    "geometry": "judged",
@@ -962,8 +822,8 @@
   "wc142": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5379,
    "frame": 30713,
    "geometry": "judged",
@@ -975,8 +835,8 @@
   "wc143": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6996,
    "frame": 28758,
    "geometry": "judged",
@@ -988,8 +848,8 @@
   "wc144": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7025,
    "frame": 28758,
    "geometry": "judged",
@@ -999,30 +859,23 @@
    "site_cell": null
   },
   "wc145": {
-   "block_col": 3328,
-   "block_row": 3072,
-   "centroid_cell": [
-    5,
-    5
-   ],
-   "centroid_cell_coverage": 0.8359,
-   "coverage": 0.8359,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3692,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.70747,
    "lon": -123.26008,
    "products": 400,
-   "site_cell": [
-    5,
-    5
-   ]
+   "site_cell": null
   },
   "wc146": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5173,
    "frame": 30713,
    "geometry": "judged",
@@ -1032,30 +885,23 @@
    "site_cell": null
   },
   "wc147": {
-   "block_col": 3328,
-   "block_row": 3072,
-   "centroid_cell": [
-    13,
-    2
-   ],
-   "centroid_cell_coverage": 0.4961,
-   "coverage": 0.4961,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8176,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.67497,
    "lon": -123.27871,
    "products": 400,
-   "site_cell": [
-    13,
-    2
-   ]
+   "site_cell": null
   },
   "wc148": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.2992,
    "frame": 30713,
    "geometry": "judged",
@@ -1067,8 +913,8 @@
   "wc151": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4198,
    "frame": 30714,
    "geometry": "judged",
@@ -1080,8 +926,8 @@
   "wc152": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5238,
    "frame": 30714,
    "geometry": "judged",
@@ -1091,330 +937,218 @@
    "site_cell": null
   },
   "wc153": {
-   "block_col": 3584,
-   "block_row": 3072,
-   "centroid_cell": [
-    11,
-    8
-   ],
-   "centroid_cell_coverage": 0.2344,
-   "coverage": 0.2344,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7485,
    "frame": 9160,
    "geometry": "judged",
    "lat": 42.32196,
    "lon": -123.78447,
    "products": 261,
-   "site_cell": [
-    11,
-    8
-   ]
+   "site_cell": null
   },
   "wc157": {
-   "block_col": 4096,
-   "block_row": 2304,
-   "centroid_cell": [
-    11,
-    5
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7459,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.88995,
    "lon": -122.99131,
    "products": 400,
-   "site_cell": [
-    11,
-    5
-   ]
+   "site_cell": null
   },
   "wc158": {
-   "block_col": 4096,
-   "block_row": 3072,
-   "centroid_cell": [
-    9,
-    13
-   ],
-   "centroid_cell_coverage": 0.1602,
-   "coverage": 0.1602,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6117,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.68897,
    "lon": -122.94857,
    "products": 400,
-   "site_cell": [
-    9,
-    13
-   ]
+   "site_cell": null
   },
   "wc161": {
-   "block_col": 512,
-   "block_row": 4096,
-   "centroid_cell": [
-    9,
-    12
-   ],
-   "centroid_cell_coverage": 0.8438,
-   "coverage": 0.8438,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6293,
    "frame": 38502,
    "geometry": "judged",
    "lat": 36.12581,
    "lon": -120.70694,
    "products": 419,
-   "site_cell": [
-    9,
-    12
-   ]
+   "site_cell": null
   },
   "wc164": {
-   "block_col": 3328,
-   "block_row": 4864,
-   "centroid_cell": [
-    14,
-    14
-   ],
-   "centroid_cell_coverage": 0.6406,
-   "coverage": 0.6406,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4484,
    "frame": 36542,
    "geometry": "judged",
    "lat": 36.46855,
    "lon": -120.54618,
    "products": 439,
-   "site_cell": [
-    14,
-    14
-   ]
+   "site_cell": null
   },
   "wc165": {
-   "block_col": 3840,
-   "block_row": 6144,
-   "centroid_cell": [
-    13,
-    8
-   ],
-   "centroid_cell_coverage": 0.3867,
-   "coverage": 0.3867,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6172,
    "frame": 36542,
    "geometry": "judged",
    "lat": 36.12513,
    "lon": -120.41892,
    "products": 439,
-   "site_cell": [
-    13,
-    8
-   ]
+   "site_cell": null
   },
   "wc168": {
-   "block_col": 4096,
-   "block_row": 4864,
-   "centroid_cell": [
-    8,
-    1
-   ],
-   "centroid_cell_coverage": 0.5781,
-   "coverage": 0.5781,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7175,
    "frame": 38503,
    "geometry": "judged",
    "lat": 34.62554,
    "lon": -119.85573,
    "products": 420,
-   "site_cell": [
-    8,
-    1
-   ]
+   "site_cell": null
   },
   "wc169": {
-   "block_col": 3840,
-   "block_row": 4608,
-   "centroid_cell": [
-    12,
-    4
-   ],
-   "centroid_cell_coverage": 0.2969,
-   "coverage": 0.2969,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4328,
    "frame": 38503,
    "geometry": "judged",
    "lat": 34.67603,
    "lon": -119.92582,
    "products": 420,
-   "site_cell": [
-    12,
-    4
-   ]
+   "site_cell": null
   },
   "wc201": {
-   "block_col": 1280,
-   "block_row": 4608,
-   "centroid_cell": [
-    11,
-    4
-   ],
-   "centroid_cell_coverage": 0.3164,
-   "coverage": 0.3164,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8387,
    "frame": 38500,
    "geometry": "judged",
    "lat": 38.63464,
    "lon": -119.93972,
    "products": 307,
-   "site_cell": [
-    11,
-    4
-   ]
+   "site_cell": null
   },
   "wc211": {
-   "block_col": 6144,
-   "block_row": 4864,
-   "centroid_cell": [
-    5,
-    14
-   ],
-   "centroid_cell_coverage": 0.3047,
-   "coverage": 0.3047,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5455,
    "frame": 16942,
    "geometry": "judged",
    "lat": 36.24742,
    "lon": -117.46365,
    "products": 392,
-   "site_cell": [
-    5,
-    14
-   ]
+   "site_cell": null
   },
   "wc217": {
-   "block_col": 768,
-   "block_row": 1792,
-   "centroid_cell": [
-    5,
-    13
-   ],
-   "centroid_cell_coverage": 0.4258,
-   "coverage": 0.7695,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7239,
    "frame": 18904,
    "geometry": "judged",
    "lat": 34.32753,
    "lon": -119.05754,
    "products": 414,
-   "site_cell": [
-    6,
-    13
-   ]
+   "site_cell": null
   },
   "wc218": {
-   "block_col": 6400,
-   "block_row": 2816,
-   "centroid_cell": [
-    9,
-    0
-   ],
-   "centroid_cell_coverage": 0.2266,
-   "coverage": 0.3164,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8769,
    "frame": 36540,
    "geometry": "judged",
    "lat": 34.33738,
    "lon": -118.99931,
    "products": 444,
-   "site_cell": [
-    8,
-    0
-   ]
+   "site_cell": null
   },
   "wc268": {
-   "block_col": 6656,
-   "block_row": 4096,
-   "centroid_cell": [
-    8,
-    2
-   ],
-   "centroid_cell_coverage": 0.9961,
-   "coverage": 0.9961,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4004,
    "frame": 9161,
    "geometry": "judged",
    "lat": 43.38334,
    "lon": -122.99363,
    "products": 227,
-   "site_cell": [
-    8,
-    2
-   ]
+   "site_cell": null
   },
   "wc271": {
-   "block_col": 2048,
-   "block_row": 1536,
-   "centroid_cell": [
-    4,
-    15
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5653,
    "frame": 30711,
    "geometry": "judged",
    "lat": 43.15774,
    "lon": -122.91938,
    "products": 144,
-   "site_cell": [
-    4,
-    15
-   ]
+   "site_cell": null
   },
   "wc272": {
-   "block_col": 3072,
-   "block_row": 2304,
-   "centroid_cell": [
-    15,
-    14
-   ],
-   "centroid_cell_coverage": 0.5156,
-   "coverage": 0.5156,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3527,
    "frame": 9160,
    "geometry": "judged",
    "lat": 42.51238,
    "lon": -123.93317,
    "products": 261,
-   "site_cell": [
-    15,
-    14
-   ]
+   "site_cell": null
   },
   "wc273": {
-   "block_col": 5888,
-   "block_row": 2816,
-   "centroid_cell": [
-    7,
-    11
-   ],
-   "centroid_cell_coverage": 0.3125,
-   "coverage": 0.3125,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.869,
    "frame": 30709,
    "geometry": "judged",
    "lat": 45.42316,
    "lon": -120.85985,
    "products": 171,
-   "site_cell": [
-    7,
-    11
-   ]
+   "site_cell": null
   },
   "wc276": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9137,
    "frame": 16948,
    "geometry": "judged",
@@ -1426,8 +1160,8 @@
   "wc277": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7749,
    "frame": 16948,
    "geometry": "judged",
@@ -1439,8 +1173,8 @@
   "wc280": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.798,
    "frame": 9164,
    "geometry": "judged",
@@ -1452,8 +1186,8 @@
   "wc281": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5778,
    "frame": 36548,
    "geometry": "judged",
@@ -1465,8 +1199,8 @@
   "wc290": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7579,
    "frame": 36549,
    "geometry": "judged",
@@ -1478,8 +1212,8 @@
   "wc291": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.55,
    "frame": 36549,
    "geometry": "judged",
@@ -1489,150 +1223,101 @@
    "site_cell": null
   },
   "wc292": {
-   "block_col": 4096,
-   "block_row": 3328,
-   "centroid_cell": [
-    11,
-    14
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7316,
    "frame": 30708,
    "geometry": "judged",
    "lat": 46.59584,
    "lon": -121.20021,
    "products": 152,
-   "site_cell": [
-    11,
-    14
-   ]
+   "site_cell": null
   },
   "wc297": {
-   "block_col": 4864,
-   "block_row": 5376,
-   "centroid_cell": [
-    1,
-    7
-   ],
-   "centroid_cell_coverage": 0.1914,
-   "coverage": 0.1914,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8024,
    "frame": 16950,
    "geometry": "judged",
    "lat": 46.7633,
    "lon": -120.45925,
    "products": 159,
-   "site_cell": [
-    1,
-    7
-   ]
+   "site_cell": null
   },
   "wc299": {
-   "block_col": 7424,
-   "block_row": 2048,
-   "centroid_cell": [
-    4,
-    0
-   ],
-   "centroid_cell_coverage": 0.2891,
-   "coverage": 0.2891,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8152,
    "frame": 16951,
    "geometry": "judged",
    "lat": 48.94099,
    "lon": -119.75342,
    "products": 133,
-   "site_cell": [
-    4,
-    0
-   ]
+   "site_cell": null
   },
   "wc301": {
-   "block_col": 3840,
-   "block_row": 4352,
-   "centroid_cell": [
-    13,
-    3
-   ],
-   "centroid_cell_coverage": 0.8047,
-   "coverage": 0.8047,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5099,
    "frame": 11108,
    "geometry": "judged",
    "lat": 46.56291,
    "lon": -119.29389,
    "products": 128,
-   "site_cell": [
-    13,
-    3
-   ]
+   "site_cell": null
   },
   "wc302": {
-   "block_col": 2304,
-   "block_row": 3328,
-   "centroid_cell": [
-    1,
-    1
-   ],
-   "centroid_cell_coverage": 0.8828,
-   "coverage": 0.8828,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6348,
    "frame": 11107,
    "geometry": "judged",
    "lat": 48.20163,
    "lon": -119.60368,
    "products": 98,
-   "site_cell": [
-    1,
-    1
-   ]
+   "site_cell": null
   },
   "wc303": {
-   "block_col": 2304,
-   "block_row": 3072,
-   "centroid_cell": [
-    9,
-    2
-   ],
-   "centroid_cell_coverage": 0.6055,
-   "coverage": 0.6055,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.81,
    "frame": 11107,
    "geometry": "judged",
    "lat": 48.23322,
    "lon": -119.60015,
    "products": 98,
-   "site_cell": [
-    9,
-    2
-   ]
+   "site_cell": null
   },
   "wc306": {
-   "block_col": 7424,
-   "block_row": 5376,
-   "centroid_cell": [
-    8,
-    7
-   ],
-   "centroid_cell_coverage": 0.9648,
-   "coverage": 0.9648,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": 0.2266,
    "frame": 16950,
    "geometry": "judged",
    "lat": 46.70589,
    "lon": -119.45756,
    "products": 159,
-   "site_cell": [
-    8,
-    7
-   ]
+   "site_cell": null
   },
   "wc307": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9381,
    "frame": 11109,
    "geometry": "judged",
@@ -1642,30 +1327,23 @@
    "site_cell": null
   },
   "wc312": {
-   "block_col": 4096,
-   "block_row": 5888,
-   "centroid_cell": [
-    13,
-    5
-   ],
-   "centroid_cell_coverage": 0.4453,
-   "coverage": 0.4453,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8579,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.55554,
    "lon": -123.60544,
    "products": 261,
-   "site_cell": [
-    13,
-    5
-   ]
+   "site_cell": null
   },
   "wc314": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7091,
    "frame": 28759,
    "geometry": "judged",
@@ -1675,70 +1353,49 @@
    "site_cell": null
   },
   "wc316": {
-   "block_col": 4352,
-   "block_row": 6656,
-   "centroid_cell": [
-    3,
-    7
-   ],
-   "centroid_cell_coverage": 0.5,
-   "coverage": 0.5,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.888,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.39151,
    "lon": -123.50307,
    "products": 261,
-   "site_cell": [
-    3,
-    7
-   ]
+   "site_cell": null
   },
   "wc318": {
-   "block_col": 4352,
-   "block_row": 6656,
-   "centroid_cell": [
-    6,
-    7
-   ],
-   "centroid_cell_coverage": 0.2695,
-   "coverage": 0.2695,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8978,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.38023,
    "lon": -123.50287,
    "products": 261,
-   "site_cell": [
-    6,
-    7
-   ]
+   "site_cell": null
   },
   "wc319": {
-   "block_col": 4352,
-   "block_row": 6656,
-   "centroid_cell": [
-    8,
-    6
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7535,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.36945,
    "lon": -123.50459,
    "products": 261,
-   "site_cell": [
-    8,
-    6
-   ]
+   "site_cell": null
   },
   "wc320": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7505,
    "frame": 28759,
    "geometry": "judged",
@@ -1750,8 +1407,8 @@
   "wc322": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6131,
    "frame": 28759,
    "geometry": "judged",
@@ -1763,8 +1420,8 @@
   "wc324": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8023,
    "frame": 28759,
    "geometry": "judged",
@@ -1776,8 +1433,8 @@
   "wc325": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7358,
    "frame": 28759,
    "geometry": "judged",
@@ -1789,8 +1446,8 @@
   "wc326": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9282,
    "frame": 28759,
    "geometry": "judged",
@@ -1800,50 +1457,36 @@
    "site_cell": null
   },
   "wc327": {
-   "block_col": 3840,
-   "block_row": 6912,
-   "centroid_cell": [
-    5,
-    1
-   ],
-   "centroid_cell_coverage": 0.5625,
-   "coverage": 0.5625,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8167,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.31112,
    "lon": -123.71574,
    "products": 261,
-   "site_cell": [
-    5,
-    1
-   ]
+   "site_cell": null
   },
   "wc328": {
-   "block_col": 3072,
-   "block_row": 2304,
-   "centroid_cell": [
-    10,
-    3
-   ],
-   "centroid_cell_coverage": 0.6172,
-   "coverage": 0.6172,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8541,
    "frame": 9159,
    "geometry": "judged",
    "lat": 41.21619,
    "lon": -123.6754,
    "products": 240,
-   "site_cell": [
-    10,
-    3
-   ]
+   "site_cell": null
   },
   "wc332": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5421,
    "frame": 28759,
    "geometry": "judged",
@@ -1855,8 +1498,8 @@
   "wc334": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7162,
    "frame": 28759,
    "geometry": "judged",
@@ -1868,8 +1511,8 @@
   "wc335": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.772,
    "frame": 28759,
    "geometry": "judged",
@@ -1881,8 +1524,8 @@
   "wc340": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8073,
    "frame": 28759,
    "geometry": "judged",
@@ -1894,8 +1537,8 @@
   "wc341": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6615,
    "frame": 28759,
    "geometry": "judged",
@@ -1907,8 +1550,8 @@
   "wc346": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4977,
    "frame": 28759,
    "geometry": "judged",
@@ -1918,30 +1561,23 @@
    "site_cell": null
   },
   "wc349": {
-   "block_col": 3584,
-   "block_row": 4864,
-   "centroid_cell": [
-    4,
-    4
-   ],
-   "centroid_cell_coverage": 0.8242,
-   "coverage": 0.8242,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8052,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.55065,
    "lon": -123.47905,
    "products": 240,
-   "site_cell": [
-    4,
-    4
-   ]
+   "site_cell": null
   },
   "wc350": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7265,
    "frame": 28758,
    "geometry": "judged",
@@ -1953,8 +1589,8 @@
   "wc352": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3469,
    "frame": 30713,
    "geometry": "judged",
@@ -1964,30 +1600,23 @@
    "site_cell": null
   },
   "wc353": {
-   "block_col": 3584,
-   "block_row": 5632,
-   "centroid_cell": [
-    4,
-    2
-   ],
-   "centroid_cell_coverage": 0.8203,
-   "coverage": 0.9688,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7811,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.33956,
    "lon": -123.49162,
    "products": 240,
-   "site_cell": [
-    5,
-    3
-   ]
+   "site_cell": null
   },
   "wc355": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7748,
    "frame": 28758,
    "geometry": "judged",
@@ -1997,30 +1626,23 @@
    "site_cell": null
   },
   "wc358": {
-   "block_col": 3328,
-   "block_row": 5888,
-   "centroid_cell": [
-    10,
-    5
-   ],
-   "centroid_cell_coverage": 0.7891,
-   "coverage": 0.7891,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.2322,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.24653,
    "lon": -123.56685,
    "products": 240,
-   "site_cell": [
-    10,
-    5
-   ]
+   "site_cell": null
   },
   "wc361": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3658,
    "frame": 30713,
    "geometry": "judged",
@@ -2030,30 +1652,23 @@
    "site_cell": null
   },
   "wc364": {
-   "block_col": 3328,
-   "block_row": 6144,
-   "centroid_cell": [
-    8,
-    10
-   ],
-   "centroid_cell_coverage": 0.8984,
-   "coverage": 0.8984,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3581,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.18392,
    "lon": -123.53663,
    "products": 240,
-   "site_cell": [
-    8,
-    10
-   ]
+   "site_cell": null
   },
   "wc370": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7657,
    "frame": 28758,
    "geometry": "judged",
@@ -2065,8 +1680,8 @@
   "wc373": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5855,
    "frame": 28758,
    "geometry": "judged",
@@ -2076,170 +1691,114 @@
    "site_cell": null
   },
   "wc376": {
-   "block_col": 3072,
-   "block_row": 1792,
-   "centroid_cell": [
-    5,
-    14
-   ],
-   "centroid_cell_coverage": 0.7773,
-   "coverage": 0.7969,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9296,
    "frame": 9158,
    "geometry": "judged",
    "lat": 40.05162,
    "lon": -123.30033,
    "products": 400,
-   "site_cell": [
-    6,
-    14
-   ]
+   "site_cell": null
   },
   "wc377": {
-   "block_col": 3072,
-   "block_row": 2048,
-   "centroid_cell": [
-    0,
-    12
-   ],
-   "centroid_cell_coverage": 0.7852,
-   "coverage": 0.7852,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.1631,
    "frame": 9158,
    "geometry": "poor (reported, not judged)",
    "lat": 40.00668,
    "lon": -123.31067,
    "products": 400,
-   "site_cell": [
-    0,
-    12
-   ]
+   "site_cell": null
   },
   "wc378": {
-   "block_col": 3840,
-   "block_row": 1792,
-   "centroid_cell": [
-    3,
-    5
-   ],
-   "centroid_cell_coverage": 0.4219,
-   "coverage": 0.4219,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.68,
    "frame": 9158,
    "geometry": "judged",
    "lat": 40.06481,
    "lon": -123.07864,
    "products": 400,
-   "site_cell": [
-    3,
-    5
-   ]
+   "site_cell": null
   },
   "wc381": {
-   "block_col": 3840,
-   "block_row": 1792,
-   "centroid_cell": [
-    4,
-    3
-   ],
-   "centroid_cell_coverage": 0.3047,
-   "coverage": 0.3047,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7538,
    "frame": 9158,
    "geometry": "judged",
    "lat": 40.05748,
    "lon": -123.09007,
    "products": 400,
-   "site_cell": [
-    4,
-    3
-   ]
+   "site_cell": null
   },
   "wc382": {
-   "block_col": 3584,
-   "block_row": 1792,
-   "centroid_cell": [
-    10,
-    15
-   ],
-   "centroid_cell_coverage": 0.5117,
-   "coverage": 0.5117,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7485,
    "frame": 9158,
    "geometry": "judged",
    "lat": 40.03456,
    "lon": -123.11489,
    "products": 400,
-   "site_cell": [
-    10,
-    15
-   ]
+   "site_cell": null
   },
   "wc383": {
-   "block_col": 3584,
-   "block_row": 1792,
-   "centroid_cell": [
-    15,
-    14
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7203,
    "frame": 9158,
    "geometry": "judged",
    "lat": 40.01099,
    "lon": -123.12241,
    "products": 400,
-   "site_cell": [
-    15,
-    14
-   ]
+   "site_cell": null
   },
   "wc386": {
-   "block_col": 4352,
-   "block_row": 2048,
-   "centroid_cell": [
-    8,
-    9
-   ],
-   "centroid_cell_coverage": 0.8711,
-   "coverage": 0.8711,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8555,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.97296,
    "lon": -122.87715,
    "products": 400,
-   "site_cell": [
-    8,
-    9
-   ]
+   "site_cell": null
   },
   "wc387": {
-   "block_col": 4608,
-   "block_row": 2048,
-   "centroid_cell": [
-    9,
-    5
-   ],
-   "centroid_cell_coverage": 0.4727,
-   "coverage": 0.4727,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6802,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.96634,
    "lon": -122.81122,
    "products": 400,
-   "site_cell": [
-    9,
-    5
-   ]
+   "site_cell": null
   },
   "wc388": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6784,
    "frame": 30713,
    "geometry": "judged",
@@ -2251,8 +1810,8 @@
   "wc389": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7371,
    "frame": 28758,
    "geometry": "judged",
@@ -2262,110 +1821,75 @@
    "site_cell": null
   },
   "wc401": {
-   "block_col": 4096,
-   "block_row": 2816,
-   "centroid_cell": [
-    13,
-    11
-   ],
-   "centroid_cell_coverage": 0.457,
-   "coverage": 0.457,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8887,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.74407,
    "lon": -122.95847,
    "products": 400,
-   "site_cell": [
-    13,
-    11
-   ]
+   "site_cell": null
   },
   "wc402": {
-   "block_col": 4352,
-   "block_row": 3072,
-   "centroid_cell": [
-    4,
-    0
-   ],
-   "centroid_cell_coverage": 0.2578,
-   "coverage": 0.2578,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9123,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.71128,
    "lon": -122.93183,
    "products": 400,
-   "site_cell": [
-    4,
-    0
-   ]
+   "site_cell": null
   },
   "wc403": {
-   "block_col": 4352,
-   "block_row": 3072,
-   "centroid_cell": [
-    8,
-    1
-   ],
-   "centroid_cell_coverage": 0.4688,
-   "coverage": 0.4688,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.729,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.69312,
    "lon": -122.9229,
    "products": 400,
-   "site_cell": [
-    8,
-    1
-   ]
+   "site_cell": null
   },
   "wc404": {
-   "block_col": 4352,
-   "block_row": 3072,
-   "centroid_cell": [
-    10,
-    2
-   ],
-   "centroid_cell_coverage": 0.5625,
-   "coverage": 0.5625,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7209,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.68584,
    "lon": -122.92003,
    "products": 400,
-   "site_cell": [
-    10,
-    2
-   ]
+   "site_cell": null
   },
   "wc406": {
-   "block_col": 3840,
-   "block_row": 3584,
-   "centroid_cell": [
-    3,
-    4
-   ],
-   "centroid_cell_coverage": 0.8242,
-   "coverage": 0.8477,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7625,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.57707,
    "lon": -123.08854,
    "products": 400,
-   "site_cell": [
-    3,
-    3
-   ]
+   "site_cell": null
   },
   "wc408": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7766,
    "frame": 28758,
    "geometry": "judged",
@@ -2377,8 +1901,8 @@
   "wc411": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6787,
    "frame": 3326,
    "geometry": "judged",
@@ -2390,8 +1914,8 @@
   "wc412": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4014,
    "frame": 3326,
    "geometry": "judged",
@@ -2401,170 +1925,114 @@
    "site_cell": null
   },
   "wc414": {
-   "block_col": 4096,
-   "block_row": 4864,
-   "centroid_cell": [
-    8,
-    14
-   ],
-   "centroid_cell_coverage": 0.6328,
-   "coverage": 0.6328,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4244,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.85553,
    "lon": -123.55836,
    "products": 261,
-   "site_cell": [
-    8,
-    14
-   ]
+   "site_cell": null
   },
   "wc418": {
-   "block_col": 5632,
-   "block_row": 5888,
-   "centroid_cell": [
-    4,
-    8
-   ],
-   "centroid_cell_coverage": 0.4961,
-   "coverage": 0.4961,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8293,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.59585,
    "lon": -123.03661,
    "products": 261,
-   "site_cell": [
-    4,
-    8
-   ]
+   "site_cell": null
   },
   "wc419": {
-   "block_col": 6912,
-   "block_row": 2304,
-   "centroid_cell": [
-    13,
-    3
-   ],
-   "centroid_cell_coverage": 0.3945,
-   "coverage": 0.3945,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7384,
    "frame": 9159,
    "geometry": "judged",
    "lat": 41.20284,
    "lon": -122.30135,
    "products": 240,
-   "site_cell": [
-    13,
-    3
-   ]
+   "site_cell": null
   },
   "wc420": {
-   "block_col": 6144,
-   "block_row": 2560,
-   "centroid_cell": [
-    7,
-    12
-   ],
-   "centroid_cell_coverage": 0.125,
-   "coverage": 0.125,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7747,
    "frame": 9159,
    "geometry": "judged",
    "lat": 41.15819,
    "lon": -122.52241,
    "products": 240,
-   "site_cell": [
-    7,
-    12
-   ]
+   "site_cell": null
   },
   "wc421": {
-   "block_col": 5632,
-   "block_row": 3072,
-   "centroid_cell": [
-    12,
-    5
-   ],
-   "centroid_cell_coverage": 0.4766,
-   "coverage": 0.4766,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7623,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.99928,
    "lon": -122.75074,
    "products": 240,
-   "site_cell": [
-    12,
-    5
-   ]
+   "site_cell": null
   },
   "wc422": {
-   "block_col": 5632,
-   "block_row": 4864,
-   "centroid_cell": [
-    13,
-    0
-   ],
-   "centroid_cell_coverage": 0.4336,
-   "coverage": 0.4336,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8081,
    "frame": 9159,
    "geometry": "judged",
    "lat": 40.5109,
    "lon": -122.78106,
    "products": 240,
-   "site_cell": [
-    13,
-    0
-   ]
+   "site_cell": null
   },
   "wc424": {
-   "block_col": 4608,
-   "block_row": 2304,
-   "centroid_cell": [
-    14,
-    6
-   ],
-   "centroid_cell_coverage": 0.543,
-   "coverage": 0.543,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3106,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.87498,
    "lon": -122.80802,
    "products": 400,
-   "site_cell": [
-    14,
-    6
-   ]
+   "site_cell": null
   },
   "wc427": {
-   "block_col": 4864,
-   "block_row": 4352,
-   "centroid_cell": [
-    14,
-    1
-   ],
-   "centroid_cell_coverage": 0.1211,
-   "coverage": 0.1211,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5036,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.32357,
    "lon": -122.74371,
    "products": 400,
-   "site_cell": [
-    14,
-    1
-   ]
+   "site_cell": null
   },
   "wc428": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7836,
    "frame": 28759,
    "geometry": "judged",
@@ -2576,8 +2044,8 @@
   "wc429": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6276,
    "frame": 28759,
    "geometry": "judged",
@@ -2589,8 +2057,8 @@
   "wc430": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7865,
    "frame": 28759,
    "geometry": "judged",
@@ -2602,8 +2070,8 @@
   "wc433": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7789,
    "frame": 3327,
    "geometry": "judged",
@@ -2615,8 +2083,8 @@
   "wc435": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7772,
    "frame": 3327,
    "geometry": "judged",
@@ -2628,8 +2096,8 @@
   "wc437": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4165,
    "frame": 28758,
    "geometry": "judged",
@@ -2641,8 +2109,8 @@
   "wc439": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7755,
    "frame": 28758,
    "geometry": "judged",
@@ -2654,8 +2122,8 @@
   "wc440": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7204,
    "frame": 30713,
    "geometry": "judged",
@@ -2667,8 +2135,8 @@
   "wc441": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5152,
    "frame": 28758,
    "geometry": "judged",
@@ -2680,8 +2148,8 @@
   "wc446": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8052,
    "frame": 3327,
    "geometry": "judged",
@@ -2693,8 +2161,8 @@
   "wc447": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8488,
    "frame": 3327,
    "geometry": "judged",
@@ -2706,8 +2174,8 @@
   "wc449": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8996,
    "frame": 28758,
    "geometry": "judged",
@@ -2719,8 +2187,8 @@
   "wc450": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5962,
    "frame": 28758,
    "geometry": "judged",
@@ -2732,8 +2200,8 @@
   "wc452": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.728,
    "frame": 3326,
    "geometry": "judged",
@@ -2745,8 +2213,8 @@
   "wc453": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6226,
    "frame": 28759,
    "geometry": "judged",
@@ -2758,8 +2226,8 @@
   "wc455": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6502,
    "frame": 28758,
    "geometry": "judged",
@@ -2769,70 +2237,49 @@
    "site_cell": null
   },
   "wc457": {
-   "block_col": 2816,
-   "block_row": 3840,
-   "centroid_cell": [
-    3,
-    9
-   ],
-   "centroid_cell_coverage": 0.0586,
-   "coverage": 0.0586,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9211,
    "frame": 18904,
    "geometry": "judged",
    "lat": 33.79365,
    "lon": -118.40588,
    "products": 414,
-   "site_cell": [
-    3,
-    9
-   ]
+   "site_cell": null
   },
   "wc459": {
-   "block_col": 2048,
-   "block_row": 1024,
-   "centroid_cell": [
-    3,
-    0
-   ],
-   "centroid_cell_coverage": 0.5234,
-   "coverage": 0.5234,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.914,
    "frame": 18904,
    "geometry": "judged",
    "lat": 34.54994,
    "lon": -118.7146,
    "products": 414,
-   "site_cell": [
-    3,
-    0
-   ]
+   "site_cell": null
   },
   "wc460": {
-   "block_col": 7680,
-   "block_row": 1792,
-   "centroid_cell": [
-    3,
-    11
-   ],
-   "centroid_cell_coverage": 0.0703,
-   "coverage": 0.0703,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9626,
    "frame": 36540,
    "geometry": "judged",
    "lat": 34.64547,
    "lon": -118.52667,
    "products": 444,
-   "site_cell": [
-    3,
-    11
-   ]
+   "site_cell": null
   },
   "wc464": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7398,
    "frame": 9155,
    "geometry": "judged",
@@ -2842,90 +2289,62 @@
    "site_cell": null
   },
   "wc467": {
-   "block_col": 1024,
-   "block_row": 4608,
-   "centroid_cell": [
-    2,
-    5
-   ],
-   "centroid_cell_coverage": 0.8789,
-   "coverage": 0.8789,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.526,
    "frame": 38502,
    "geometry": "judged",
    "lat": 36.02029,
    "lon": -120.57084,
    "products": 419,
-   "site_cell": [
-    2,
-    5
-   ]
+   "site_cell": null
   },
   "wc469": {
-   "block_col": 1024,
-   "block_row": 4608,
-   "centroid_cell": [
-    14,
-    12
-   ],
-   "centroid_cell_coverage": 0.4023,
-   "coverage": 0.4023,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7474,
    "frame": 38502,
    "geometry": "judged",
    "lat": 35.96829,
    "lon": -120.52893,
    "products": 419,
-   "site_cell": [
-    14,
-    12
-   ]
+   "site_cell": null
   },
   "wc471": {
-   "block_col": 1280,
-   "block_row": 4608,
-   "centroid_cell": [
-    11,
-    5
-   ],
-   "centroid_cell_coverage": 0.9961,
-   "coverage": 0.9961,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5865,
    "frame": 38502,
    "geometry": "judged",
    "lat": 35.9852,
    "lon": -120.48108,
    "products": 419,
-   "site_cell": [
-    11,
-    5
-   ]
+   "site_cell": null
   },
   "wc472": {
-   "block_col": 1536,
-   "block_row": 3840,
-   "centroid_cell": [
-    5,
-    13
-   ],
-   "centroid_cell_coverage": 0.582,
-   "coverage": 0.582,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8384,
    "frame": 38503,
    "geometry": "judged",
    "lat": 34.89396,
    "lon": -120.64011,
    "products": 420,
-   "site_cell": [
-    5,
-    13
-   ]
+   "site_cell": null
   },
   "wc473": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8886,
    "frame": 11116,
    "geometry": "judged",
@@ -2937,8 +2356,8 @@
   "wc474": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8386,
    "frame": 11116,
    "geometry": "judged",
@@ -2950,8 +2369,8 @@
   "wc475": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5722,
    "frame": 11116,
    "geometry": "judged",
@@ -2963,8 +2382,8 @@
   "wc477": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6207,
    "frame": 30713,
    "geometry": "judged",
@@ -2974,30 +2393,23 @@
    "site_cell": null
   },
   "wc478": {
-   "block_col": 4096,
-   "block_row": 4096,
-   "centroid_cell": [
-    4,
-    5
-   ],
-   "centroid_cell_coverage": 0.7539,
-   "coverage": 0.7539,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8598,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.43531,
    "lon": -122.9909,
    "products": 400,
-   "site_cell": [
-    4,
-    5
-   ]
+   "site_cell": null
   },
   "wc479": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7813,
    "frame": 28759,
    "geometry": "judged",
@@ -3009,8 +2421,8 @@
   "wc480": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7722,
    "frame": 3326,
    "geometry": "judged",
@@ -3022,8 +2434,8 @@
   "wc482": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8184,
    "frame": 28758,
    "geometry": "judged",
@@ -3033,50 +2445,36 @@
    "site_cell": null
   },
   "wc484": {
-   "block_col": 4608,
-   "block_row": 5376,
-   "centroid_cell": [
-    3,
-    6
-   ],
-   "centroid_cell_coverage": 0.332,
-   "coverage": 0.332,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.578,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.73787,
    "lon": -123.4162,
    "products": 261,
-   "site_cell": [
-    3,
-    6
-   ]
+   "site_cell": null
   },
   "wc485": {
-   "block_col": 3584,
-   "block_row": 6656,
-   "centroid_cell": [
-    5,
-    15
-   ],
-   "centroid_cell_coverage": 0.2383,
-   "coverage": 0.2383,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6766,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.3797,
    "lon": -123.73243,
    "products": 261,
-   "site_cell": [
-    5,
-    15
-   ]
+   "site_cell": null
   },
   "wc488": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3385,
    "frame": 28759,
    "geometry": "judged",
@@ -3088,8 +2486,8 @@
   "wc489": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8468,
    "frame": 28759,
    "geometry": "judged",
@@ -3101,8 +2499,8 @@
   "wc490": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7858,
    "frame": 30713,
    "geometry": "judged",
@@ -3114,8 +2512,8 @@
   "wc491": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6943,
    "frame": 28759,
    "geometry": "judged",
@@ -3127,8 +2525,8 @@
   "wc495": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3213,
    "frame": 30713,
    "geometry": "judged",
@@ -3140,8 +2538,8 @@
   "wc496": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4866,
    "frame": 30713,
    "geometry": "judged",
@@ -3153,8 +2551,8 @@
   "wc497": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7789,
    "frame": 30713,
    "geometry": "judged",
@@ -3166,8 +2564,8 @@
   "wc498": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5691,
    "frame": 30713,
    "geometry": "judged",
@@ -3177,30 +2575,23 @@
    "site_cell": null
   },
   "wc499": {
-   "block_col": 4352,
-   "block_row": 2816,
-   "centroid_cell": [
-    3,
-    10
-   ],
-   "centroid_cell_coverage": 0.6992,
-   "coverage": 0.6992,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5892,
    "frame": 9158,
    "geometry": "judged",
    "lat": 39.7868,
    "lon": -122.87488,
    "products": 400,
-   "site_cell": [
-    3,
-    10
-   ]
+   "site_cell": null
   },
   "wc501": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5098,
    "frame": 30713,
    "geometry": "judged",
@@ -3212,8 +2603,8 @@
   "wc502": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.2086,
    "frame": 30714,
    "geometry": "judged",
@@ -3225,8 +2616,8 @@
   "wc505": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6454,
    "frame": 9163,
    "geometry": "judged",
@@ -3238,8 +2629,8 @@
   "wc506": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8234,
    "frame": 3323,
    "geometry": "judged",
@@ -3249,30 +2640,23 @@
    "site_cell": null
   },
   "wc508": {
-   "block_col": 7680,
-   "block_row": 1792,
-   "centroid_cell": [
-    1,
-    1
-   ],
-   "centroid_cell_coverage": 0.3047,
-   "coverage": 0.3047,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3909,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.91843,
    "lon": -124.42408,
    "products": 271,
-   "site_cell": [
-    1,
-    1
-   ]
+   "site_cell": null
   },
   "wc513": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7796,
    "frame": 3325,
    "geometry": "judged",
@@ -3284,8 +2668,8 @@
   "wc514": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5751,
    "frame": 3325,
    "geometry": "judged",
@@ -3297,8 +2681,8 @@
   "wc515": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.832,
    "frame": 3325,
    "geometry": "judged",
@@ -3310,8 +2694,8 @@
   "wc524": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7985,
    "frame": 3325,
    "geometry": "judged",
@@ -3321,30 +2705,23 @@
    "site_cell": null
   },
   "wc526": {
-   "block_col": 7936,
-   "block_row": 3584,
-   "centroid_cell": [
-    14,
-    2
-   ],
-   "centroid_cell_coverage": 0.5,
-   "coverage": 0.9883,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.2347,
    "frame": 28760,
    "geometry": "judged",
    "lat": 42.38191,
    "lon": -124.31313,
    "products": 271,
-   "site_cell": [
-    15,
-    1
-   ]
+   "site_cell": null
   },
   "wc528": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4775,
    "frame": 3325,
    "geometry": "judged",
@@ -3354,30 +2731,23 @@
    "site_cell": null
   },
   "wc530": {
-   "block_col": 2816,
-   "block_row": 768,
-   "centroid_cell": [
-    0,
-    3
-   ],
-   "centroid_cell_coverage": 0.5234,
-   "coverage": 0.6211,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7614,
    "frame": 30709,
    "geometry": "judged",
    "lat": 46.02255,
    "lon": -122.07951,
    "products": 171,
-   "site_cell": [
-    0,
-    2
-   ]
+   "site_cell": null
   },
   "wc531": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8527,
    "frame": 3325,
    "geometry": "judged",
@@ -3387,90 +2757,62 @@
    "site_cell": null
   },
   "wc532": {
-   "block_col": 5120,
-   "block_row": 4352,
-   "centroid_cell": [
-    2,
-    10
-   ],
-   "centroid_cell_coverage": 0.5234,
-   "coverage": 0.5742,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.718,
    "frame": 9160,
    "geometry": "judged",
    "lat": 42.01905,
    "lon": -123.20753,
    "products": 261,
-   "site_cell": [
-    2,
-    11
-   ]
+   "site_cell": null
   },
   "wc534": {
-   "block_col": 5376,
-   "block_row": 5376,
-   "centroid_cell": [
-    3,
-    6
-   ],
-   "centroid_cell_coverage": 0.4141,
-   "coverage": 0.4141,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9051,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.73775,
    "lon": -123.13767,
    "products": 261,
-   "site_cell": [
-    3,
-    6
-   ]
+   "site_cell": null
   },
   "wc535": {
-   "block_col": 5376,
-   "block_row": 5120,
-   "centroid_cell": [
-    15,
-    0
-   ],
-   "centroid_cell_coverage": 0.5625,
-   "coverage": 0.5625,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7068,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.75354,
    "lon": -123.17458,
    "products": 261,
-   "site_cell": [
-    15,
-    0
-   ]
+   "site_cell": null
   },
   "wc536": {
-   "block_col": 4864,
-   "block_row": 3584,
-   "centroid_cell": [
-    6,
-    1
-   ],
-   "centroid_cell_coverage": 1.0,
-   "coverage": 1.0,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8159,
    "frame": 9160,
    "geometry": "judged",
    "lat": 42.20966,
    "lon": -123.35651,
    "products": 261,
-   "site_cell": [
-    6,
-    1
-   ]
+   "site_cell": null
   },
   "wc540": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6957,
    "frame": 3325,
    "geometry": "judged",
@@ -3482,8 +2824,8 @@
   "wc541": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5104,
    "frame": 3325,
    "geometry": "judged",
@@ -3493,30 +2835,23 @@
    "site_cell": null
   },
   "wc544": {
-   "block_col": 4352,
-   "block_row": 4608,
-   "centroid_cell": [
-    7,
-    7
-   ],
-   "centroid_cell_coverage": 0.4766,
-   "coverage": 0.4766,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7979,
    "frame": 9160,
    "geometry": "judged",
    "lat": 41.92665,
    "lon": -123.50339,
    "products": 261,
-   "site_cell": [
-    7,
-    7
-   ]
+   "site_cell": null
   },
   "wc549": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7619,
    "frame": 3325,
    "geometry": "judged",
@@ -3528,8 +2863,8 @@
   "wc550": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8818,
    "frame": 3325,
    "geometry": "judged",
@@ -3541,8 +2876,8 @@
   "wc551": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8105,
    "frame": 3325,
    "geometry": "judged",
@@ -3554,8 +2889,8 @@
   "wc553": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8114,
    "frame": 3325,
    "geometry": "judged",
@@ -3567,8 +2902,8 @@
   "wc554": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.404,
    "frame": 3325,
    "geometry": "judged",
@@ -3580,8 +2915,8 @@
   "wc555": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8039,
    "frame": 3325,
    "geometry": "judged",
@@ -3593,8 +2928,8 @@
   "wc557": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5551,
    "frame": 3325,
    "geometry": "judged",
@@ -3606,8 +2941,8 @@
   "wc561": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4568,
    "frame": 30707,
    "geometry": "judged",
@@ -3619,8 +2954,8 @@
   "wc563": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6953,
    "frame": 30707,
    "geometry": "judged",
@@ -3632,8 +2967,8 @@
   "wc565": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4499,
    "frame": 30707,
    "geometry": "judged",
@@ -3645,8 +2980,8 @@
   "wc566": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4882,
    "frame": 30707,
    "geometry": "judged",
@@ -3656,30 +2991,23 @@
    "site_cell": null
   },
   "wc567": {
-   "block_col": 2816,
-   "block_row": 3328,
-   "centroid_cell": [
-    15,
-    10
-   ],
-   "centroid_cell_coverage": 0.5508,
-   "coverage": 0.5508,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6259,
    "frame": 16951,
    "geometry": "judged",
    "lat": 48.58413,
    "lon": -121.59045,
    "products": 133,
-   "site_cell": [
-    15,
-    10
-   ]
+   "site_cell": null
   },
   "wc568": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.626,
    "frame": 30707,
    "geometry": "judged",
@@ -3691,8 +3019,8 @@
   "wc571": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4043,
    "frame": 30707,
    "geometry": "judged",
@@ -3704,8 +3032,8 @@
   "wc573": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8061,
    "frame": 36551,
    "geometry": "judged",
@@ -3715,30 +3043,23 @@
    "site_cell": null
   },
   "wc574": {
-   "block_col": 2560,
-   "block_row": 5376,
-   "centroid_cell": [
-    2,
-    13
-   ],
-   "centroid_cell_coverage": 0.6094,
-   "coverage": 0.6133,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3728,
    "frame": 16951,
    "geometry": "judged",
    "lat": 48.08863,
    "lon": -121.68777,
    "products": 133,
-   "site_cell": [
-    3,
-    13
-   ]
+   "site_cell": null
   },
   "wc577": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.273,
    "frame": 36549,
    "geometry": "judged",
@@ -3750,8 +3071,8 @@
   "wc582": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6076,
    "frame": 36549,
    "geometry": "judged",
@@ -3761,30 +3082,23 @@
    "site_cell": null
   },
   "wc583": {
-   "block_col": 2304,
-   "block_row": 4608,
-   "centroid_cell": [
-    14,
-    9
-   ],
-   "centroid_cell_coverage": 0.7109,
-   "coverage": 0.7109,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5034,
    "frame": 30708,
    "geometry": "judged",
    "lat": 46.25029,
    "lon": -121.94118,
    "products": 152,
-   "site_cell": [
-    14,
-    9
-   ]
+   "site_cell": null
   },
   "wc586": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7599,
    "frame": 36549,
    "geometry": "judged",
@@ -3794,50 +3108,36 @@
    "site_cell": null
   },
   "wc592": {
-   "block_col": 3072,
-   "block_row": 768,
-   "centroid_cell": [
-    14,
-    0
-   ],
-   "centroid_cell_coverage": 0.9883,
-   "coverage": 0.9883,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3938,
    "frame": 30709,
    "geometry": "judged",
    "lat": 45.96182,
    "lon": -121.99802,
    "products": 171,
-   "site_cell": [
-    14,
-    0
-   ]
+   "site_cell": null
   },
   "wc593": {
-   "block_col": 3328,
-   "block_row": 768,
-   "centroid_cell": [
-    12,
-    0
-   ],
-   "centroid_cell_coverage": 0.7812,
-   "coverage": 0.9336,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8258,
    "frame": 30709,
    "geometry": "judged",
    "lat": 45.97129,
    "lon": -121.89689,
    "products": 171,
-   "site_cell": [
-    12,
-    1
-   ]
+   "site_cell": null
   },
   "wc594": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5823,
    "frame": 36549,
    "geometry": "judged",
@@ -3849,8 +3149,8 @@
   "wc595": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9886,
    "frame": 36549,
    "geometry": "judged",
@@ -3862,8 +3162,8 @@
   "wc601": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6891,
    "frame": 3321,
    "geometry": "judged",
@@ -3875,8 +3175,8 @@
   "wc607": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7359,
    "frame": 22921,
    "geometry": "judged",
@@ -3888,8 +3188,8 @@
   "wc608": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7378,
    "frame": 22921,
    "geometry": "judged",
@@ -3901,8 +3201,8 @@
   "wc609": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5806,
    "frame": 9164,
    "geometry": "judged",
@@ -3914,8 +3214,8 @@
   "wc613": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7684,
    "frame": 9164,
    "geometry": "judged",
@@ -3927,8 +3227,8 @@
   "wc615": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6284,
    "frame": 30707,
    "geometry": "judged",
@@ -3940,8 +3240,8 @@
   "wc620": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.749,
    "frame": 36549,
    "geometry": "judged",
@@ -3953,8 +3253,8 @@
   "wc621": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7147,
    "frame": 36549,
    "geometry": "judged",
@@ -3966,8 +3266,8 @@
   "wc624": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4737,
    "frame": 36549,
    "geometry": "judged",
@@ -3979,8 +3279,8 @@
   "wc626": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5575,
    "frame": 36549,
    "geometry": "judged",
@@ -3990,30 +3290,23 @@
    "site_cell": null
   },
   "wc627": {
-   "block_col": 4352,
-   "block_row": 2560,
-   "centroid_cell": [
-    13,
-    3
-   ],
-   "centroid_cell_coverage": 0.5234,
-   "coverage": 0.7812,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": 0.1617,
    "frame": 30708,
    "geometry": "poor (reported, not judged)",
    "lat": 46.79583,
    "lon": -121.16107,
    "products": 152,
-   "site_cell": [
-    13,
-    4
-   ]
+   "site_cell": null
   },
   "wc628": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6657,
    "frame": 36549,
    "geometry": "judged",
@@ -4025,8 +3318,8 @@
   "wc631": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9074,
    "frame": 36549,
    "geometry": "judged",
@@ -4038,8 +3331,8 @@
   "wc632": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9559,
    "frame": 36550,
    "geometry": "judged",
@@ -4049,30 +3342,23 @@
    "site_cell": null
   },
   "wc633": {
-   "block_col": 3072,
-   "block_row": 2048,
-   "centroid_cell": [
-    2,
-    0
-   ],
-   "centroid_cell_coverage": 0.6484,
-   "coverage": 0.6484,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9083,
    "frame": 30708,
    "geometry": "judged",
    "lat": 46.98821,
    "lon": -121.67918,
    "products": 152,
-   "site_cell": [
-    2,
-    0
-   ]
+   "site_cell": null
   },
   "wc634": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7713,
    "frame": 36549,
    "geometry": "judged",
@@ -4084,8 +3370,8 @@
   "wc637": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7582,
    "frame": 30706,
    "geometry": "judged",
@@ -4097,8 +3383,8 @@
   "wc640": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7222,
    "frame": 36551,
    "geometry": "judged",
@@ -4110,8 +3396,8 @@
   "wc643": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7668,
    "frame": 30707,
    "geometry": "judged",
@@ -4123,8 +3409,8 @@
   "wc644": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5081,
    "frame": 36551,
    "geometry": "judged",
@@ -4136,8 +3422,8 @@
   "wc646": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9698,
    "frame": 36551,
    "geometry": "judged",
@@ -4147,30 +3433,23 @@
    "site_cell": null
   },
   "wc647": {
-   "block_col": 4352,
-   "block_row": 2816,
-   "centroid_cell": [
-    13,
-    11
-   ],
-   "centroid_cell_coverage": 0.3594,
-   "coverage": 0.3594,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8912,
    "frame": 16951,
    "geometry": "judged",
    "lat": 48.72206,
    "lon": -120.95459,
    "products": 133,
-   "site_cell": [
-    13,
-    11
-   ]
+   "site_cell": null
   },
   "wc648": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5848,
    "frame": 30707,
    "geometry": "judged",
@@ -4180,190 +3459,127 @@
    "site_cell": null
   },
   "wc650": {
-   "block_col": 4096,
-   "block_row": 3328,
-   "centroid_cell": [
-    9,
-    5
-   ],
-   "centroid_cell_coverage": 0.418,
-   "coverage": 0.5039,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5964,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.28509,
    "lon": -120.75033,
    "products": 159,
-   "site_cell": [
-    9,
-    6
-   ]
+   "site_cell": null
   },
   "wc653": {
-   "block_col": 4096,
-   "block_row": 3328,
-   "centroid_cell": [
-    1,
-    6
-   ],
-   "centroid_cell_coverage": 0.2617,
-   "coverage": 0.2617,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7109,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.3206,
    "lon": -120.74295,
    "products": 159,
-   "site_cell": [
-    1,
-    6
-   ]
+   "site_cell": null
   },
   "wc654": {
-   "block_col": 4864,
-   "block_row": 3328,
-   "centroid_cell": [
-    5,
-    5
-   ],
-   "centroid_cell_coverage": 0.3516,
-   "coverage": 0.3516,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3676,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.2953,
    "lon": -120.44617,
    "products": 159,
-   "site_cell": [
-    5,
-    5
-   ]
+   "site_cell": null
   },
   "wc655": {
-   "block_col": 3840,
-   "block_row": 3328,
-   "centroid_cell": [
-    2,
-    0
-   ],
-   "centroid_cell_coverage": 0.4102,
-   "coverage": 0.5234,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3546,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.32006,
    "lon": -120.88122,
    "products": 159,
-   "site_cell": [
-    1,
-    0
-   ]
+   "site_cell": null
   },
   "wc656": {
-   "block_col": 3840,
-   "block_row": 3072,
-   "centroid_cell": [
-    14,
-    1
-   ],
-   "centroid_cell_coverage": 0.7539,
-   "coverage": 0.7539,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5602,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.33409,
    "lon": -120.87803,
    "products": 159,
-   "site_cell": [
-    14,
-    1
-   ]
+   "site_cell": null
   },
   "wc657": {
-   "block_col": 3840,
-   "block_row": 3072,
-   "centroid_cell": [
-    13,
-    0
-   ],
-   "centroid_cell_coverage": 0.4297,
-   "coverage": 0.4297,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4906,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.34219,
    "lon": -120.88233,
    "products": 159,
-   "site_cell": [
-    13,
-    0
-   ]
+   "site_cell": null
   },
   "wc661": {
-   "block_col": 4608,
-   "block_row": 2560,
-   "centroid_cell": [
-    12,
-    4
-   ],
-   "centroid_cell_coverage": 0.4297,
-   "coverage": 0.4297,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5827,
    "frame": 30708,
    "geometry": "judged",
    "lat": 46.79861,
    "lon": -121.05326,
    "products": 152,
-   "site_cell": [
-    12,
-    4
-   ]
+   "site_cell": null
   },
   "wc663": {
-   "block_col": 4096,
-   "block_row": 5376,
-   "centroid_cell": [
-    0,
-    13
-   ],
-   "centroid_cell_coverage": 0.2344,
-   "coverage": 0.2344,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8809,
    "frame": 16950,
    "geometry": "judged",
    "lat": 46.771,
    "lon": -120.72237,
    "products": 159,
-   "site_cell": [
-    0,
-    13
-   ]
+   "site_cell": null
   },
   "wc666": {
-   "block_col": 4864,
-   "block_row": 5376,
-   "centroid_cell": [
-    4,
-    6
-   ],
-   "centroid_cell_coverage": 0.0664,
-   "coverage": 0.0664,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6436,
    "frame": 16950,
    "geometry": "judged",
    "lat": 46.74871,
    "lon": -120.46334,
    "products": 159,
-   "site_cell": [
-    4,
-    6
-   ]
+   "site_cell": null
   },
   "wc669": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5432,
    "frame": 36549,
    "geometry": "judged",
@@ -4375,8 +3591,8 @@
   "wc672": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6786,
    "frame": 36551,
    "geometry": "judged",
@@ -4388,8 +3604,8 @@
   "wc673": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9252,
    "frame": 36550,
    "geometry": "judged",
@@ -4399,30 +3615,23 @@
    "site_cell": null
   },
   "wc675": {
-   "block_col": 2816,
-   "block_row": 3072,
-   "centroid_cell": [
-    10,
-    0
-   ],
-   "centroid_cell_coverage": 0.3633,
-   "coverage": 0.3633,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.359,
    "frame": 16950,
    "geometry": "judged",
    "lat": 47.35947,
    "lon": -121.28745,
    "products": 159,
-   "site_cell": [
-    10,
-    0
-   ]
+   "site_cell": null
   },
   "wc677": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3803,
    "frame": 30707,
    "geometry": "judged",
@@ -4432,50 +3641,36 @@
    "site_cell": null
   },
   "wc680": {
-   "block_col": 3072,
-   "block_row": 2816,
-   "centroid_cell": [
-    12,
-    13
-   ],
-   "centroid_cell_coverage": 0.3555,
-   "coverage": 0.3555,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.8283,
    "frame": 30708,
    "geometry": "judged",
    "lat": 46.7376,
    "lon": -121.60283,
    "products": 152,
-   "site_cell": [
-    12,
-    13
-   ]
+   "site_cell": null
   },
   "wc683": {
-   "block_col": 4352,
-   "block_row": 1536,
-   "centroid_cell": [
-    10,
-    1
-   ],
-   "centroid_cell_coverage": 0.668,
-   "coverage": 0.668,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7447,
    "frame": 16951,
    "geometry": "judged",
    "lat": 49.08276,
    "lon": -121.00336,
    "products": 133,
-   "site_cell": [
-    10,
-    1
-   ]
+   "site_cell": null
   },
   "wc685": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5501,
    "frame": 36550,
    "geometry": "judged",
@@ -4487,8 +3682,8 @@
   "wc686": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.407,
    "frame": 9164,
    "geometry": "judged",
@@ -4500,8 +3695,8 @@
   "wc687": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9567,
    "frame": 22921,
    "geometry": "judged",
@@ -4513,8 +3708,8 @@
   "wc688": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3579,
    "frame": 36550,
    "geometry": "judged",
@@ -4526,8 +3721,8 @@
   "wc689": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4967,
    "frame": 22921,
    "geometry": "judged",
@@ -4539,8 +3734,8 @@
   "wc690": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.937,
    "frame": 9164,
    "geometry": "judged",
@@ -4552,8 +3747,8 @@
   "wc691": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.4511,
    "frame": 36550,
    "geometry": "judged",
@@ -4565,8 +3760,8 @@
   "wc694": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7329,
    "frame": 9164,
    "geometry": "judged",
@@ -4578,8 +3773,8 @@
   "wc695": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3482,
    "frame": 36549,
    "geometry": "judged",
@@ -4591,8 +3786,8 @@
   "wc696": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6614,
    "frame": 36549,
    "geometry": "judged",
@@ -4602,90 +3797,62 @@
    "site_cell": null
   },
   "wc698": {
-   "block_col": 6144,
-   "block_row": 1536,
-   "centroid_cell": [
-    5,
-    11
-   ],
-   "centroid_cell_coverage": 0.9883,
-   "coverage": 0.9883,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6046,
    "frame": 16951,
    "geometry": "judged",
    "lat": 49.08631,
    "lon": -120.19959,
    "products": 133,
-   "site_cell": [
-    5,
-    11
-   ]
+   "site_cell": null
   },
   "wc699": {
-   "block_col": 6656,
-   "block_row": 1024,
-   "centroid_cell": [
-    1,
-    12
-   ],
-   "centroid_cell_coverage": 0.1758,
-   "coverage": 0.1758,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7595,
    "frame": 16951,
    "geometry": "judged",
    "lat": 49.23819,
    "lon": -119.97354,
    "products": 133,
-   "site_cell": [
-    1,
-    12
-   ]
+   "site_cell": null
   },
   "wc702": {
-   "block_col": 6912,
-   "block_row": 4864,
-   "centroid_cell": [
-    15,
-    5
-   ],
-   "centroid_cell_coverage": 0.3477,
-   "coverage": 0.3477,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": 0.2262,
    "frame": 16951,
    "geometry": "judged",
    "lat": 48.14037,
    "lon": -119.97961,
    "products": 133,
-   "site_cell": [
-    15,
-    5
-   ]
+   "site_cell": null
   },
   "wc704": {
-   "block_col": 3584,
-   "block_row": 4096,
-   "centroid_cell": [
-    7,
-    0
-   ],
-   "centroid_cell_coverage": 0.6289,
-   "coverage": 0.9023,
+   "block_col": null,
+   "block_row": null,
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.5016,
    "frame": 11108,
    "geometry": "judged",
    "lat": 46.65726,
    "lon": -119.41588,
    "products": 128,
-   "site_cell": [
-    8,
-    1
-   ]
+   "site_cell": null
   },
   "wc706": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9588,
    "frame": 9164,
    "geometry": "judged",
@@ -4697,8 +3864,8 @@
   "wc707": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.9422,
    "frame": 9164,
    "geometry": "judged",
@@ -4710,8 +3877,8 @@
   "wc709": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.7853,
    "frame": 36551,
    "geometry": "judged",
@@ -4723,8 +3890,8 @@
   "wc710": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.902,
    "frame": 36551,
    "geometry": "judged",
@@ -4736,8 +3903,8 @@
   "wc712": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.6563,
    "frame": 36550,
    "geometry": "judged",
@@ -4749,8 +3916,8 @@
   "wc713": {
    "block_col": null,
    "block_row": null,
-   "coverage": 0.0,
-   "coverage_note": "no grid header or outside grid",
+   "coverage": null,
+   "coverage_note": "no grid header",
    "downslope_los": -0.3178,
    "frame": 36549,
    "geometry": "judged",

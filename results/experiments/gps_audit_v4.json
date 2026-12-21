@@ -13,37 +13,37 @@
   "p2-radar-gps-2017-2020": {
    "by_frame": {
     "16942": {
-     "fraction_within_bar": 0.931,
-     "median_abs_residual_mm_yr": 2.326,
-     "pairs": 29,
-     "rms_residual_mm_yr": 3.151,
-     "within_bar": 27
+     "fraction_within_bar": 0.9167,
+     "median_abs_residual_mm_yr": 2.372,
+     "pairs": 24,
+     "rms_residual_mm_yr": 3.326,
+     "within_bar": 22
     },
     "16943": {
-     "fraction_within_bar": 0.8814,
-     "median_abs_residual_mm_yr": 2.076,
-     "pairs": 194,
-     "rms_residual_mm_yr": 3.23,
-     "within_bar": 171
+     "fraction_within_bar": 0.8827,
+     "median_abs_residual_mm_yr": 2.209,
+     "pairs": 179,
+     "rms_residual_mm_yr": 3.262,
+     "within_bar": 158
     },
     "18902": {
-     "fraction_within_bar": 0.8571,
-     "median_abs_residual_mm_yr": 2.532,
-     "pairs": 35,
-     "rms_residual_mm_yr": 5.115,
-     "within_bar": 30
+     "fraction_within_bar": 0.8333,
+     "median_abs_residual_mm_yr": 2.354,
+     "pairs": 30,
+     "rms_residual_mm_yr": 5.372,
+     "within_bar": 25
     },
     "38501": {
-     "fraction_within_bar": 0.9143,
-     "median_abs_residual_mm_yr": 2.191,
-     "pairs": 175,
-     "rms_residual_mm_yr": 2.83,
-     "within_bar": 160
+     "fraction_within_bar": 0.9062,
+     "median_abs_residual_mm_yr": 2.196,
+     "pairs": 160,
+     "rms_residual_mm_yr": 2.892,
+     "within_bar": 145
     }
    },
    "candidates": [
     {
-     "pairs": 37,
+     "pairs": 35,
      "radar_minus_gps_mm_yr": 5.6,
      "sta": "KNOL"
     }
@@ -56,11 +56,11 @@
     "within_bar": 388
    },
    "with_bad_gps_days_dropped": {
-    "fraction_within_bar": 0.8961,
-    "median_abs_residual_mm_yr": 2.173,
-    "pairs": 433,
-    "rms_residual_mm_yr": 3.27,
-    "within_bar": 388
+    "fraction_within_bar": 0.8906,
+    "median_abs_residual_mm_yr": 2.209,
+    "pairs": 393,
+    "rms_residual_mm_yr": 3.336,
+    "within_bar": 350
    }
   },
   "p2-radar-gps-2022-2026": {
