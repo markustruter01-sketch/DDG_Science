@@ -168,13 +168,16 @@ def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_h
     return failed
 
 
-def part_b(out_dir: Path, reader, workers: int, budget_s: float) -> dict:
-    """Review R5: read exactly the frozen list in radar/slow/listing.json, nothing else. Failed reads count as left."""
+def part_b(out_dir: Path, reader, workers: int, budget_s: float, only_frames: list[int] | None = None) -> dict:
+    """Review R5: read exactly the frozen list in radar/slow/listing.json, nothing else. Failed reads count as left.
+    only_frames: one shard of the parallel read (workflow slow-read.yml). budget_s 0 reads nothing and just counts
+    what is left over every frame (the merge step uses that to write an honest progress.json)."""
     choice = json.loads((out_dir / OUT / "frames.json").read_text())
     listing = json.loads((out_dir / OUT / "listing.json").read_text())
     want: dict[int, list] = {}
     for name, c in choice["by_site"].items():
-        want.setdefault(int(c["frame"]), []).append((name, c["lon"], c["lat"]))
+        if only_frames is None or int(c["frame"]) in only_frames:
+            want.setdefault(int(c["frame"]), []).append((name, c["lon"], c["lat"]))
     base, tasks, store = out_dir / OUT, [], {}
     for f, pts in want.items():
         meta, arrs = store[f] = _load(base, f)
@@ -184,9 +187,12 @@ def part_b(out_dir: Path, reader, workers: int, budget_s: float) -> dict:
             if todo:
                 tasks.append((g, todo))
     tasks.sort(key=lambda t: (t[0]["frame"], t[0]["sec"]))
-    new, failures, done, nbytes = run_pool(tasks, reader, workers, budget_s)
+    new, failures, done, nbytes = run_pool(tasks, reader, workers, budget_s) if budget_s > 0 else ({}, [], 0, 0)
     merge(base, store, new)
     left = len(tasks) - done
+    if only_frames is not None:      # a shard: the merge step writes progress.json over all frames
+        return {"frames": sorted(want), "product_reads_this_run": done, "product_reads_left": left, "failed": len(failures),
+                "megabytes_fetched": round(nbytes / 1e6, 1), "failures_sample": failures[:3]}
     (base / "progress.json").write_text(json.dumps({"reads_left": left, "frames": len(store), "grid": 16, "cell_m": 480,
                                                      "units": "int16 tenths of a millimetre; -32768 = missing"}, indent=1, sort_keys=True) + "\n")
     if failures and not done:
@@ -204,10 +210,22 @@ def load(out_dir: Path, search=cmr.search, reader=read_tiles, static_reader=read
     sites = slow.sites(out_dir, "train")
     rep = {"source_id": "opera_disp_slow", "train_sites": len(sites)}
     if (reg_dir / f"{slow_sight.ID}.json").exists():       # review R5: once locked, frames.json and listing.json are frozen
-        rep.update(part_b(out_dir, reader, workers, budget_s - (time.time() - t0)))
+        # the movement reads run in parallel in the "Slow movers read" workflow; here we only count what is left
+        rep.update(part_b(out_dir, reader, workers, 0), movement_reads="by workflow slow-read.yml")
     else:
         frames = listing(sites, search)
         rep.update(frames_listed=len(frames), **part_a(out_dir, sites, frames, search, static_reader, workers))
         rep["movement_reads"] = f"not started: {slow_sight.ID} is not locked"
     rep["minutes"] = round((time.time() - t0) / 60, 1)
     return rep
+
+
+def shards(out_dir: Path, n: int = 20) -> list[list[int]]:
+    """Split the chosen frames into n groups of about equal product count (largest first, greedy)."""
+    listing = json.loads((out_dir / OUT / "listing.json").read_text())
+    groups = [[0, []] for _ in range(min(n, len(listing)))]
+    for f, gs in sorted(listing.items(), key=lambda kv: -len(kv[1])):
+        g = min(groups, key=lambda x: x[0])
+        g[0] += len(gs)
+        g[1].append(int(f))
+    return [sorted(g[1]) for g in groups if g[1]]

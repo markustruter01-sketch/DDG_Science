@@ -127,3 +127,14 @@ def test_frame_grids_saved_once_and_failures_reported(tmp_path):
     assert set(h) == {1} and len(bad) == 1 and bad[0].startswith("F2")
     h2, bad2 = L.frame_grids(tmp_path, [1], frames, reader)
     assert calls.count(1) == 1 and h2[1]["wkt"] == "W" and not bad2
+
+
+def test_shards_balance_products_and_cover_every_frame(tmp_path):
+    from watchtower.loaders import opera_disp_slow as L
+    (tmp_path / "radar" / "slow").mkdir(parents=True)
+    lst = {str(f): [{}] * n for f, n in zip(range(10), (400, 300, 300, 200, 100, 100, 50, 50, 10, 10))}
+    (tmp_path / "radar" / "slow" / "listing.json").write_text(json.dumps(lst))
+    sh = L.shards(tmp_path, 4)
+    assert sorted(sum(sh, [])) == list(range(10)) and len(sh) == 4
+    loads = [sum(len(lst[str(f)]) for f in g) for g in sh]
+    assert max(loads) - min(loads) <= 100

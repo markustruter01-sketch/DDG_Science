@@ -1,0 +1,112 @@
+# Parallel read for the registered check slow-sight-v1 (speed-up agreed with the owner, 22 Dec 2026).
+# The frozen product list (radar/slow/listing.json) is split into up to 20 shards that read at once on free public-repo
+# runners; one merge step then writes the files, counts what is left over every frame, runs the registered checks
+# (each runs once, only when its data is complete) and publishes. Reads nothing before slow-sight-v1 is locked.
+name: Slow movers read (parallel)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - id: p
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          from watchtower.loaders import opera_disp_slow as L
+          locked = (L.REG_DIR / "slow-sight-v1.json").exists() and (Path("data") / L.OUT / "listing.json").exists()
+          done = (Path("data") / "results" / "slow-sight-v1.json").exists()
+          print("shards=" + json.dumps(L.shards(Path("data")) if locked and not done else []))
+          PY
+
+  read:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        frames: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - name: Read this shard's frames
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+          FRAMES: ${{ toJSON(matrix.frames) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from watchtower.loaders import opera_disp_slow as L
+          from watchtower.loaders.opera_disp_tiles import read_tiles
+          fr = json.loads(os.environ["FRAMES"])
+          print(json.dumps(L.part_b(Path("data"), read_tiles, L.WORKERS, L.TIME_BUDGET_S, only_frames=fr), indent=1))
+          PY
+          mkdir -p shard && for f in $(python -c "import json,os;print(' '.join(map(str,json.loads(os.environ['FRAMES']))))"); do
+            cp data/radar/slow/F$f.csv.gz data/radar/slow/F$f.npz shard/ 2>/dev/null || true; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ strategy.job-index }}
+          path: shard/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  merge:
+    needs: [plan, read]
+    if: always() && needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: publish-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - uses: actions/download-artifact@v4
+        with: { path: shards, pattern: "shard-*", merge-multiple: true }
+      - name: Place shard files and count what is left
+        run: |
+          mkdir -p data/radar/slow && cp shards/* data/radar/slow/ 2>/dev/null || true
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from watchtower.loaders import opera_disp_slow as L
+          print(json.dumps(L.part_b(Path("data"), None, 1, 0), indent=1))
+          PY
+      - name: Registered checks (each runs once, when its data is complete)
+        run: watchtower accuracy data
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "slow-read $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data
