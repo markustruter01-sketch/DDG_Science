@@ -12,19 +12,8 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-21T01:09:56.796455+00:00",
+ "generated_at": "2026-12-21T11:10:39.868212+00:00",
  "loads": [
-  {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.9,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -48,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 2.3,
+   "minutes": 1.8,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -67,7 +56,7 @@
      "stations": 150
     }
    ],
-   "minutes": 0.4,
+   "minutes": 0.0,
    "ok": true,
    "source_id": "opera_disp_quake"
   },
@@ -100,7 +89,7 @@
   {
    "chosen_frames": 43,
    "frames_listed": 97,
-   "minutes": 2.3,
+   "minutes": 2.0,
    "movement_reads": "not started: slow-sight-v1 is not locked",
    "ok": true,
    "product_reads_planned": 10694,
@@ -110,6 +99,17 @@
    "static_failures_sample": [],
    "static_sites_read": 0,
    "train_sites": 302
+  },
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.9,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -223,6 +223,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50705346363",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50786763654",
  "schema": 1
 }
