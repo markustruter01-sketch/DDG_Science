@@ -57,6 +57,63 @@ def choose_frames(static: pd.DataFrame, products: dict[int, int]) -> dict:
             "geometry_counts": pd.Series([c["geometry"] for c in by_site.values()]).value_counts().to_dict() if by_site else {}}
 
 
+# ---------------------------------------------------------------- R1: how much of each 480 m cell the slide fills
+# Geometry only: the product's x/y pixel-centre coordinates and its CRS (no displacement layer is opened) and the outline.
+
+MIN_COVERAGE = 0.5          # judged only if the site cell is at least half slide (review R1, 21 Dec 2026)
+JUDGED_SEEN_BY = ("ALOS-2", "both")   # judged only if USGS saw it moving in 2015-2019 (review R2)
+
+
+def inside(px: np.ndarray, py: np.ndarray, ring: np.ndarray) -> np.ndarray:
+    """Even-odd point-in-polygon for many points against one ring (n x 2, any closure)."""
+    x0, y0 = ring[:, 0], ring[:, 1]
+    x1, y1 = np.roll(x0, -1), np.roll(y0, -1)
+    res = np.zeros(px.shape, bool)
+    for a, b, c, d in zip(x0, y0, x1, y1):
+        if b == d:
+            continue
+        cross = ((b > py) != (d > py))
+        xi = a + (py - b) * (c - a) / (d - b)
+        res ^= cross & (px < xi)
+    return res
+
+
+def cell_coverage(rings_lonlat: list, crs_wkt: str, x: np.ndarray, y: np.ndarray, r0: int, c0: int) -> np.ndarray:
+    """GRIDxGRID share of each cell's 30 m pixel centres that lie inside the outline (even-odd over its rings).
+    Cells (or parts) past the grid edge count only the pixels that exist; a cell with none is NaN."""
+    from pyproj import CRS, Transformer
+
+    from watchtower.radar.tiles import BLOCK, CELL, GRID
+    t = Transformer.from_crs("EPSG:4326", CRS.from_wkt(crs_wkt), always_xy=True)
+    rings = [np.column_stack(t.transform(np.asarray(r)[:, 0], np.asarray(r)[:, 1])) for r in rings_lonlat]
+    xs, ys = x[c0:c0 + BLOCK], y[r0:r0 + BLOCK]
+    gx, gy = np.meshgrid(xs, ys)
+    ins = np.zeros(gx.shape, bool)
+    for r in rings:
+        ins ^= inside(gx, gy, r)
+    out = np.full((GRID, GRID), np.nan)
+    for i in range(GRID):
+        for j in range(GRID):
+            blk = ins[i * CELL:(i + 1) * CELL, j * CELL:(j + 1) * CELL]
+            if blk.size:
+                out[i, j] = float(blk.mean())
+    return out
+
+
+def best_cell(cov: np.ndarray, ci: int, cj: int) -> tuple[int, int, float]:
+    """Cell with the highest coverage; tie: nearest the centroid's cell (then lowest i, j)."""
+    best = None
+    for i in range(cov.shape[0]):
+        for j in range(cov.shape[1]):
+            v = cov[i, j]
+            if not np.isfinite(v):
+                continue
+            key = (v, -math.hypot(i - ci, j - cj), -i, -j)
+            if best is None or key > best[0]:
+                best = (key, i, j, v)
+    return (best[1], best[2], round(float(best[3]), 4)) if best else (ci, cj, 0.0)
+
+
 # ---------------------------------------------------------------- the check (runs once, after lock and full read)
 
 import hashlib  # noqa: E402
@@ -80,9 +137,13 @@ INTERPRETATIONS = [
     "Cell centres are placed from the site's pixel using the block's 30 m pixel and NASA's north-up grid (checked on stored "
     "block corners: y falls 7,680 m per 256 rows); metres are turned into degrees with 111,320 m per degree, scaled by "
     "cos(latitude) east-west. Distance to an outline is to its bounding box.",
+    "The site cell is the registered one in frames.json (review R1); the block read must be the registered block or the run stops.",
     "Wet minus dry (reported, not judged): speed from Nov-Apr dates minus speed from May-Oct dates, each fitted with one "
     "offset per segment and per season, so no offset is carried across a season gap.",
-    "The sign test is exact and one-sided: P(at least k positive d_i out of n non-zero d_i) with p = 1/2.",
+    "Criterion 3 (review R4): one site per block, the lowest name, among judged usable sites with enough control cells; "
+    "p = P(X >= seen) for X ~ Binomial(sites, C of those sites), exact. If C is 0 and any site is seen, p is 0; criteria "
+    "S >= 0.5 and S - C >= 0.25 must still hold on the same sites.",
+    "A yearly speed whose sign is exactly 0 counts as not the expected sign.",
 ]
 
 
@@ -125,6 +186,7 @@ def series_stats(dates: np.ndarray, mm: np.ndarray, seg: np.ndarray, th: dict) -
         return {**out, "usable": False, "reason": why}
     v = _fit(t, y, s)
     se = float(np.std(yearly, ddof=1) / math.sqrt(len(yearly)))
+    out["yearly_mm_yr"] = [float(x) for x in yearly]
     month = (d.astype("datetime64[M]").astype(int) % 12) + 1
     wet = (month >= 11) | (month <= 4)
     season_year = np.where(month >= 11, years + 1, years)            # Nov-Dec belong to the next year's wet season
@@ -134,10 +196,53 @@ def series_stats(dates: np.ndarray, mm: np.ndarray, seg: np.ndarray, th: dict) -
 
 
 def seen(st: dict, sign: float, th: dict) -> bool:
+    """SEEN MOVING (review R3): expected sign, |v| >= min_speed, and the yearly speed has the expected sign in at least
+    min_year_sign_share of the years that have one."""
+    if not st.get("usable") or not np.isfinite(st.get("speed_mm_yr", math.nan)):
+        return False
+    v, yy = st["speed_mm_yr"], np.asarray(st.get("yearly_mm_yr", []), float)
+    if not len(yy):
+        return False
+    return bool(np.sign(v) == np.sign(sign) and abs(v) >= th["min_speed_mm_yr"]
+                and np.mean(np.sign(yy) == np.sign(sign)) >= th["min_year_sign_share"])
+
+
+def seen_3se(st: dict, sign: float, th: dict) -> bool:
+    """The draft's rule (|v| >= 5 and >= 3 SE), reported beside the registered one, not judged."""
     if not st.get("usable") or not np.isfinite(st.get("speed_mm_yr", math.nan)):
         return False
     v, se = st["speed_mm_yr"], st["se_mm_yr"]
     return bool(np.sign(v) == np.sign(sign) and abs(v) >= th["min_speed_mm_yr"] and abs(v) >= th["z"] * se)
+
+
+def seen_any_sign(st: dict, th: dict) -> bool:
+    """S3: moving either way (sign taken from v itself), reported, not judged."""
+    if not st.get("usable") or not np.isfinite(st.get("speed_mm_yr", math.nan)):
+        return False
+    return seen(st, np.sign(st["speed_mm_yr"]) or 1.0, th)
+
+
+def binom_upper_p(k: int, n: int, p: float) -> float:
+    """P(X >= k) for X ~ Binomial(n, p), exact."""
+    if n == 0 or k <= 0:
+        return 1.0
+    p = min(max(float(p), 0.0), 1.0)
+    return float(sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1)))
+
+
+def clean(o):
+    """S1: NaN and infinities become null, so browsers can read the result file."""
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return float(o) if np.isfinite(o) else None
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.bool_):
+        return bool(o)
+    return o
 
 
 def bbox_distance_m(lon: float, lat: float, box: tuple[float, float, float, float]) -> float:
@@ -153,12 +258,13 @@ def sign_test_p(d: np.ndarray) -> float:
     return float(sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n) if n else 1.0
 
 
-def site_series(meta: pd.DataFrame, grids: np.ndarray, th: dict) -> dict:
-    """For one site's rows (one frame): segment-chained series for every cell, each minus the block background."""
+def site_series(meta: pd.DataFrame, grids: np.ndarray, th: dict, site_cell: tuple[int, int] | None = None) -> dict:
+    """For one site's rows (one frame): segment-chained series for every cell, each minus the block background.
+    site_cell: the registered cell (review R1); default is the cell holding the centroid."""
     meta = meta.sort_values(["reference", "secondary"])
     idx = meta.index.to_numpy()
     r0 = meta.iloc[0]
-    si, sj = (int(r0.row) - int(r0.block_row)) // CELL, (int(r0.col) - int(r0.block_col)) // CELL
+    si, sj = site_cell if site_cell is not None else ((int(r0.row) - int(r0.block_row)) // CELL, (int(r0.col) - int(r0.block_col)) // CELL)
     ii, jj = np.indices((GRID, GRID))
     far = np.maximum(np.abs(ii - si), np.abs(jj - sj)) > th["background_excludes_within_cells"]
     g = grids[idx].astype(float)
@@ -204,7 +310,9 @@ def run(data_dir: Path, spec: dict) -> dict:
             ch = choice["by_site"].get(name)
             if ch is None or ch["frame"] != f:
                 continue
-            ss = site_series(g, grids, th)
+            if (int(g.iloc[0].block_row), int(g.iloc[0].block_col)) != (ch["block_row"], ch["block_col"]):
+                raise RuntimeError(f"{name}: block read differs from the registered block")
+            ss = site_series(g, grids, th, tuple(ch["site_cell"]))
             sign = ch["downslope_los"]
             st = series_stats(ss["dates"], *ss["cells"][ss["site_cell"]], th)
             ctl = []
@@ -214,35 +322,55 @@ def run(data_dir: Path, spec: dict) -> dict:
                     continue
                 cs = series_stats(ss["dates"], sv, sid, th)
                 if cs["usable"]:
-                    ctl.append((seen(cs, sign, th), cs["wet_minus_dry_mm_yr"]))
-            rows.append({"site": name, "frame": f, "downslope_los": sign,
-                         "geometry": "judged" if abs(sign) >= th["min_geometry_share"] else "poor",
+                    ctl.append((seen(cs, sign, th), cs["wet_minus_dry_mm_yr"], seen_3se(cs, sign, th), seen_any_sign(cs, th)))
+            judged = (abs(sign) >= th["min_geometry_share"] and ch["coverage"] >= th["min_coverage"]
+                      and info.loc[name, "seen_by"] in th["judged_seen_by"])
+            why = ("poor geometry" if abs(sign) < th["min_geometry_share"] else
+                   "slide fills under half the cell" if ch["coverage"] < th["min_coverage"] else
+                   "seen by ALOS only (2007-2011)" if info.loc[name, "seen_by"] not in th["judged_seen_by"] else "")
+            rows.append({"site": name, "frame": f, "downslope_los": sign, "coverage": ch["coverage"], "not_judged_because": why,
+                         "geometry": "judged" if judged else "reported",
                          "band": "good" if abs(sign) >= 0.5 else ("weak" if abs(sign) >= th["min_geometry_share"] else "poor"),
                          "seen_by": info.loc[name, "seen_by"], "area_m2": info.loc[name, "area_m2"],
                          "block": f"{f}:{ss['block_row']}:{ss['block_col']}", "usable": st["usable"], "reason": st.get("reason", ""),
                          "usable_dates": st["usable_dates"], "speed_mm_yr": st.get("speed_mm_yr"), "se_mm_yr": st.get("se_mm_yr"),
                          "wet_minus_dry_mm_yr": st.get("wet_minus_dry_mm_yr"), "seen": seen(st, sign, th),
+                         "seen_3se": seen_3se(st, sign, th), "seen_any_sign": seen_any_sign(st, th),
                          "controls_usable": len(ctl), "control_share": (float(np.mean([x[0] for x in ctl])) if ctl else None),
+                         "control_share_3se": (float(np.mean([x[2] for x in ctl])) if ctl else None),
+                         "control_share_any_sign": (float(np.mean([x[3] for x in ctl])) if ctl else None),
                          "control_wet_minus_dry_median": (float(np.nanmedian([x[1] for x in ctl])) if ctl else None)})
     for name in choice["by_site"]:
         if name not in {r["site"] for r in rows}:
-            rows.append({"site": name, "frame": choice["by_site"][name]["frame"], "usable": False,
-                         "reason": "no radar rows in range", "seen": False, "geometry": choice["by_site"][name]["geometry"].split()[0]})
+            c = choice["by_site"][name]
+            judged = (abs(c["downslope_los"]) >= th["min_geometry_share"] and c["coverage"] >= th["min_coverage"]
+                      and info.loc[name, "seen_by"] in th["judged_seen_by"])
+            rows.append({"site": name, "frame": c["frame"], "usable": False, "reason": "no radar rows in range", "seen": False,
+                         "seen_3se": False, "seen_any_sign": False, "coverage": c["coverage"],
+                         "geometry": "judged" if judged else "reported", "seen_by": info.loc[name, "seen_by"]})
     df = pd.DataFrame(rows)
     return summarise(df, th) | {"interpretations": INTERPRETATIONS, "sites": df.to_dict("records")}
 
 
 def summarise(df: pd.DataFrame, th: dict, rng_seed: int = 5) -> dict:
+    df = df.copy()
+    df["usable"] = df["usable"].astype(bool)
     judged = df[(df.geometry == "judged") & df.usable]
     S = float(judged.seen.mean()) if len(judged) else math.nan
     wc = judged[judged.controls_usable >= th["min_control_cells"]]
     C = float(wc.control_share.mean()) if len(wc) else math.nan
-    d = (wc.seen.astype(float) - wc.control_share.astype(float)).to_numpy()
-    p = sign_test_p(d)
+    one = wc.sort_values("site").groupby("block").head(1)          # review R4: one site per block
+    n1, k1 = len(one), int(one.seen.sum())
+    S1 = k1 / n1 if n1 else math.nan
+    C1 = float(one.control_share.mean()) if n1 else math.nan
+    p1 = binom_upper_p(k1, n1, C1) if n1 else 1.0
     if len(judged) < th["min_judged_usable_sites"] or len(wc) < th["min_sites_with_controls"]:
         verdict = "INSUFFICIENT"
     else:
-        verdict = "PASS" if (S >= th["pass_seen_share"] and S - C >= th["pass_margin"] and p < th["pass_p"]) else "FAIL"
+        c1 = S >= th["pass_seen_share"]
+        c2 = S - C >= th["pass_margin"]
+        c3 = S1 >= th["pass_seen_share"] and S1 - C1 >= th["pass_margin"] and p1 < th["pass_p"]
+        verdict = "PASS" if (c1 and c2 and c3) else "FAIL"
     rng = np.random.default_rng(rng_seed)
 
     def boot(x):
@@ -252,25 +380,29 @@ def summarise(df: pd.DataFrame, th: dict, rng_seed: int = 5) -> dict:
         b = [np.median(x[rng.integers(0, len(x), len(x))]) for _ in range(2000)]
         return [round(float(np.median(x)), 2), round(float(np.percentile(b, 2.5)), 2), round(float(np.percentile(b, 97.5)), 2)]
 
-    one = wc.sort_values("site").groupby("block").head(1)
     seen_sites = judged[judged.seen]
     terc = pd.qcut(judged.area_m2.astype(float), 3, labels=["small third", "middle third", "large third"]) if len(judged) >= 3 else None
+    rep = df[df.geometry != "judged"]
     return {
-        "verdict": verdict, "S_seen_share": S, "C_control_share": C, "S_minus_C": S - C if np.isfinite(S) and np.isfinite(C) else None,
-        "sign_test_p": p, "judged_usable_sites": int(len(judged)), "sites_with_controls": int(len(wc)),
-        "sites_total": int(len(df)), "blind_sites": int((~df.usable.astype(bool)).sum()),
-        "blind_reasons": df[~df.usable.astype(bool)].reason.value_counts().to_dict(),
+        "verdict": verdict, "S_seen_share": S, "C_control_share": C, "S_minus_C": (S - C) if np.isfinite(S) and np.isfinite(C) else None,
+        "one_site_per_block": {"sites": n1, "seen": k1, "S": S1, "C": C1, "binomial_p": p1},
+        "judged_usable_sites": int(len(judged)), "sites_with_controls": int(len(wc)),
+        "sites_total": int(len(df)), "judged_sites_total": int((df.geometry == "judged").sum()),
+        "blind_sites": int((~df.usable).sum()),
+        "blind_reasons": df[~df.usable].reason.value_counts().to_dict(),
         "reported": {
+            "not_judged_counts": rep.not_judged_because.value_counts().to_dict() if "not_judged_because" in rep else {},
+            "S_reported_sites_usable": float(rep[rep.usable].seen.mean()) if rep.usable.any() else None,
             "S_by_seen_by": judged.groupby("seen_by").seen.mean().round(3).to_dict() if len(judged) else {},
             "S_by_area_third": judged.groupby(terc, observed=True).seen.mean().round(3).to_dict() if terc is not None else {},
             "S_by_geometry_band": judged.groupby("band").seen.mean().round(3).to_dict() if len(judged) else {},
-            "poor_geometry_sites": df[df.geometry == "poor"][["site", "usable", "seen", "speed_mm_yr"]].to_dict("records"),
+            "draft_rule_3se": {"S": float(judged.seen_3se.mean()) if len(judged) else None,
+                               "C": float(wc.control_share_3se.mean()) if len(wc) else None},
+            "sign_ignored": {"S": float(judged.seen_any_sign.mean()) if len(judged) else None,
+                             "C": float(wc.control_share_any_sign.mean()) if len(wc) else None},
             "speed_at_seen_sites_mm_yr": boot(seen_sites.speed_mm_yr.abs()),
             "wet_minus_dry_at_seen_sites_mm_yr": boot(seen_sites.wet_minus_dry_mm_yr),
             "wet_minus_dry_at_their_controls_mm_yr": boot(seen_sites.control_wet_minus_dry_median),
-            "one_site_per_block": {"sites": int(len(one)), "S": float(one.seen.mean()) if len(one) else None,
-                                   "C": float(one.control_share.mean()) if len(one) else None,
-                                   "sign_test_p": sign_test_p((one.seen.astype(float) - one.control_share.astype(float)).to_numpy())},
         },
     }
 
@@ -294,11 +426,14 @@ def run_registered(data_dir: Path, reg_dir: Path = REG_DIR, code_commit: str | N
     wait = ready(data_dir)
     if wait:
         return [{"id": ID, "status": "waiting", "detail": wait}]
+    lh = hashlib.sha256((data_dir / reg["spec"]["thresholds"]["listing_file"]).read_bytes()).hexdigest()
+    if lh != reg["spec"]["thresholds"]["listing_sha256"]:
+        raise RuntimeError("radar/slow/listing.json changed after the registration was locked")
     r = run(data_dir, reg["spec"])
     doc = {"id": ID, "spec_hash": reg["spec_hash"], "locked_at": reg["locked_at"], "code_commit": code_commit,
            "pass_bar": reg["spec"]["pass_bar"], "variants_registered_for_idea": experiments.variant_count(reg_dir, IDEA),
            **{k: v for k, v in r.items() if k != "sites"}}
     res.parent.mkdir(parents=True, exist_ok=True)
-    res.write_text(json.dumps(doc, indent=1, sort_keys=True, default=lambda o: None if o is None else float(o)) + "\n")
-    pd.DataFrame(r["sites"]).to_csv(res.with_suffix(".sites.csv"), index=False)
+    res.write_text(json.dumps(clean(doc), indent=1, sort_keys=True, allow_nan=False) + "\n")
+    pd.DataFrame(r["sites"]).drop(columns=["yearly_mm_yr"], errors="ignore").to_csv(res.with_suffix(".sites.csv"), index=False)
     return [{"id": ID, "status": "result recorded", "verdict": r["verdict"]}]

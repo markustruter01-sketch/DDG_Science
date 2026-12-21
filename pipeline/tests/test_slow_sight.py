@@ -15,8 +15,9 @@ def _store(tmp_path, n_sites=3, speed=-30.0, seed=0):
     rows, grids, inv, by = [], [], [], {}
     for k in range(n_sites):
         name, lon, lat = f"wc{k}", -123.0 + k * 0.5, 41.0
-        by[name] = {"frame": 9, "lon": lon, "lat": lat, "downslope_los": -0.8, "geometry": "judged", "products": len(secs)}
-        inv.append({"name": name, "flag": 3, "seen_by": "both", "area_m2": 1e5 * (k + 1), "comments": "",
+        by[name] = {"frame": 9, "lon": lon, "lat": lat, "downslope_los": -0.8, "geometry": "judged", "products": len(secs),
+                    "coverage": 0.9, "site_cell": [8, 8], "block_row": 0, "block_col": 0}
+        inv.append({"name": name, "flag": 3, "seen_by": "both" if k else "ALOS-2", "area_m2": 1e5 * (k + 1), "comments": "",
                     "lat": lat, "lon": lon, "min_lat": lat - 0.001, "min_lon": lon - 0.001, "max_lat": lat + 0.001,
                     "max_lon": lon + 0.001, "rings": 1})
         for d in secs:
@@ -40,7 +41,7 @@ def _store(tmp_path, n_sites=3, speed=-30.0, seed=0):
 def test_moving_site_seen_quiet_controls_not(tmp_path):
     spec = _store(tmp_path)
     r = S.run(tmp_path, spec)
-    assert r["judged_usable_sites"] == 3 and r["S_seen_share"] == 1.0
+    assert r["judged_usable_sites"] == 3 and r["S_seen_share"] == 1.0 and r["one_site_per_block"]["sites"] == 1
     assert r["C_control_share"] < 0.05 and r["verdict"] == "INSUFFICIENT"        # 3 sites < 30: too few to judge
     site = next(x for x in r["sites"] if x["site"] == "wc0")
     assert abs(site["speed_mm_yr"] + 30) < 1.5 and site["controls_usable"] > 150
@@ -63,3 +64,50 @@ def test_usable_rule_and_sign_test():
     assert st["usable"] is False and "usable dates" in st["reason"]
     assert S.sign_test_p(np.array([1.0] * 10)) == 2 ** -10
     assert S.sign_test_p(np.array([1.0, -1.0, 0.0])) == 0.75
+
+
+def test_rule_changes_from_review():
+    th = json.load(open(S.REG_DIR.parent / "drafts" / "slow-sight-v1.json"))["thresholds"]
+    # R3: a slide that speeds up (Palos Verdes point 2 shape) is seen; the draft's 3 SE rule missed it
+    st = {"usable": True, "speed_mm_yr": -10.3, "se_mm_yr": 4.1, "yearly_mm_yr": [-4.3, -2.9, -11.7, -9.3, -11.3, -9.3, -33.3, -31.2]}
+    assert S.seen(st, -1, th) and not S.seen_3se(st, -1, th)
+    st2 = {**st, "yearly_mm_yr": [-4, 3, -11, 2, -11, 1, -33, 4]}               # right sign in 4 of 8 years: not seen
+    assert not S.seen(st2, -1, th) and not S.seen_any_sign(st2, th)
+    # R4: exact binomial
+    assert S.binom_upper_p(3, 3, 0.5) == 0.125 and S.binom_upper_p(0, 5, 0.1) == 1.0
+    # S1: NaN never reaches JSON
+    assert S.clean({"a": float("nan"), "b": [np.float64("inf"), 1.0]}) == {"a": None, "b": [None, 1.0]}
+
+
+def test_coverage_counts_pixels_inside_the_outline():
+    from pyproj import CRS
+    wkt = CRS.from_epsg(32610).to_wkt()
+    from pyproj import Transformer
+    t = Transformer.from_crs("EPSG:32610", "EPSG:4326", always_xy=True)
+    x = 500000 + 30.0 * np.arange(512)          # pixel centres, 30 m
+    y = 4500000 - 30.0 * np.arange(512)
+    # a square covering exactly cell (2, 3): rows 32..47, cols 48..63, edges half a pixel outside the centres
+    x0, x1, y0, y1 = x[48] - 15, x[63] + 15, y[47] - 15, y[32] + 15
+    ring = [list(t.transform(a, b)) for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0))]
+    cov = S.cell_coverage([ring], wkt, x, y, 0, 0)
+    assert abs(cov[2, 3] - 1.0) < 1e-9 and np.nansum(cov) - cov[2, 3] < 0.07
+    assert S.best_cell(cov, 0, 0)[:2] == (2, 3)
+
+
+def test_loader_freezes_files_after_lock(tmp_path):
+    from watchtower.loaders import opera_disp_slow as L
+    (tmp_path / "context").mkdir()
+    pd.DataFrame([{"name": "wc1", "flag": 3, "lat": 41.0, "lon": -123.0, "area_m2": 1, "seen_by": "both"}]).to_csv(
+        tmp_path / "context" / "usgs_slow_landslides.csv", index=False)
+    (tmp_path / "radar" / "slow").mkdir(parents=True)
+    (tmp_path / "radar" / "slow" / "frames.json").write_text(json.dumps({"by_site": {}}))
+    (tmp_path / "radar" / "slow" / "listing.json").write_text(json.dumps({}))
+    reg = tmp_path / "reg"
+    reg.mkdir()
+    (reg / "slow-sight-v1.json").write_text("{}")
+    before = (tmp_path / "radar" / "slow" / "frames.json").read_bytes()
+    boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("listing must not be searched after lock"))  # noqa: E731
+    import watchtower.loaders.opera_disp_slow as mod
+    mod.require_loadable = lambda sid: None
+    rep = L.load(tmp_path, search=boom, reg_dir=reg, workers=1)
+    assert rep["product_reads_left"] == 0 and (tmp_path / "radar" / "slow" / "frames.json").read_bytes() == before

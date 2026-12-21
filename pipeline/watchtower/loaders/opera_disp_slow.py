@@ -1,7 +1,9 @@
 """Radar at the slow-mover TRAINING sites (split slow-v1, watchtower.suites.slow) for the registered question slow-sight-v1.
 
 Part A, allowed before the question is locked (no movement values): NASA's DISP-S1-STATIC geometry at every
-(frame, site) pair, and the frame chosen per site by the rule in watchtower.accuracy.slow_sight.choose_frames.
+(frame, site) pair, the frame chosen per site by watchtower.accuracy.slow_sight.choose_frames, each cell's slide cover
+from one product's x/y coordinates and CRS (review R1), and the frozen product list radar/slow/listing.json (review R5).
+Once the registration exists, part A never runs again.
 Part B, only once experiments/registered/slow-sight-v1.json exists: cube v2 tiles at each site in its chosen frame,
 for every product whose secondary date lies in the registration's range. Held-out sites are never read here.
 
@@ -16,6 +18,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from watchtower.accuracy import slow_sight
@@ -42,7 +45,9 @@ def listing(sites: pd.DataFrame, search=cmr.search) -> dict[int, list[dict]]:
     return {f: sorted(d.values(), key=lambda g: (g["ref"], g["sec"])) for f, d in listed.items()}
 
 
-def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_reader, workers: int) -> dict:
+def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_reader, workers: int,
+           header_reader=None) -> dict:
+    header_reader = header_reader or read_header
     path = out_dir / OUT / "static.csv"
     have = pd.read_csv(path, dtype={"sta": str}) if path.exists() else pd.DataFrame(columns=STATIC_COLUMNS)
     done = set(zip(have.frame.astype(int), have.sta))
@@ -66,14 +71,71 @@ def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_read
     st.sort_values(["frame", "sta"])[STATIC_COLUMNS].to_csv(path, index=False)
     counts = {f: sum(1 for g in gs if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST) for f, gs in frames.items()}
     choice = slow_sight.choose_frames(st, counts)
+    cov_fail = add_coverage(out_dir, choice, frames, header_reader)
+    listing = {str(f): [{k: g[k] for k in ("name", "url", "frame", "ref", "sec", "version", "gen")}
+                        for g in frames[int(f)] if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST]
+               for f in choice["product_reads_by_frame"]}
     (out_dir / OUT / "frames.json").write_text(json.dumps(choice, indent=1, sort_keys=True) + "\n")
+    (out_dir / OUT / "listing.json").write_text(json.dumps(listing, indent=1, sort_keys=True) + "\n")
+    cov = [c["coverage"] for c in choice["by_site"].values()]
     return {"static_sites_read": len(rows), "static_failed_frames": len(failures), "static_failures_sample": failures[:3],
             "sites_with_a_frame": len(choice["by_site"]), "chosen_frames": len(choice["product_reads_by_frame"]),
-            "product_reads_planned": sum(choice["product_reads_by_frame"].values())}
+            "product_reads_planned": sum(len(v) for v in listing.values()), "coverage_failed_frames": cov_fail,
+            "sites_coverage_at_least_half": sum(1 for c in cov if c >= slow_sight.MIN_COVERAGE)}
 
 
-def part_b(out_dir: Path, frames: dict, reader, workers: int, budget_s: float) -> dict:
+def read_header(g: dict) -> dict:
+    """Grid only: pixel-centre x and y and the CRS of one product. No displacement layer is opened."""
+    import h5py
+
+    from watchtower.radar.remote import open_remote
+    f = open_remote(g["url"], 256 * 1024)
+    try:
+        with h5py.File(f, "r") as h:
+            wkt = h["spatial_ref"].attrs["crs_wkt"]
+            return {"x": h["x"][:], "y": h["y"][:], "wkt": wkt.decode() if isinstance(wkt, bytes) else wkt}
+    finally:
+        f.close()
+
+
+def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_header) -> list[str]:
+    """Review R1: per site, the block holding its centroid in the chosen frame, each cell's slide cover, and the site cell."""
+    import gzip
+
+    from watchtower.radar.disp import rowcol
+    from watchtower.radar.tiles import BLOCK, CELL
+    gj = json.loads(gzip.decompress((out_dir / "context" / "usgs_slow_landslides.geojson.gz").read_bytes()))
+    rings = {ft["properties"]["name"]: ft["geometry"]["coordinates"] for ft in gj["features"]}
+    failed, hdr = [], {}
+    for name, c in choice["by_site"].items():
+        f = c["frame"]
+        if f not in hdr:
+            try:
+                g = next(g for g in frames[f] if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST)
+                hdr[f] = header_reader(g)
+            except Exception as e:
+                hdr[f] = None
+                failed.append(f"F{f}: {type(e).__name__}: {e}"[:200])
+        h = hdr[f]
+        rc = rowcol(h["x"], h["y"], h["wkt"], c["lon"], c["lat"]) if h else None
+        if rc is None:
+            c.update(coverage=0.0, site_cell=None, block_row=None, block_col=None, coverage_note="no grid header or outside grid")
+            continue
+        r0, c0 = (rc[0] // BLOCK) * BLOCK, (rc[1] // BLOCK) * BLOCK
+        cov = slow_sight.cell_coverage(rings[name], h["wkt"], h["x"], h["y"], r0, c0)
+        ci, cj = (rc[0] - r0) // CELL, (rc[1] - c0) // CELL
+        i, j, v = slow_sight.best_cell(cov, ci, cj)
+        c.update(coverage=v, site_cell=[i, j], centroid_cell=[ci, cj],
+                 centroid_cell_coverage=round(float(cov[ci, cj]), 4) if np.isfinite(cov[ci, cj]) else None,
+                 block_row=int(r0), block_col=int(c0))
+    choice["coverage_rule"] = "share of 30 m pixel centres inside the outline; site cell = highest share, tie nearest centroid cell"
+    return failed
+
+
+def part_b(out_dir: Path, reader, workers: int, budget_s: float) -> dict:
+    """Review R5: read exactly the frozen list in radar/slow/listing.json, nothing else. Failed reads count as left."""
     choice = json.loads((out_dir / OUT / "frames.json").read_text())
+    listing = json.loads((out_dir / OUT / "listing.json").read_text())
     want: dict[int, list] = {}
     for name, c in choice["by_site"].items():
         want.setdefault(int(c["frame"]), []).append((name, c["lon"], c["lat"]))
@@ -81,11 +143,10 @@ def part_b(out_dir: Path, frames: dict, reader, workers: int, budget_s: float) -
     for f, pts in want.items():
         meta, arrs = store[f] = _load(base, f)
         have = set(zip(meta.reference, meta.secondary, meta.sta))
-        for g in frames.get(f, []):
-            if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST:
-                todo = [p for p in pts if (g["ref"], g["sec"], p[0]) not in have]
-                if todo:
-                    tasks.append((g, todo))
+        for g in listing[str(f)]:
+            todo = [p for p in pts if (g["ref"], g["sec"], p[0]) not in have]
+            if todo:
+                tasks.append((g, todo))
     tasks.sort(key=lambda t: (t[0]["frame"], t[0]["sec"]))
     new, failures, done, nbytes = run_pool(tasks, reader, workers, budget_s)
     merge(base, store, new)
@@ -105,12 +166,12 @@ def load(out_dir: Path, search=cmr.search, reader=read_tiles, static_reader=read
     if not (out_dir / slow.CONTEXT).exists():
         return {"source_id": "opera_disp_slow", "skipped": "slow-mover inventory not loaded yet"}
     sites = slow.sites(out_dir, "train")
-    frames = listing(sites, search)
-    rep = {"source_id": "opera_disp_slow", "train_sites": len(sites), "frames_listed": len(frames),
-           **part_a(out_dir, sites, frames, search, static_reader, workers)}
-    if (reg_dir / f"{slow_sight.ID}.json").exists():
-        rep.update(part_b(out_dir, frames, reader, workers, budget_s - (time.time() - t0)))
+    rep = {"source_id": "opera_disp_slow", "train_sites": len(sites)}
+    if (reg_dir / f"{slow_sight.ID}.json").exists():       # review R5: once locked, frames.json and listing.json are frozen
+        rep.update(part_b(out_dir, reader, workers, budget_s - (time.time() - t0)))
     else:
+        frames = listing(sites, search)
+        rep.update(frames_listed=len(frames), **part_a(out_dir, sites, frames, search, static_reader, workers))
         rep["movement_reads"] = f"not started: {slow_sight.ID} is not locked"
     rep["minutes"] = round((time.time() - t0) / 60, 1)
     return rep
