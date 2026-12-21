@@ -12,8 +12,94 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-20T23:38:06.933355+00:00",
+ "generated_at": "2026-12-21T00:44:34.329092+00:00",
  "loads": [
+  {
+   "failures_sample": [],
+   "frames": 4,
+   "megabytes_fetched": 0.0,
+   "minutes": 0.0,
+   "ok": true,
+   "products_failed_this_run": 0,
+   "products_left": 0,
+   "products_listed": 1252,
+   "products_read_this_run": 0,
+   "source_id": "opera_disp_s1"
+  },
+  {
+   "by_hazard": {
+    "landslide": 544,
+    "volcano": 54
+   },
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 125,
+   "landslides_grade_a": 53576,
+   "landslides_grade_a_radar_capable_type": 4462,
+   "megabytes_fetched": 0.0,
+   "minutes": 2.3,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "sites_selected": 598,
+   "source_id": "opera_disp_sites"
+  },
+  {
+   "checks": [
+    {
+     "check": "sc-ridgecrest-2019-v1",
+     "failed": 0,
+     "failures_sample": [],
+     "frames": 2,
+     "product_reads": 0,
+     "reads_left": 0,
+     "stations": 150
+    }
+   ],
+   "minutes": 0.4,
+   "ok": true,
+   "source_id": "opera_disp_quake"
+  },
+  {
+   "failed_frames": 0,
+   "failures_sample": [],
+   "frames_read": 0,
+   "ok": true,
+   "sites_left": 0,
+   "sites_read": 0,
+   "source_id": "opera_disp_static"
+  },
+  {
+   "checks": [
+    {
+     "check": "pc-palos-verdes-v1",
+     "failed": 0,
+     "failures_sample": [],
+     "frame": 18904,
+     "megabytes_fetched": 0.0,
+     "product_reads": 0,
+     "products_listed": 314,
+     "reads_left": 0
+    }
+   ],
+   "minutes": 0.0,
+   "ok": true,
+   "source_id": "opera_disp_control"
+  },
+  {
+   "chosen_frames": 43,
+   "frames_listed": 97,
+   "minutes": 2.3,
+   "movement_reads": "not started: slow-sight-v1 is not locked",
+   "ok": true,
+   "product_reads_planned": 10694,
+   "sites_with_a_frame": 302,
+   "source_id": "opera_disp_slow",
+   "static_failed_frames": 0,
+   "static_failures_sample": [],
+   "static_sites_read": 0,
+   "train_sites": 302
+  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -115,92 +201,6 @@
    "source_id": "opera_disp_tiles"
   },
   {
-   "failures_sample": [],
-   "frames": 4,
-   "megabytes_fetched": 0.0,
-   "minutes": 0.0,
-   "ok": true,
-   "products_failed_this_run": 0,
-   "products_left": 0,
-   "products_listed": 1252,
-   "products_read_this_run": 0,
-   "source_id": "opera_disp_s1"
-  },
-  {
-   "by_hazard": {
-    "landslide": 544,
-    "volcano": 54
-   },
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 125,
-   "landslides_grade_a": 53576,
-   "landslides_grade_a_radar_capable_type": 4462,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.9,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "sites_selected": 598,
-   "source_id": "opera_disp_sites"
-  },
-  {
-   "checks": [
-    {
-     "check": "sc-ridgecrest-2019-v1",
-     "failed": 0,
-     "failures_sample": [],
-     "frames": 2,
-     "product_reads": 0,
-     "reads_left": 0,
-     "stations": 134
-    }
-   ],
-   "minutes": 0.0,
-   "ok": true,
-   "source_id": "opera_disp_quake"
-  },
-  {
-   "failed_frames": 0,
-   "failures_sample": [],
-   "frames_read": 0,
-   "ok": true,
-   "sites_left": 0,
-   "sites_read": 0,
-   "source_id": "opera_disp_static"
-  },
-  {
-   "checks": [
-    {
-     "check": "pc-palos-verdes-v1",
-     "failed": 0,
-     "failures_sample": [],
-     "frame": 18904,
-     "megabytes_fetched": 0.0,
-     "product_reads": 0,
-     "products_listed": 314,
-     "reads_left": 0
-    }
-   ],
-   "minutes": 0.0,
-   "ok": true,
-   "source_id": "opera_disp_control"
-  },
-  {
-   "chosen_frames": 43,
-   "frames_listed": 97,
-   "minutes": 2.0,
-   "movement_reads": "not started: slow-sight-v1 is not locked",
-   "ok": true,
-   "product_reads_planned": 10694,
-   "sites_with_a_frame": 302,
-   "source_id": "opera_disp_slow",
-   "static_failed_frames": 0,
-   "static_failures_sample": [],
-   "static_sites_read": 0,
-   "train_sites": 302
-  },
-  {
    "landslides": 620796,
    "ok": true,
    "skipped": "refreshed less than 7 days ago",
@@ -223,6 +223,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50695394978",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/50702232207",
  "schema": 1
 }
