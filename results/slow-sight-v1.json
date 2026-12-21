@@ -1,0 +1,80 @@
+{
+ "C_control_share": 0.016923680103422985,
+ "S_minus_C": 0.37633474686286916,
+ "S_seen_share": 0.39325842696629215,
+ "blind_reasons": {
+  "fewer than 60 usable dates": 35,
+  "no usable dates": 40
+ },
+ "blind_sites": 75,
+ "code_commit": "48139dd46983b8fbf1a78d6c6650f3793a0446bb",
+ "id": "slow-sight-v1",
+ "interpretations": [
+  "A calendar year counts toward the yearly speeds only if it has at least 10 usable dates AND its fit is defined (at least one segment inside the year with two or more dates); a year whose segments all hold one date has no speed.",
+  "Cell centres are placed from the site's pixel using the block's 30 m pixel and NASA's north-up grid (checked on stored block corners: y falls 7,680 m per 256 rows); metres are turned into degrees with 111,320 m per degree, scaled by cos(latitude) east-west. Distance to an outline is to its bounding box.",
+  "The site cell is the registered one in frames.json (review R1); the block read must be the registered block or the run stops.",
+  "Wet minus dry (reported, not judged): speed from Nov-Apr dates minus speed from May-Oct dates, each fitted with one offset per segment and per season, so no offset is carried across a season gap.",
+  "Criterion 3 (review R4): one site per block, the lowest name, among judged usable sites with enough control cells; p = P(X >= seen) for X ~ Binomial(sites, C of those sites), exact. If C is 0 and any site is seen, p is 0; criteria S >= 0.5 and S - C >= 0.25 must still hold on the same sites.",
+  "A yearly speed whose sign is exactly 0 counts as not the expected sign."
+ ],
+ "judged_sites_total": 139,
+ "judged_usable_sites": 89,
+ "locked_at": "2026-12-21T22:44:02.870025+00:00",
+ "one_site_per_block": {
+  "C": 0.016802713526212883,
+  "S": 0.36585365853658536,
+  "binomial_p": 5.47052172086634e-32,
+  "seen": 30,
+  "sites": 82
+ },
+ "pass_bar": "Counted per site (the landform is the unit). Judged sites only (geometry share at least 0.2, site cell at least half slide, seen moving by ALOS-2 or both). PASS if all three hold: (1) S >= 0.50; (2) S - C >= 0.25; (3) with one site per 7.7 km block (the lowest name) among judged usable sites with at least 10 usable control cells, S >= 0.50, S - C >= 0.25, and an exact one-sided binomial test of seen sites against rate C gives p < 0.01 (review R4). INSUFFICIENT if fewer than 30 judged sites are usable, or fewer than 20 of them have at least 10 usable control cells. Otherwise FAIL. All numbers are Claude's choices (PROPOSED), reviewed by Fable on 21 Dec 2026. The control cells are this check's noise budget.",
+ "reported": {
+  "S_by_area_third": {
+   "large third": 0.5,
+   "middle third": 0.31,
+   "small third": 0.367
+  },
+  "S_by_geometry_band": {
+   "good": 0.423,
+   "weak": 0.278
+  },
+  "S_by_seen_by": {
+   "ALOS-2": 0.421,
+   "both": 0.373
+  },
+  "S_reported_sites_usable": 0.26811594202898553,
+  "draft_rule_3se": {
+   "C": 0.015781537408969527,
+   "S": 0.33707865168539325
+  },
+  "not_judged_counts": {
+   "poor geometry": 4,
+   "seen by ALOS only (2007-2011)": 50,
+   "slide fills under half the cell": 109
+  },
+  "sign_ignored": {
+   "C": 0.036237222460423865,
+   "S": 0.39325842696629215
+  },
+  "speed_at_seen_sites_mm_yr": [
+   14.25,
+   9.18,
+   21.44
+  ],
+  "wet_minus_dry_at_seen_sites_mm_yr": [
+   -0.3,
+   -3.14,
+   7.02
+  ],
+  "wet_minus_dry_at_their_controls_mm_yr": [
+   -0.95,
+   -1.48,
+   0.02
+  ]
+ },
+ "sites_total": 302,
+ "sites_with_controls": 89,
+ "spec_hash": "7ec206aac43fb51d00d9e14a6c6dbfc6133560ef8e45ce6a475f8582f81424bc",
+ "variants_registered_for_idea": 1,
+ "verdict": "FAIL"
+}
