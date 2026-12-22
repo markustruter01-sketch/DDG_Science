@@ -1,5 +1,5 @@
 {
- "code_commit": "0757ae260193691415c9c7eb990d3f94993f996d",
+ "code_commit": "c461009703ed92d5504f75b3519255c75bd87f23",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,24 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-22T19:54:57.871239+00:00",
+ "generated_at": "2026-12-22T20:31:43.325482+00:00",
  "loads": [
-  {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.9,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.0,
+   "minutes": 0.1,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -108,12 +97,33 @@
      "product_reads_this_run": 0
     },
     "slow-speedup-v1": {
-     "skipped": "not locked, and geometry not cleared by review: nothing read"
+     "chosen_frames": 43,
+     "coverage_failed_frames": [],
+     "frames_listed": 91,
+     "movement_reads": "not started: slow-speedup-v1 is not locked",
+     "product_reads_planned": 10859,
+     "sites": 314,
+     "sites_coverage_at_least_half": 223,
+     "sites_with_a_frame": 314,
+     "static_failed_frames": 0,
+     "static_failures_sample": [],
+     "static_sites_read": 1164
     }
    },
-   "minutes": 0.0,
+   "minutes": 2.9,
    "ok": true,
    "source_id": "opera_disp_slow"
+  },
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.9,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -227,6 +237,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51154287260",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51161476107",
  "schema": 1
 }
