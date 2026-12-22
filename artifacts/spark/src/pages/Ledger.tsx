@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Fold, Intro, Next } from '@/components/Journey';
+import { LiveLeague } from '@/components/LiveLeague';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
 import { day } from '@/data/radar';
@@ -57,7 +58,8 @@ export default function Ledger() {
         to the one before it, and a daily fingerprint of the chain is saved, so the record cannot be rewritten later.
         Decisions stay private in spirit: no alert here is a public warning.
       </p>
-      <ForecastLeague />
+      <LiveLeague />
+      <Fold title="Season 1: the first forecast league, two simple forecasters"><ForecastLeague /></Fold>
       {!s.data ? (
         <section className="panel empty">
           <Status kind="none">{s.isLoading ? 'Checking' : 'The ledger has not started'}</Status>

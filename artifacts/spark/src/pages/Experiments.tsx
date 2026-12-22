@@ -1,4 +1,5 @@
 import { Fold, Intro, Next } from '@/components/Journey';
+import { MathsLeague } from '@/components/MathsLeague';
 import { Status } from '@/components/Status';
 import program from '@/data/program.json';
 import uses from '@/data/uses.json';
@@ -6,7 +7,7 @@ import { usePublished } from '@/data/published';
 
 type Measure = { title: string; audience?: string; headline: string; caveats?: string; table?: Record<string, string | number | boolean | null>[] };
 type Batch = { measurements: Record<string, Measure>; source: string };
-type Use = { question: string; hope: string; best_use: string; who: string[]; value: string; measurement_keys: string[] };
+type Use = { question: string; hope: string; best_use: string; who: string[]; value: string; measurement_keys: string[]; test?: string };
 type Exp = { id: string; title: string; kind: string; status: string };
 
 const USES = uses.experiments as Record<string, Use>;
@@ -29,13 +30,15 @@ function Table({ rows }: { rows: Record<string, string | number | boolean | null
 
 function Card({ e, results }: { e: Exp; results: Measure[] }) {
   const u = USES[e.id];
+  const t = usePublished<{ verdict: string }>(u?.test ? `results/${u.test}.json` : null).data;
   if (!u) return null;
   const kind = e.kind.startsWith('test') ? 'Locked test' : e.kind === 'measurement' ? 'Measurement' : e.kind.charAt(0).toUpperCase() + e.kind.slice(1);
   return (
     <section className="panel">
       <div className="row top">
         <div><p className="label">{kind} · {e.id}</p><h2>{u.question}</h2></div>
-        {results.length ? <Status kind="working">Results in</Status> : <Status kind="none">Not run yet</Status>}
+        {t ? <Status kind={t.verdict === 'PASS' ? 'working' : 'problem'}>{t.verdict === 'PASS' ? 'Tested: passed' : t.verdict === 'FAIL' ? 'Tested: did not pass' : 'Tested: too little data'}</Status>
+          : results.length ? <Status kind="working">Results in</Status> : <Status kind="none">Not run yet</Status>}
       </div>
       {results.map((m) => <p key={m.title} className="finding">{m.headline}</p>)}
       <p className="best"><b>Best use:</b> {u.best_use}</p>
@@ -44,7 +47,8 @@ function Card({ e, results }: { e: Exp; results: Measure[] }) {
         <dl className="uses">
           <dt>What we hope to learn</dt><dd>{u.hope}</dd>
           <dt>How it could help, or be offered</dt><dd>{u.value}</dd>
-          {!results.length && <><dt>Status</dt><dd>{e.status}</dd></>}
+          {!results.length && !t && <><dt>Status</dt><dd>{e.status}</dd></>}
+          {t && <><dt>The locked test</dt><dd><a href={`https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/${u.test}.json`} target="_blank" rel="noreferrer">See its rules</a>, set before the result was known.</dd></>}
         </dl>
         {results.map((m) => (
           <div key={m.title}>
@@ -62,16 +66,18 @@ export default function Experiments() {
   const b2 = usePublished<Batch>('results/experiments/batch2.json');
   const all: Record<string, Measure> = { ...(b1.data?.measurements ?? {}), ...(b2.data?.measurements ?? {}) };
   const resultsFor = (e: Exp) => (USES[e.id]?.measurement_keys ?? []).map((k) => all[k]).filter(Boolean);
-  const done = EXPS.filter((e) => resultsFor(e).length);
-  const todo = EXPS.filter((e) => !resultsFor(e).length && USES[e.id]);
+  const hasResult = (e: Exp) => resultsFor(e).length > 0 || !!USES[e.id]?.test;
+  const done = EXPS.filter(hasResult);
+  const todo = EXPS.filter((e) => !hasResult(e) && USES[e.id]);
   return (
     <main className="page dusk">
       <Intro href="/experiments" />
       <h1>What else the same data can tell us.</h1>
       <section className="panel">
-        <p className="finding">These are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
-        <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. Results so far come from a small test area in California.</p>
+        <p className="finding">Most of these are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
+        <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. The cards below come from a small test area in California.</p>
       </section>
+      <MathsLeague />
       {(b1.isLoading || b2.isLoading) ? <section className="panel empty"><Status kind="none">Checking</Status></section> : <>
       <p className="label">Results in · {done.length}</p>
       <div className="cards">{done.map((e) => <Card key={e.id} e={e} results={resultsFor(e)} />)}</div>

@@ -247,3 +247,8 @@ a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thic
   .home-stats { position: static; padding: 22px 40px 48px; gap: 14px 32px; border-top: 1px solid var(--ng-hairline); }
   .globe-note { bottom: 12px; right: 40px; }
 }
+
+/* Globe key (23 Dec 2026): what the coloured sites mean, always with a word and a count. */
+.globe-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 10px 14px 0; }
+.globe-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+@media (min-width: 760px) { .globe-key { position: absolute; z-index: 2; top: 92px; right: 40px; margin: 0; } }

@@ -32,8 +32,13 @@ const ORBITS = [
   { tilt: 98, node: 110, radius: 1.3, speed: 0.19, color: '--ng-violet' },
 ];
 
-export function Globe() {
+export type GlobePoint = [lat: number, lon: number, cls: 'see' | 'thin' | 'blind'];
+const POINT_COLOR = { see: '--ng-ice', thin: '--ng-violet', blind: '--ng-amber' } as const;
+
+/** points: watched sites, coloured by whether the radar can see them (results/watch-map.json). */
+export function Globe({ points }: { points?: GlobePoint[] }) {
   const mount = useRef<HTMLDivElement>(null);
+  const worldRef = useRef<{ world: THREE.Group; redraw: () => void } | null>(null);
 
   useEffect(() => {
     const el = mount.current;
@@ -140,6 +145,7 @@ export function Globe() {
     };
     const draw = (t: number) => { place(t); controls.update(); renderer.render(scene, camera); };
 
+    worldRef.current = { world, redraw: () => draw(elapsed()) };
     let frame = 0;
     const loop = () => {
       world.rotation.y += 0.0006;
@@ -153,6 +159,7 @@ export function Globe() {
     else frame = requestAnimationFrame(loop);
 
     return () => {
+      worldRef.current = null;
       cancelled = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -163,5 +170,21 @@ export function Globe() {
     };
   }, []);
 
-  return <div ref={mount} className="globe" role="img" aria-label="A globe showing land as dots, with illustrative satellite orbits" />;
+  useEffect(() => {
+    const w = worldRef.current;
+    if (!w || !points?.length) return;
+    const made = (Object.keys(POINT_COLOR) as (keyof typeof POINT_COLOR)[]).map((cls) => {
+      const here = points.filter((p) => p[2] === cls);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(here.flatMap(([la, lo]) => onSphere(la, lo, R * 1.008).toArray())), 3));
+      const m = new THREE.PointsMaterial({ color: token(POINT_COLOR[cls]), size: 0.028, sizeAttenuation: true, transparent: true, opacity: 0.95 });
+      const o = new THREE.Points(g, m);
+      w.world.add(o);
+      return { o, g, m };
+    });
+    w.redraw();
+    return () => made.forEach(({ o, g, m }) => { o.removeFromParent(); g.dispose(); m.dispose(); });
+  }, [points]);
+
+  return <div ref={mount} className="globe" role="img" aria-label="A globe showing land as dots, the sites we watch coloured by whether radar can see them, and illustrative satellite orbits" />;
 }

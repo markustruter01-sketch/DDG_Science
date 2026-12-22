@@ -64,3 +64,13 @@ def test_alarm_level_meets_the_budget_and_filter_finds_its_shape():
     y = np.random.default_rng(2).normal(0, 1, len(t))
     ramp = 40 * np.clip((t - t[-1] + 90) / 90, 0, None) ** 3
     assert D.matched_filter(t, y + ramp, None, None) > 5 * D.matched_filter(t, y, None, None)
+
+
+def test_watch_map_joins_two_published_results(tmp_path):
+    from watchtower.lab import watch_map
+    for d in ("results/observability", "context"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "results/observability/events.csv").write_text("lat,lon,class\n1,2,observable\n3,4,blind\n")
+    (tmp_path / "results/slow-sight-v1.sites.csv").write_text("site,usable,usable_dates\na,True,90\nb,False,30\nc,False,0\n")
+    (tmp_path / "context/usgs_slow_landslides.csv").write_text("name,lat,lon\na,5,6\nb,5,6\nc,5,6\n")
+    assert watch_map.run(tmp_path) == {"see": 2, "thin": 1, "blind": 2}
