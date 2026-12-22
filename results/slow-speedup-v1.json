@@ -1,0 +1,65 @@
+{
+ "blocks": 71,
+ "blocks_more_slow_downs": 6,
+ "blocks_more_speed_ups": 9,
+ "code_commit": "f19869b34f19f4968d6cf23142d8c1b0fb004f20",
+ "control_slow_down_rate": 0.01009353245163219,
+ "criteria": {
+  "1_slides_beat_ground": true,
+  "2_speed_ups_beat_slow_downs": false,
+  "3_false_alarms_in_budget": true
+ },
+ "false_alarms_per_site_year": 0.010801001761706513,
+ "flag_rate_per_slide_year": 0.035211267605633804,
+ "flags_at_slides": 15,
+ "id": "slow-speedup-v1",
+ "judged_sites_total": 157,
+ "locked_at": "2026-12-22T20:34:25.271449+00:00",
+ "pass_bar": "PASS if all three hold: (1) flags per slide-year at least 3 times the control rate and at least 0.02 above it; (2) among 7.7 km blocks where speed-ups and slow-downs differ in number, more have extra speed-ups, exact one-sided sign test p < 0.05, and again p < 0.05 with the water year left out that has the highest control flag rate in the test data (review O2); (3) control false alarms at most 0.015 per site-year. INSUFFICIENT if fewer than 200 slide-years or fewer than 40 sites with controls. Otherwise FAIL. All numbers are Claude's choices (PROPOSED), reviewed by Opus on 23 Dec 2026, not by Fable.",
+ "reported": {
+  "flags_by_water_year": {
+   "2020": [
+    0,
+    21
+   ],
+   "2021": [
+    1,
+    52
+   ],
+   "2022": [
+    1,
+    64
+   ],
+   "2023": [
+    2,
+    73
+   ],
+   "2024": [
+    7,
+    76
+   ],
+   "2025": [
+    4,
+    81
+   ],
+   "2026": [
+    0,
+    59
+   ]
+  }
+ },
+ "sign_test_p": 0.303619384765625,
+ "slide_years": 426,
+ "slides_flagged": 10,
+ "slides_scored": 82,
+ "slow_downs_at_slides": 8,
+ "spec_hash": "7c52de18744fb3d394a301bf9af3eb47b038562f3e995808de488f44816ce38a",
+ "variants_registered_for_idea": 1,
+ "verdict": "FAIL",
+ "without_worst_year": {
+  "blocks_more_slow_downs": 6,
+  "blocks_more_speed_ups": 7,
+  "p": 0.5
+ },
+ "worst_control_year": 2024
+}
