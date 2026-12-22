@@ -1,5 +1,6 @@
 import { Fold, Intro, Next } from '@/components/Journey';
 import { TestVisibility } from '@/components/Observability';
+import { SlowSpeedup } from '@/components/SlowSpeedup';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
 
@@ -118,6 +119,7 @@ export default function Scoreboard() {
         </section>
       )}
       <p className="note">The next registered test runs by itself as soon as its data is complete, and joins the record above.</p>
+      <SlowSpeedup />
       <Next href="/scoreboard" />
     </main>
   );
