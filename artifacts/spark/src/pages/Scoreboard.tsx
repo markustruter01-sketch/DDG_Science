@@ -98,6 +98,7 @@ export default function Scoreboard() {
         Every registered test will be listed here, pass or fail, with its misses and false alarms.
         Real-event, quiet and synthetic tests are always counted separately.
       </p>
+      <SlowSpeedup />
       {track.data && track.data.tests.length > 0 && <TrackRecord t={track.data} />}
       <section className="panel">
         <h2>Test suites built so far</h2>
@@ -119,7 +120,6 @@ export default function Scoreboard() {
         </section>
       )}
       <p className="note">The next registered test runs by itself as soon as its data is complete, and joins the record above.</p>
-      <SlowSpeedup />
       <Next href="/scoreboard" />
     </main>
   );
