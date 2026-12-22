@@ -1,0 +1,50 @@
+{
+ "description": "Detector 3. Training half, 70 slides and 343 slide-years: 19 flags against 6 slow-downs of the same size; controls 0.94% flagged, 0.83% the other way. Those numbers chose the design, so they are not evidence. Seen on the training half before drafting: five thresholds (5, 10, 15, 20, 30 mm/yr); at 10 mm/yr speed-ups and slow-downs were equal (64 and 60), so small speed-ups are noise; the full-year rule and the slow-down check were added after the first look. PASS means: yearly speed-ups at known slow slides are real more often than noise, at the owner's false-alarm budget. It does NOT mean the system warns before a failure: no failure dates are known here, and a yearly flag is slow. delay_days is 0 because no event date is scored; a live flag would come after 30 September plus NASA's delay. FAIL means yearly speed-ups at slow slides cannot be told from noise with this data and recipe.",
+ "detector_version": "slow_speedup/1",
+ "hazard": "landslide (known slow movers: speed-up from one year to the next)",
+ "held_out_split": "slow-v1 held-out half, first and only use so far. No radar value or geometry read there yet. Disclosed: some held-out slides lie in 7.7 km blocks already read for training slides; no cell within 1 km of any outline was ever used as a control, so their movement was never computed.",
+ "id": "slow-speedup-v1",
+ "idea": "slow-mover-speedup",
+ "pass_bar": "PASS if all three hold: (1) flags per slide-year at least 3 times the control rate and at least 0.02 above it; (2) among 7.7 km blocks where speed-ups and slow-downs differ in number, more have extra speed-ups, exact one-sided sign test p < 0.05; (3) control false alarms at most 0.015 per site-year. INSUFFICIENT if fewer than 200 slide-years or fewer than 40 sites with controls. Otherwise FAIL. All numbers are Claude's choices (PROPOSED).",
+ "primary_measure": "Detector: at the end of each water year (1 Oct to 30 Sep; at least 10 usable dates spanning at least 240 days; one offset per segment), flag a site if its downslope line-of-sight speed beats the median of all its earlier water years (at least 3) by at least 26 mm/yr. Site cell minus block background, as slow-sight-v1. Threshold: the lowest whole number giving at most 0.01 flags per control cell-year on the training half (it gave 0.0094). Slow-down = the same size the other way. Control false alarms: mean over sites of the share of control cell-years flagged.",
+ "suite_set": "USGS West Coast slow-moving landslides (doi:10.5066/P9OY7FZK), HELD-OUT half of split slow-v1: 314 landslides. Same judged-site rules as slow-sight-v1 (geometry share at least 0.2, site cell at least half slide, seen by ALOS-2 or both) and same usable rule. Radar: OPERA DISP-S1, secondary dates 2016-07-01 to 2026-11-30, one frame per site chosen from geometry only. Frames, cover and the product list are frozen before lock. Counts filled at lock.",
+ "thresholds": {
+  "background_excludes_within_cells": 2,
+  "budget_false_alarms_per_site_year": 0.01,
+  "control_min_km_from_outline_bbox": 1,
+  "delay_days": 0,
+  "first_secondary": "20160701",
+  "frames_sha256": "TO_FILL",
+  "half": "heldout",
+  "judged_seen_by": [
+   "ALOS-2",
+   "both"
+  ],
+  "last_secondary": "20261130",
+  "listing_sha256": "TO_FILL",
+  "max_held_out_false_alarms_per_site_year": 0.015,
+  "min_background_cells": 20,
+  "min_coverage": 0.5,
+  "min_dates_per_year": 10,
+  "min_geometry_share": 0.2,
+  "min_past_water_years": 3,
+  "min_rate_margin": 0.02,
+  "min_rate_ratio": 3,
+  "min_sites_with_controls": 40,
+  "min_slide_years": 200,
+  "min_span_years": 3,
+  "min_usable_dates": 60,
+  "min_water_year_span_days": 240,
+  "min_years": 4,
+  "noise_budget": {
+   "catch_margin_events": 0,
+   "null_pass_rate_simulated": 0.029,
+   "pass_rate_if_effect_as_in_training": 0.879,
+   "rule": "Slow-downs at the same slides are the noise estimate: PASS needs more blocks with speed-ups than with slow-downs at p < 0.05",
+   "source": "1,500 block resamples of the training half, 22 Dec 2026"
+  },
+  "pass_p": 0.05,
+  "split": "slow-v1",
+  "threshold_mm_yr": 26
+ }
+}

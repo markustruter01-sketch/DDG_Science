@@ -110,7 +110,7 @@ def test_loader_freezes_files_after_lock(tmp_path):
     import watchtower.loaders.opera_disp_slow as mod
     mod.require_loadable = lambda sid: None
     rep = L.load(tmp_path, search=boom, reg_dir=reg, workers=1)
-    assert rep["product_reads_left"] == 0 and (tmp_path / "radar" / "slow" / "frames.json").read_bytes() == before
+    assert rep["jobs"]["slow-sight-v1"]["product_reads_left"] == 0 and (tmp_path / "radar" / "slow" / "frames.json").read_bytes() == before
 
 
 def test_frame_grids_saved_once_and_failures_reported(tmp_path):

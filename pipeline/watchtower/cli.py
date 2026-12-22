@@ -94,12 +94,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "lab":
-        from watchtower.lab import batch1, batch2, delay, detectability, gps_audit, observability, stacking
+        from watchtower.lab import batch1, batch2, delay, detectability, gps_audit, observability, slow_speedups, stacking
         heads = {}
         ga = gps_audit.run_v4(Path(args.data_dir))  # first: batch 1 reads its candidates
         for b in (batch1, batch2):
             heads.update({k: m["headline"] for k, m in b.run(Path(args.data_dir))["measurements"].items()})
         delay.void_v1(Path(args.data_dir))   # the measurement itself runs weekly (command: delay)
+        if (Path(args.data_dir) / slow_speedups.OUT).exists() is False and (Path(args.data_dir) / "results" / "slow-sight-v1.sites.csv").exists():
+            slow_speedups.run(Path(args.data_dir))   # frozen training data: measured once
         st = stacking.run(Path(args.data_dir))
         heads["stacking"] = {h: v["events"].get("last_90_days_mean_mm") for h, v in st["by_hazard"].items()}
         dt = detectability.run(Path(args.data_dir))
@@ -141,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
         out += positive_control.run_registered(Path(args.data_dir), code_commit=git_commit())
         from watchtower.accuracy import slow_sight
         out += slow_sight.run_registered(Path(args.data_dir), code_commit=git_commit())
+        from watchtower.accuracy import slow_speedup
+        out += slow_speedup.run_registered(Path(args.data_dir), code_commit=git_commit())
         print(json.dumps(out, indent=1))
         return 0
 

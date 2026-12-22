@@ -1,11 +1,13 @@
-"""Radar at the slow-mover TRAINING sites (split slow-v1, watchtower.suites.slow) for the registered question slow-sight-v1.
+"""Radar at the slow-mover sites (split slow-v1, watchtower.suites.slow), one job per registered question (JOBS below).
+Written for slow-sight-v1 (training half); slow-speedup-v1 reads the held-out half by the same steps once it is locked.
 
 Part A, allowed before the question is locked (no movement values): NASA's DISP-S1-STATIC geometry at every
 (frame, site) pair, the frame chosen per site by watchtower.accuracy.slow_sight.choose_frames, each cell's slide cover
 from one product's x/y coordinates and CRS (review R1), and the frozen product list radar/slow/listing.json (review R5).
 Once the registration exists, part A never runs again.
 Part B, only once experiments/registered/slow-sight-v1.json exists: cube v2 tiles at each site in its chosen frame,
-for every product whose secondary date lies in the registration's range. Held-out sites are never read here.
+for every product whose secondary date lies in the registration's range. Held-out sites are read only by the question
+that names them.
 
 Writes radar/slow/static.csv, radar/slow/frames.json, radar/slow/F<frame>.csv.gz + .npz, radar/slow/progress.json.
 Same NASA product and licence as opera_disp_s1 (CC BY 4.0).
@@ -34,6 +36,10 @@ SOURCE_ID = "opera_disp_s1"
 OUT = Path("radar") / "slow"
 REG_DIR = Path(__file__).resolve().parents[3] / "experiments" / "registered"
 TIME_BUDGET_S = 40 * 60
+# One entry per registered question on slow movers: which half it reads and where. "geometry_ok": may part A (geometry and
+# product list, no movement values) run before the question locks? For the held-out half only after Fable's review says so.
+JOBS = {"slow-sight-v1": {"half": "train", "root": OUT, "geometry_ok": True},
+        "slow-speedup-v1": {"half": "heldout", "root": Path("radar") / "slow_heldout", "geometry_ok": False}}
 
 
 def listing(sites: pd.DataFrame, search=cmr.search) -> dict[int, list[dict]]:
@@ -46,9 +52,9 @@ def listing(sites: pd.DataFrame, search=cmr.search) -> dict[int, list[dict]]:
 
 
 def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_reader, workers: int,
-           header_reader=None) -> dict:
+           header_reader=None, root: Path = OUT) -> dict:
     header_reader = header_reader or read_header
-    path = out_dir / OUT / "static.csv"
+    path = out_dir / root / "static.csv"
     have = pd.read_csv(path, dtype={"sta": str}) if path.exists() else pd.DataFrame(columns=STATIC_COLUMNS)
     done = set(zip(have.frame.astype(int), have.sta))
     todo = {}
@@ -75,8 +81,8 @@ def part_a(out_dir: Path, sites: pd.DataFrame, frames: dict, search, static_read
     listing = {str(f): [{k: g[k] for k in ("name", "url", "frame", "ref", "sec", "version", "gen")}
                         for g in frames[int(f)] if slow_sight.FIRST <= g["sec"][:8] <= slow_sight.LAST]
                for f in choice["product_reads_by_frame"]}
-    (out_dir / OUT / "frames.json").write_text(json.dumps(choice, indent=1, sort_keys=True) + "\n")
-    (out_dir / OUT / "listing.json").write_text(json.dumps(listing, indent=1, sort_keys=True) + "\n")
+    (out_dir / root / "frames.json").write_text(json.dumps(choice, indent=1, sort_keys=True) + "\n")
+    (out_dir / root / "listing.json").write_text(json.dumps(listing, indent=1, sort_keys=True) + "\n")
     cov = [c["coverage"] for c in choice["by_site"].values() if c.get("coverage") is not None]
     return {"static_sites_read": len(rows), "static_failed_frames": len(failures), "static_failures_sample": failures[:3],
             "sites_with_a_frame": len(choice["by_site"]), "chosen_frames": len(choice["product_reads_by_frame"]),
@@ -168,17 +174,18 @@ def add_coverage(out_dir: Path, choice: dict, frames: dict, header_reader=read_h
     return failed
 
 
-def part_b(out_dir: Path, reader, workers: int, budget_s: float, only_frames: list[int] | None = None) -> dict:
+def part_b(out_dir: Path, reader, workers: int, budget_s: float, only_frames: list[int] | None = None,
+           root: Path = OUT) -> dict:
     """Review R5: read exactly the frozen list in radar/slow/listing.json, nothing else. Failed reads count as left.
     only_frames: one shard of the parallel read (workflow slow-read.yml). budget_s 0 reads nothing and just counts
     what is left over every frame (the merge step uses that to write an honest progress.json)."""
-    choice = json.loads((out_dir / OUT / "frames.json").read_text())
-    listing = json.loads((out_dir / OUT / "listing.json").read_text())
+    choice = json.loads((out_dir / root / "frames.json").read_text())
+    listing = json.loads((out_dir / root / "listing.json").read_text())
     want: dict[int, list] = {}
     for name, c in choice["by_site"].items():
         if only_frames is None or int(c["frame"]) in only_frames:
             want.setdefault(int(c["frame"]), []).append((name, c["lon"], c["lat"]))
-    base, tasks, store = out_dir / OUT, [], {}
+    base, tasks, store = out_dir / root, [], {}
     for f, pts in want.items():
         meta, arrs = store[f] = _load(base, f)
         have = set(zip(meta.reference, meta.secondary, meta.sta))
@@ -207,25 +214,41 @@ def load(out_dir: Path, search=cmr.search, reader=read_tiles, static_reader=read
     t0 = time.time()
     if not (out_dir / slow.CONTEXT).exists():
         return {"source_id": "opera_disp_slow", "skipped": "slow-mover inventory not loaded yet"}
-    sites = slow.sites(out_dir, "train")
-    rep = {"source_id": "opera_disp_slow", "train_sites": len(sites)}
-    if (reg_dir / f"{slow_sight.ID}.json").exists():       # review R5: once locked, frames.json and listing.json are frozen
-        # the movement reads run in parallel in the "Slow movers read" workflow; here we only count what is left
-        rep.update(part_b(out_dir, reader, workers, 0), movement_reads="by workflow slow-read.yml")
-    else:
-        frames = listing(sites, search)
-        rep.update(frames_listed=len(frames), **part_a(out_dir, sites, frames, search, static_reader, workers))
-        rep["movement_reads"] = f"not started: {slow_sight.ID} is not locked"
+    rep = {"source_id": "opera_disp_slow", "jobs": {}}
+    for qid, job in JOBS.items():
+        root = job["root"]
+        if (reg_dir / f"{qid}.json").exists():       # review R5: once locked, frames.json and listing.json are frozen
+            # movement reads run in parallel in the "Slow movers read" workflow; here we only count what is left
+            r = {**part_b(out_dir, reader, workers, 0, root=root), "movement_reads": "by workflow slow-read.yml"}
+        elif job["geometry_ok"]:
+            sites = slow.sites(out_dir, job["half"])
+            frames = listing(sites, search)
+            r = {"sites": len(sites), "frames_listed": len(frames),
+                 **part_a(out_dir, sites, frames, search, static_reader, workers, root=root),
+                 "movement_reads": f"not started: {qid} is not locked"}
+        else:
+            r = {"skipped": "not locked, and geometry not cleared by review: nothing read"}
+        rep["jobs"][qid] = r
     rep["minutes"] = round((time.time() - t0) / 60, 1)
     return rep
 
 
-def shards(out_dir: Path, n: int = 20) -> list[list[int]]:
+def shards(out_dir: Path, n: int = 20, root: Path = OUT) -> list[list[int]]:
     """Split the chosen frames into n groups of about equal product count (largest first, greedy)."""
-    listing = json.loads((out_dir / OUT / "listing.json").read_text())
+    listing = json.loads((out_dir / root / "listing.json").read_text())
     groups = [[0, []] for _ in range(min(n, len(listing)))]
     for f, gs in sorted(listing.items(), key=lambda kv: -len(kv[1])):
         g = min(groups, key=lambda x: x[0])
         g[0] += len(gs)
         g[1].append(int(f))
     return [sorted(g[1]) for g in groups if g[1]]
+
+
+def open_jobs(out_dir: Path, reg_dir: Path = REG_DIR) -> list[dict]:
+    """Shards still to read, for every locked question whose result does not exist yet."""
+    out = []
+    for qid, job in JOBS.items():
+        if ((reg_dir / f"{qid}.json").exists() and (out_dir / job["root"] / "listing.json").exists()
+                and not (out_dir / "results" / f"{qid}.json").exists()):
+            out += [{"root": str(job["root"]), "frames": f} for f in shards(out_dir, 20, job["root"])]
+    return out

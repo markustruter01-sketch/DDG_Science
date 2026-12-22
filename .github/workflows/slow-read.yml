@@ -1,7 +1,7 @@
-# Parallel read for the registered check slow-sight-v1 (speed-up agreed with the owner, 22 Dec 2026).
-# The frozen product list (radar/slow/listing.json) is split into up to 20 shards that read at once on free public-repo
+# Parallel read for the registered slow-mover questions (opera_disp_slow.JOBS) (speed-up agreed with the owner, 22 Dec 2026).
+# The frozen product list (listing.json per question) is split into up to 20 shards that read at once on free public-repo
 # runners; one merge step then writes the files, counts what is left over every frame, runs the registered checks
-# (each runs once, only when its data is complete) and publishes. Reads nothing before slow-sight-v1 is locked.
+# (each runs once, only when its data is complete) and publishes. Reads nothing before a question is locked.
 name: Slow movers read (parallel)
 on:
   workflow_dispatch:
@@ -29,9 +29,7 @@ jobs:
           import json
           from pathlib import Path
           from watchtower.loaders import opera_disp_slow as L
-          locked = (L.REG_DIR / "slow-sight-v1.json").exists() and (Path("data") / L.OUT / "listing.json").exists()
-          done = (Path("data") / "results" / "slow-sight-v1.json").exists()
-          print("shards=" + json.dumps(L.shards(Path("data")) if locked and not done else []))
+          print("shards=" + json.dumps(L.open_jobs(Path("data"))))
           PY
 
   read:
@@ -43,7 +41,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        frames: ${{ fromJSON(needs.plan.outputs.shards) }}
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -54,7 +52,8 @@ jobs:
       - name: Read this shard's frames
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
-          FRAMES: ${{ toJSON(matrix.frames) }}
+          FRAMES: ${{ toJSON(matrix.shard.frames) }}
+          ROOT: ${{ matrix.shard.root }}
         run: |
           python - <<'PY'
           import json, os
@@ -62,10 +61,10 @@ jobs:
           from watchtower.loaders import opera_disp_slow as L
           from watchtower.loaders.opera_disp_tiles import read_tiles
           fr = json.loads(os.environ["FRAMES"])
-          print(json.dumps(L.part_b(Path("data"), read_tiles, L.WORKERS, L.TIME_BUDGET_S, only_frames=fr), indent=1))
+          print(json.dumps(L.part_b(Path("data"), read_tiles, L.WORKERS, L.TIME_BUDGET_S, only_frames=fr, root=Path(os.environ["ROOT"])), indent=1))
           PY
-          mkdir -p shard && for f in $(python -c "import json,os;print(' '.join(map(str,json.loads(os.environ['FRAMES']))))"); do
-            cp data/radar/slow/F$f.csv.gz data/radar/slow/F$f.npz shard/ 2>/dev/null || true; done
+          mkdir -p shard/$ROOT && for f in $(python -c "import json,os;print(' '.join(map(str,json.loads(os.environ['FRAMES']))))"); do
+            cp data/$ROOT/F$f.csv.gz data/$ROOT/F$f.npz shard/$ROOT/ 2>/dev/null || true; done
       - uses: actions/upload-artifact@v4
         with:
           name: shard-${{ strategy.job-index }}
@@ -92,12 +91,13 @@ jobs:
         with: { path: shards, pattern: "shard-*", merge-multiple: true }
       - name: Place shard files and count what is left
         run: |
-          mkdir -p data/radar/slow && cp shards/* data/radar/slow/ 2>/dev/null || true
+          cp -r shards/. data/
           python - <<'PY'
           import json
           from pathlib import Path
           from watchtower.loaders import opera_disp_slow as L
-          print(json.dumps(L.part_b(Path("data"), None, 1, 0), indent=1))
+          for root in sorted({j["root"] for j in L.open_jobs(Path("data"))}):
+              print(root, json.dumps(L.part_b(Path("data"), None, 1, 0, root=Path(root)), indent=1))
           PY
       - name: Registered checks (each runs once, when its data is complete)
         run: watchtower accuracy data
