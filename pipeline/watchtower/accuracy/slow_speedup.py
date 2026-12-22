@@ -33,7 +33,8 @@ def table(data_dir: Path, th: dict, root: Path = ROOT) -> pd.DataFrame:
     seen_by = inv.set_index("name").seen_by
     boxes = [(r.min_lon, r.min_lat, r.max_lon, r.max_lat) for r in inv.itertuples() if pd.notna(r.min_lon)]
     judged = {k: c for k, c in choice.items() if abs(c["downslope_los"]) >= th["min_geometry_share"]
-              and c["coverage"] is not None and c["coverage"] >= th["min_coverage"] and seen_by[k] in th["judged_seen_by"]}
+              and c["coverage"] is not None and c["coverage"] >= th["min_coverage"] and seen_by[k] in th["judged_seen_by"]
+              and k not in th["excluded_sites"]}
     rows = []
     for f in sorted({c["frame"] for c in judged.values()}):
         p = data_dir / root / f"F{f}.csv.gz"
@@ -62,7 +63,16 @@ def table(data_dir: Path, th: dict, root: Path = ROOT) -> pd.DataFrame:
                         continue
                 for w, a in speedups(water_year_speeds(ss["dates"], sv, sid), ch["downslope_los"]).items():
                     rows.append((name, f"{f}:{ch['block_row']}:{ch['block_col']}", "slide" if slide else "control", f"{i}:{j}", w, a))
-    return pd.DataFrame(rows, columns=["site", "block", "kind", "cell", "water_year", "speedup"])
+    t = pd.DataFrame(rows, columns=["site", "block", "kind", "cell", "water_year", "speedup"])
+    t.attrs["judged"] = len(judged)
+    return t
+
+
+def sign_test(s: pd.DataFrame, q: float) -> tuple[int, int, float]:
+    """Blocks with more speed-ups than slow-downs, blocks with fewer, exact one-sided p."""
+    diff = s.groupby("block").speedup.agg(lambda x: int((x >= q).sum()) - int((x <= -q).sum()))
+    more, fewer = int((diff > 0).sum()), int((diff < 0).sum())
+    return more, fewer, S.binom_upper_p(more, more + fewer, 0.5)
 
 
 def judge(t: pd.DataFrame, th: dict) -> dict:
@@ -72,18 +82,20 @@ def judge(t: pd.DataFrame, th: dict) -> dict:
     rate = float((s.speedup >= q).mean()) if n else math.nan
     per_site = c.groupby("site").speedup.agg(lambda x: (x >= q).mean())
     fa = float(per_site.mean()) if len(per_site) else math.nan
-    g = s.groupby("block").speedup
-    diff = g.agg(lambda x: int((x >= q).sum()) - int((x <= -q).sum()))
-    more, fewer = int((diff > 0).sum()), int((diff < 0).sum())
-    p = S.binom_upper_p(more, more + fewer, 0.5)
+    more, fewer, p = sign_test(s, q)
+    # review O2: noise has bad years (2024 on the training half); the result may not rest on the worst one
+    worst = int((c.speedup >= q).groupby(c.water_year).mean().idxmax()) if len(c) else None
+    more2, fewer2, p2 = sign_test(s[s.water_year != worst], q)
     crit = {"1_slides_beat_ground": bool(rate >= th["min_rate_ratio"] * fa and rate - fa >= th["min_rate_margin"]),
-            "2_speed_ups_beat_slow_downs": bool(p < th["pass_p"]),
+            "2_speed_ups_beat_slow_downs": bool(p < th["pass_p"] and p2 < th["pass_p_without_worst_control_year"]),
             "3_false_alarms_in_budget": bool(fa <= th["max_held_out_false_alarms_per_site_year"])}
     if n < th["min_slide_years"] or len(per_site) < th["min_sites_with_controls"]:
         v = "INSUFFICIENT"
     else:
         v = "PASS" if all(crit.values()) else "FAIL"
-    return {"verdict": v, "criteria": crit, "slides_scored": int(s.site.nunique()), "slide_years": n,
+    return {"verdict": v, "criteria": crit, "judged_sites_total": t.attrs.get("judged"),
+            "worst_control_year": worst, "without_worst_year": {"blocks_more_speed_ups": more2, "blocks_more_slow_downs": fewer2, "p": p2},
+            "slides_scored": int(s.site.nunique()), "slide_years": n,
             "blocks": int(s.block.nunique()), "flags_at_slides": int((s.speedup >= q).sum()),
             "slow_downs_at_slides": int((s.speedup <= -q).sum()), "slides_flagged": int(s[s.speedup >= q].site.nunique()),
             "flag_rate_per_slide_year": rate, "false_alarms_per_site_year": fa,
