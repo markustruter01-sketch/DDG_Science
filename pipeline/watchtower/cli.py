@@ -85,6 +85,10 @@ def main(argv: list[str] | None = None) -> int:
         n = league.issue(Path(args.data_dir))
         doc = league.score(Path(args.data_dir))
         print(json.dumps({"issued_now": n, **{k: doc[k] for k in ("forecasts_issued", "forecasts_scored", "next_target_to_score")}}, indent=1))
+        from watchtower.forecast import live_league
+        n = live_league.issue(Path(args.data_dir))
+        doc = live_league.score(Path(args.data_dir))
+        print(json.dumps({"live_lines_now": n, **{k: doc[k] for k in doc if k not in ("table", "note")}}, indent=1))
         return 0
 
     if args.cmd == "observability":
@@ -102,6 +106,11 @@ def main(argv: list[str] | None = None) -> int:
         delay.void_v1(Path(args.data_dir))   # the measurement itself runs weekly (command: delay)
         if (Path(args.data_dir) / slow_speedups.OUT).exists() is False and (Path(args.data_dir) / "results" / "slow-sight-v1.sites.csv").exists():
             slow_speedups.run(Path(args.data_dir))   # frozen training data: measured once
+        from watchtower.forecast import live_league
+        from watchtower.lab import detector_league
+        for out, make in ((detector_league.OUT, detector_league.run), (live_league.PRACTICE, live_league.practice)):
+            if not (Path(args.data_dir) / out).exists():   # measurements on frozen, already-opened data: made once
+                make(Path(args.data_dir))
         st = stacking.run(Path(args.data_dir))
         heads["stacking"] = {h: v["events"].get("last_90_days_mean_mm") for h, v in st["by_hazard"].items()}
         dt = detectability.run(Path(args.data_dir))

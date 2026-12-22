@@ -31,7 +31,7 @@ jobs:
       - name: Run radar loader
         id: run
         continue-on-error: true
-        run: watchtower run data opera_disp_s1 opera_disp_sites opera_disp_quake opera_disp_static opera_disp_control opera_disp_slow
+        run: watchtower run data opera_disp_s1 opera_disp_sites opera_disp_quake opera_disp_static opera_disp_control opera_disp_slow opera_disp_live
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
       - name: Run registered Phase 2 checks (each runs once, when its data is complete)

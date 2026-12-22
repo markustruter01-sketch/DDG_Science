@@ -1,0 +1,46 @@
+{
+ "locked_at": "2026-12-22T23:36:02.311028+00:00",
+ "result": null,
+ "spec": {
+  "description": "Seven ideas (last value; last year's speed; Theil-Sen median slope over two years; damped trend halving every 90 days; trend plus yearly wave; Sugihara look-alikes; a 60-node echo-state reservoir) and the crowd, their median. Practice on already-opened history came first (results/experiments/forecast_practice_v1.json). Each line also stores the failure-shape filter's score; 8.2334 is its alarm level at 0.01 false alarms per site-year on ordinary training ground (detector_league_v1). Those alarms are a log only: no claim, no public alert. No independent review: Fable was unavailable, Opus wrote and checked it.",
+  "detector_version": "live_league/1",
+  "hazard": "none (predictability of ground movement)",
+  "held_out_split": "Forward only: each line is chained into ledger/live-forecasts.jsonl, with a daily digest, when a new pass is read and before we have read any later pass. Some passes arrive in a batch: then only the newest date is forecast from. NASA's listing delay is 1-3 days on some frames and weeks on others, so a target date can be past on the calendar when written; its radar has not been read.",
+  "id": "forecast-league-v2",
+  "idea": "forward-forecast-league",
+  "pass_bar": "A model beats 'nothing changes' at a horizon only if, on a judging date, it has 100 scored forecasts over 20 frames and wins more frames than it loses with a two-sided sign test p < 0.0004 (one vote per frame, its mean gain; 0.05 shared over 7 challengers x 4 horizons x 4 judging dates). Between judging dates the table is a standing, not a claim.",
+  "primary_measure": "Typical miss (median absolute error) of the forecast CHANGE since the origin date, against the median radar value within 6 days of the target, on the same unbroken piece of the chain. Checks lost to a broken chain are counted.",
+  "suite_set": "The 7.7 km blocks of the training half of slow-v1 (split slow-v1), in each block the slide's own cell and one ordinary cell at least 1 km from every mapped slide. NASA OPERA DISP-S1, passes newer than the last pass frozen for slow-sight-v1. Held-out slides are not read.",
+  "thresholds": {
+   "failure_shape_level": 8.2334,
+   "horizons_days": [
+    12,
+    36,
+    90,
+    180
+   ],
+   "judging_dates": [
+    "2027-04-01",
+    "2027-07-01",
+    "2027-10-01",
+    "2028-01-01"
+   ],
+   "min_dates_on_the_current_piece": 60,
+   "min_frames_before_any_claim": 20,
+   "min_scored_before_any_claim": 100,
+   "models": [
+    "nothing_changes",
+    "same_speed",
+    "robust_speed",
+    "fading_speed",
+    "seasons",
+    "look_alike",
+    "reservoir",
+    "crowd"
+   ],
+   "p_needed": 0.0004,
+   "truth_window_days": 6
+  }
+ },
+ "spec_hash": "ac485d2a908cdcb52c919dc6452ae1f8b196755d923be712559b9468802aa0a8"
+}
