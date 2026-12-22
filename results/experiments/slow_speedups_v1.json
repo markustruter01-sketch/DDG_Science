@@ -1,0 +1,911 @@
+{
+ "by_threshold_mm_yr": {
+  "10": {
+   "controls": {
+    "hits": 3274,
+    "range_95": [
+     0.0427,
+     0.0722
+    ],
+    "share": 0.057,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 1377,
+    "range_95": [
+     0.0686,
+     0.1397
+    ],
+    "share": 0.0994,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 64,
+    "range_95": [
+     0.1373,
+     0.2385
+    ],
+    "share": 0.1866,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 31,
+    "range_95": [
+     0.1047,
+     0.2356
+    ],
+    "share": 0.1703,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 33,
+    "range_95": [
+     0.1218,
+     0.2839
+    ],
+    "share": 0.205,
+    "years": 161
+   }
+  },
+  "15": {
+   "controls": {
+    "hits": 1582,
+    "range_95": [
+     0.0189,
+     0.037
+    ],
+    "share": 0.0275,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 793,
+    "range_95": [
+     0.0357,
+     0.0854
+    ],
+    "share": 0.0573,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 46,
+    "range_95": [
+     0.085,
+     0.1841
+    ],
+    "share": 0.1341,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 22,
+    "range_95": [
+     0.0645,
+     0.1823
+    ],
+    "share": 0.1209,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 24,
+    "range_95": [
+     0.0701,
+     0.2384
+    ],
+    "share": 0.1491,
+    "years": 161
+   }
+  },
+  "20": {
+   "controls": {
+    "hits": 916,
+    "range_95": [
+     0.0104,
+     0.0218
+    ],
+    "share": 0.0159,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 496,
+    "range_95": [
+     0.0206,
+     0.0544
+    ],
+    "share": 0.0358,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 30,
+    "range_95": [
+     0.0484,
+     0.1327
+    ],
+    "share": 0.0875,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 10,
+    "range_95": [
+     0.0207,
+     0.1011
+    ],
+    "share": 0.0549,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 20,
+    "range_95": [
+     0.0555,
+     0.1948
+    ],
+    "share": 0.1242,
+    "years": 161
+   }
+  },
+  "26": {
+   "controls": {
+    "hits": 540,
+    "range_95": [
+     0.0057,
+     0.0142
+    ],
+    "share": 0.0094,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 309,
+    "range_95": [
+     0.0114,
+     0.0358
+    ],
+    "share": 0.0223,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 19,
+    "range_95": [
+     0.0288,
+     0.0841
+    ],
+    "share": 0.0554,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 6,
+    "range_95": [
+     0.0109,
+     0.0601
+    ],
+    "share": 0.033,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 13,
+    "range_95": [
+     0.0299,
+     0.1373
+    ],
+    "share": 0.0807,
+    "years": 161
+   }
+  },
+  "30": {
+   "controls": {
+    "hits": 387,
+    "range_95": [
+     0.0039,
+     0.0104
+    ],
+    "share": 0.0067,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 226,
+    "range_95": [
+     0.0079,
+     0.0272
+    ],
+    "share": 0.0163,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 13,
+    "range_95": [
+     0.015,
+     0.0673
+    ],
+    "share": 0.0379,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 3,
+    "range_95": [
+     0.0,
+     0.0398
+    ],
+    "share": 0.0165,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 10,
+    "range_95": [
+     0.0183,
+     0.1183
+    ],
+    "share": 0.0621,
+    "years": 161
+   }
+  },
+  "5": {
+   "controls": {
+    "hits": 9488,
+    "range_95": [
+     0.1448,
+     0.1874
+    ],
+    "share": 0.1651,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 2993,
+    "range_95": [
+     0.1773,
+     0.2626
+    ],
+    "share": 0.2161,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 103,
+    "range_95": [
+     0.2406,
+     0.361
+    ],
+    "share": 0.3003,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 50,
+    "range_95": [
+     0.1949,
+     0.3617
+    ],
+    "share": 0.2747,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 53,
+    "range_95": [
+     0.2595,
+     0.4072
+    ],
+    "share": 0.3292,
+    "years": 161
+   }
+  }
+ },
+ "by_water_year_at_10": {
+  "2020": {
+   "controls": {
+    "hits": 78,
+    "range_95": [
+     0.0092,
+     0.0642
+    ],
+    "share": 0.0294,
+    "years": 2653
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 19,
+    "range_95": [
+     0.0202,
+     0.1317
+    ],
+    "share": 0.0494,
+    "years": 385
+   },
+   "slides_all": {
+    "hits": 5,
+    "range_95": [
+     0.1111,
+     0.5
+    ],
+    "share": 0.2778,
+    "years": 18
+   },
+   "slides_not_seen": {
+    "hits": 4,
+    "range_95": [
+     0.1111,
+     0.7778
+    ],
+    "share": 0.4444,
+    "years": 9
+   },
+   "slides_seen": {
+    "hits": 1,
+    "range_95": [
+     0.0,
+     0.3333
+    ],
+    "share": 0.1111,
+    "years": 9
+   }
+  },
+  "2021": {
+   "controls": {
+    "hits": 290,
+    "range_95": [
+     0.0269,
+     0.0587
+    ],
+    "share": 0.0409,
+    "years": 7096
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 95,
+    "range_95": [
+     0.0298,
+     0.1107
+    ],
+    "share": 0.0609,
+    "years": 1561
+   },
+   "slides_all": {
+    "hits": 4,
+    "range_95": [
+     0.025,
+     0.2105
+    ],
+    "share": 0.1026,
+    "years": 39
+   },
+   "slides_not_seen": {
+    "hits": 2,
+    "range_95": [
+     0.0,
+     0.2273
+    ],
+    "share": 0.0909,
+    "years": 22
+   },
+   "slides_seen": {
+    "hits": 2,
+    "range_95": [
+     0.0,
+     0.2941
+    ],
+    "share": 0.1176,
+    "years": 17
+   }
+  },
+  "2022": {
+   "controls": {
+    "hits": 226,
+    "range_95": [
+     0.016,
+     0.0369
+    ],
+    "share": 0.0245,
+    "years": 9239
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 97,
+    "range_95": [
+     0.0244,
+     0.0661
+    ],
+    "share": 0.0415,
+    "years": 2335
+   },
+   "slides_all": {
+    "hits": 10,
+    "range_95": [
+     0.0908,
+     0.3077
+    ],
+    "share": 0.1887,
+    "years": 53
+   },
+   "slides_not_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0345,
+     0.3103
+    ],
+    "share": 0.1724,
+    "years": 29
+   },
+   "slides_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0455,
+     0.3913
+    ],
+    "share": 0.2083,
+    "years": 24
+   }
+  },
+  "2023": {
+   "controls": {
+    "hits": 584,
+    "range_95": [
+     0.0404,
+     0.0813
+    ],
+    "share": 0.0603,
+    "years": 9677
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 224,
+    "range_95": [
+     0.058,
+     0.1351
+    ],
+    "share": 0.0926,
+    "years": 2420
+   },
+   "slides_all": {
+    "hits": 15,
+    "range_95": [
+     0.1525,
+     0.3622
+    ],
+    "share": 0.25,
+    "years": 60
+   },
+   "slides_not_seen": {
+    "hits": 7,
+    "range_95": [
+     0.0968,
+     0.3871
+    ],
+    "share": 0.2258,
+    "years": 31
+   },
+   "slides_seen": {
+    "hits": 8,
+    "range_95": [
+     0.125,
+     0.4445
+    ],
+    "share": 0.2759,
+    "years": 29
+   }
+  },
+  "2024": {
+   "controls": {
+    "hits": 959,
+    "range_95": [
+     0.0636,
+     0.1308
+    ],
+    "share": 0.0939,
+    "years": 10214
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 424,
+    "range_95": [
+     0.094,
+     0.2442
+    ],
+    "share": 0.1636,
+    "years": 2592
+   },
+   "slides_all": {
+    "hits": 11,
+    "range_95": [
+     0.0952,
+     0.2698
+    ],
+    "share": 0.1746,
+    "years": 63
+   },
+   "slides_not_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0286,
+     0.2571
+    ],
+    "share": 0.1429,
+    "years": 35
+   },
+   "slides_seen": {
+    "hits": 6,
+    "range_95": [
+     0.0741,
+     0.3704
+    ],
+    "share": 0.2143,
+    "years": 28
+   }
+  },
+  "2025": {
+   "controls": {
+    "hits": 467,
+    "range_95": [
+     0.0318,
+     0.0593
+    ],
+    "share": 0.0452,
+    "years": 10340
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 213,
+    "range_95": [
+     0.0481,
+     0.1202
+    ],
+    "share": 0.0796,
+    "years": 2677
+   },
+   "slides_all": {
+    "hits": 11,
+    "range_95": [
+     0.0896,
+     0.2656
+    ],
+    "share": 0.1692,
+    "years": 65
+   },
+   "slides_not_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0286,
+     0.2571
+    ],
+    "share": 0.1389,
+    "years": 36
+   },
+   "slides_seen": {
+    "hits": 6,
+    "range_95": [
+     0.069,
+     0.3571
+    ],
+    "share": 0.2069,
+    "years": 29
+   }
+  },
+  "2026": {
+   "controls": {
+    "hits": 670,
+    "range_95": [
+     0.0519,
+     0.1148
+    ],
+    "share": 0.0814,
+    "years": 8236
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 305,
+    "range_95": [
+     0.0959,
+     0.2416
+    ],
+    "share": 0.1623,
+    "years": 1879
+   },
+   "slides_all": {
+    "hits": 8,
+    "range_95": [
+     0.0681,
+     0.3111
+    ],
+    "share": 0.1778,
+    "years": 45
+   },
+   "slides_not_seen": {
+    "hits": 3,
+    "range_95": [
+     0.0,
+     0.3
+    ],
+    "share": 0.15,
+    "years": 20
+   },
+   "slides_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0417,
+     0.3846
+    ],
+    "share": 0.2,
+    "years": 25
+   }
+  }
+ },
+ "caveat": "Slides count as 'seen' using their whole record, so a slide that sped up is more likely to be in that group: the seen group's share is flattered. A speed-up is not a failure; no failure dates are known for these slides.",
+ "kind": "measurement (training half only)",
+ "sites": {
+  "controls": 89,
+  "controls_at_least_as_noisy": 64,
+  "slides_all": 70,
+  "slides_not_seen": 39,
+  "slides_seen": 31
+ },
+ "slow_downs_by_threshold": {
+  "10": {
+   "controls": {
+    "hits": 2708,
+    "range_95": [
+     0.0357,
+     0.0603
+    ],
+    "share": 0.0471,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 1290,
+    "range_95": [
+     0.0668,
+     0.1248
+    ],
+    "share": 0.0931,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 60,
+    "range_95": [
+     0.1343,
+     0.2168
+    ],
+    "share": 0.1749,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 24,
+    "range_95": [
+     0.0785,
+     0.1854
+    ],
+    "share": 0.1319,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 36,
+    "range_95": [
+     0.1602,
+     0.2857
+    ],
+    "share": 0.2236,
+    "years": 161
+   }
+  },
+  "15": {
+   "controls": {
+    "hits": 1397,
+    "range_95": [
+     0.0165,
+     0.0327
+    ],
+    "share": 0.0243,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 697,
+    "range_95": [
+     0.0315,
+     0.0731
+    ],
+    "share": 0.0503,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 29,
+    "range_95": [
+     0.0519,
+     0.1228
+    ],
+    "share": 0.0845,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 9,
+    "range_95": [
+     0.0215,
+     0.0852
+    ],
+    "share": 0.0495,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 20,
+    "range_95": [
+     0.0629,
+     0.1854
+    ],
+    "share": 0.1242,
+    "years": 161
+   }
+  },
+  "20": {
+   "controls": {
+    "hits": 836,
+    "range_95": [
+     0.0097,
+     0.0195
+    ],
+    "share": 0.0146,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 421,
+    "range_95": [
+     0.0177,
+     0.0475
+    ],
+    "share": 0.0304,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 12,
+    "range_95": [
+     0.0134,
+     0.0621
+    ],
+    "share": 0.035,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 3,
+    "range_95": [
+     0.0,
+     0.0376
+    ],
+    "share": 0.0165,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 9,
+    "range_95": [
+     0.0131,
+     0.1078
+    ],
+    "share": 0.0559,
+    "years": 161
+   }
+  },
+  "26": {
+   "controls": {
+    "hits": 475,
+    "range_95": [
+     0.0053,
+     0.0115
+    ],
+    "share": 0.0083,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 239,
+    "range_95": [
+     0.0093,
+     0.0267
+    ],
+    "share": 0.0173,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 6,
+    "range_95": [
+     0.0028,
+     0.0381
+    ],
+    "share": 0.0175,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 0,
+    "range_95": [
+     0.0,
+     0.0
+    ],
+    "share": 0.0,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 6,
+    "range_95": [
+     0.0057,
+     0.0803
+    ],
+    "share": 0.0373,
+    "years": 161
+   }
+  },
+  "30": {
+   "controls": {
+    "hits": 338,
+    "range_95": [
+     0.0037,
+     0.0082
+    ],
+    "share": 0.0059,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 171,
+    "range_95": [
+     0.0068,
+     0.0192
+    ],
+    "share": 0.0123,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 5,
+    "range_95": [
+     0.0,
+     0.0355
+    ],
+    "share": 0.0146,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 0,
+    "range_95": [
+     0.0,
+     0.0
+    ],
+    "share": 0.0,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 5,
+    "range_95": [
+     0.0,
+     0.0723
+    ],
+    "share": 0.0311,
+    "years": 161
+   }
+  },
+  "5": {
+   "controls": {
+    "hits": 8213,
+    "range_95": [
+     0.1283,
+     0.1602
+    ],
+    "share": 0.1429,
+    "years": 57455
+   },
+   "controls_at_least_as_noisy": {
+    "hits": 2980,
+    "range_95": [
+     0.1781,
+     0.2567
+    ],
+    "share": 0.2152,
+    "years": 13849
+   },
+   "slides_all": {
+    "hits": 103,
+    "range_95": [
+     0.2456,
+     0.3477
+    ],
+    "share": 0.3003,
+    "years": 343
+   },
+   "slides_not_seen": {
+    "hits": 44,
+    "range_95": [
+     0.1748,
+     0.3155
+    ],
+    "share": 0.2418,
+    "years": 182
+   },
+   "slides_seen": {
+    "hits": 59,
+    "range_95": [
+     0.2866,
+     0.44
+    ],
+    "share": 0.3665,
+    "years": 161
+   }
+  }
+ },
+ "title": "Do known slow landslides speed up more than the ground beside them?"
+}
