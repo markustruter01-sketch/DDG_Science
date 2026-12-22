@@ -40,7 +40,7 @@ TIME_BUDGET_S = 40 * 60
 # product list, no movement values) run before the question locks? For the held-out half only after Fable's review says so.
 JOBS = {"slow-sight-v1": {"half": "train", "root": OUT, "geometry_ok": True},
         "slow-speedup-v1": {"half": "heldout", "root": Path("radar") / "slow_heldout",
-                            "geometry_ok": True}   # cleared by the review of 23 Dec 2026}
+                            "geometry_ok": True}}   # cleared by the review of 23 Dec 2026}
 
 
 def listing(sites: pd.DataFrame, search=cmr.search) -> dict[int, list[dict]]:

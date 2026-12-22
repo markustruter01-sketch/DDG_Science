@@ -46,3 +46,16 @@ def test_held_out_half_is_not_touched_before_lock(tmp_path, monkeypatch):
         raise AssertionError("must not search")
     rep = L.load(tmp_path, search=boom, reg_dir=tmp_path)
     assert "nothing read" in rep["jobs"]["slow-speedup-v1"]["skipped"] and L.open_jobs(tmp_path, tmp_path) == []
+
+
+def test_a_result_resting_on_the_worst_noise_year_fails():
+    t = _t(0)
+    first = (t.kind == "slide") & (t.water_year == 2022) & (t.block.str[1:].astype(int) < 30)
+    t.loc[first, "speedup"] = 60.0                                       # all the speed-ups in one year
+    t.loc[(t.kind == "control") & (t.water_year == 2022) & (t.cell == "0:0"), "speedup"] = 40.0    # and ground flags that year too
+    r = D.judge(t, {**TH, "max_held_out_false_alarms_per_site_year": 1})
+    assert r["worst_control_year"] == 2022 and r["sign_test_p"] < 0.05 and not r["criteria"]["2_speed_ups_beat_slow_downs"]
+
+
+def test_leaked_slides_are_excluded():
+    assert "wc456" in TH["excluded_sites"] and len(TH["excluded_sites"]) == 19

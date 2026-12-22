@@ -94,7 +94,7 @@ def test_coverage_counts_pixels_inside_the_outline():
     assert S.best_cell(cov, 0, 0)[:2] == (2, 3)
 
 
-def test_loader_freezes_files_after_lock(tmp_path):
+def test_loader_freezes_files_after_lock(tmp_path, monkeypatch):
     from watchtower.loaders import opera_disp_slow as L
     (tmp_path / "context").mkdir()
     pd.DataFrame([{"name": "wc1", "flag": 3, "lat": 41.0, "lon": -123.0, "area_m2": 1, "seen_by": "both"}]).to_csv(
@@ -108,7 +108,8 @@ def test_loader_freezes_files_after_lock(tmp_path):
     before = (tmp_path / "radar" / "slow" / "frames.json").read_bytes()
     boom = lambda *a, **k: (_ for _ in ()).throw(AssertionError("listing must not be searched after lock"))  # noqa: E731
     import watchtower.loaders.opera_disp_slow as mod
-    mod.require_loadable = lambda sid: None
+    monkeypatch.setattr(mod, "require_loadable", lambda sid: None)
+    monkeypatch.setattr(mod, "JOBS", {"slow-sight-v1": mod.JOBS["slow-sight-v1"]})
     rep = L.load(tmp_path, search=boom, reg_dir=reg, workers=1)
     assert rep["jobs"]["slow-sight-v1"]["product_reads_left"] == 0 and (tmp_path / "radar" / "slow" / "frames.json").read_bytes() == before
 
