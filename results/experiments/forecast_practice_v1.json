@@ -1,0 +1,296 @@
+{
+ "kind": "measurement (history already opened)",
+ "note": "A rehearsal on known history. The live league decides.",
+ "starts": 948,
+ "table": [
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 0,
+   "model": "nothing_changes",
+   "tried": 858,
+   "typical_miss_mm_ordinary": 3.05,
+   "typical_miss_mm_slide": 3.15
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 14,
+   "model": "same_speed",
+   "tried": 858,
+   "typical_miss_mm_ordinary": 3.2,
+   "typical_miss_mm_slide": 3.5
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 17,
+   "model": "robust_speed",
+   "tried": 858,
+   "typical_miss_mm_ordinary": 3.15,
+   "typical_miss_mm_slide": 3.65
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 15,
+   "model": "fading_speed",
+   "tried": 858,
+   "typical_miss_mm_ordinary": 3.1,
+   "typical_miss_mm_slide": 3.2
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 20,
+   "model": "seasons",
+   "tried": 856,
+   "typical_miss_mm_ordinary": 3.1,
+   "typical_miss_mm_slide": 3.2
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 19,
+   "model": "look_alike",
+   "tried": 857,
+   "typical_miss_mm_ordinary": 3.2,
+   "typical_miss_mm_slide": 3.35
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 23,
+   "model": "reservoir",
+   "tried": 857,
+   "typical_miss_mm_ordinary": 3.15,
+   "typical_miss_mm_slide": 3.2
+  },
+  {
+   "days_ahead": 12,
+   "frames": 41,
+   "frames_won": 33,
+   "model": "crowd",
+   "tried": 858,
+   "typical_miss_mm_ordinary": 2.9,
+   "typical_miss_mm_slide": 3.1
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 0,
+   "model": "nothing_changes",
+   "tried": 879,
+   "typical_miss_mm_ordinary": 3.4,
+   "typical_miss_mm_slide": 3.27
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 14,
+   "model": "same_speed",
+   "tried": 879,
+   "typical_miss_mm_ordinary": 3.6,
+   "typical_miss_mm_slide": 3.68
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 16,
+   "model": "robust_speed",
+   "tried": 879,
+   "typical_miss_mm_ordinary": 3.15,
+   "typical_miss_mm_slide": 4.05
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 12,
+   "model": "fading_speed",
+   "tried": 879,
+   "typical_miss_mm_ordinary": 3.5,
+   "typical_miss_mm_slide": 3.42
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 21,
+   "model": "seasons",
+   "tried": 877,
+   "typical_miss_mm_ordinary": 3.1,
+   "typical_miss_mm_slide": 3.33
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 17,
+   "model": "look_alike",
+   "tried": 878,
+   "typical_miss_mm_ordinary": 3.8,
+   "typical_miss_mm_slide": 3.8
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 22,
+   "model": "reservoir",
+   "tried": 878,
+   "typical_miss_mm_ordinary": 3.55,
+   "typical_miss_mm_slide": 3.4
+  },
+  {
+   "days_ahead": 36,
+   "frames": 42,
+   "frames_won": 31,
+   "model": "crowd",
+   "tried": 879,
+   "typical_miss_mm_ordinary": 3.15,
+   "typical_miss_mm_slide": 3.2
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 0,
+   "model": "nothing_changes",
+   "tried": 843,
+   "typical_miss_mm_ordinary": 3.75,
+   "typical_miss_mm_slide": 4.2
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 15,
+   "model": "same_speed",
+   "tried": 843,
+   "typical_miss_mm_ordinary": 4.16,
+   "typical_miss_mm_slide": 4.1
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 26,
+   "model": "robust_speed",
+   "tried": 843,
+   "typical_miss_mm_ordinary": 3.55,
+   "typical_miss_mm_slide": 3.98
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 12,
+   "model": "fading_speed",
+   "tried": 843,
+   "typical_miss_mm_ordinary": 4.05,
+   "typical_miss_mm_slide": 4.25
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 28,
+   "model": "seasons",
+   "tried": 841,
+   "typical_miss_mm_ordinary": 3.5,
+   "typical_miss_mm_slide": 3.83
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 17,
+   "model": "look_alike",
+   "tried": 842,
+   "typical_miss_mm_ordinary": 4.29,
+   "typical_miss_mm_slide": 4.15
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 19,
+   "model": "reservoir",
+   "tried": 842,
+   "typical_miss_mm_ordinary": 3.8,
+   "typical_miss_mm_slide": 3.91
+  },
+  {
+   "days_ahead": 90,
+   "frames": 42,
+   "frames_won": 27,
+   "model": "crowd",
+   "tried": 843,
+   "typical_miss_mm_ordinary": 3.43,
+   "typical_miss_mm_slide": 3.65
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 0,
+   "model": "nothing_changes",
+   "tried": 709,
+   "typical_miss_mm_ordinary": 3.87,
+   "typical_miss_mm_slide": 4.45
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 11,
+   "model": "same_speed",
+   "tried": 709,
+   "typical_miss_mm_ordinary": 4.45,
+   "typical_miss_mm_slide": 4.0
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 17,
+   "model": "robust_speed",
+   "tried": 709,
+   "typical_miss_mm_ordinary": 3.65,
+   "typical_miss_mm_slide": 4.7
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 13,
+   "model": "fading_speed",
+   "tried": 709,
+   "typical_miss_mm_ordinary": 4.2,
+   "typical_miss_mm_slide": 3.9
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 22,
+   "model": "seasons",
+   "tried": 707,
+   "typical_miss_mm_ordinary": 3.4,
+   "typical_miss_mm_slide": 3.55
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 15,
+   "model": "look_alike",
+   "tried": 708,
+   "typical_miss_mm_ordinary": 4.31,
+   "typical_miss_mm_slide": 4.38
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 21,
+   "model": "reservoir",
+   "tried": 708,
+   "typical_miss_mm_ordinary": 3.92,
+   "typical_miss_mm_slide": 3.52
+  },
+  {
+   "days_ahead": 180,
+   "frames": 38,
+   "frames_won": 29,
+   "model": "crowd",
+   "tried": 709,
+   "typical_miss_mm_ordinary": 3.62,
+   "typical_miss_mm_slide": 3.4
+  }
+ ],
+ "title": "Forecast practice"
+}

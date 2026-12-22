@@ -1,0 +1,296 @@
+{
+ "blocks": 257,
+ "budget": 0.01,
+ "caveat": "Planted run-ups are cleaner than real ones: read this as a ranking, not a promise. Catch rates include alarms the quiet ground would have raised in those 90 days anyway (at most about the budget).",
+ "cells": 1021,
+ "kind": "measurement (planted run-ups on training ground)",
+ "real_training_failures": {
+  "Bend in the curve": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 0,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0020468376987996433,
+   "quiet_site_years": 488.56
+  },
+  "Betting against quiet": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 0,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0020468376987996433,
+   "quiet_site_years": 488.56
+  },
+  "Chaos: critical slowing down": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 0,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0020468376987996433,
+   "quiet_site_years": 488.56
+  },
+  "Failure-shape filter": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 1,
+     "events": 22
+    }
+   },
+   "caught": 1,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0,
+   "quiet_site_years": 488.56
+  },
+  "Left its own track": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 0,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0,
+   "quiet_site_years": 488.56
+  },
+  "Recent speed only (baseline)": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 0,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 0,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0020468376987996433,
+   "quiet_site_years": 488.56
+  },
+  "Speed change (detector v0)": {
+   "by_hazard": {
+    "landslide": {
+     "caught": 1,
+     "events": 308
+    },
+    "volcano": {
+     "caught": 0,
+     "events": 22
+    }
+   },
+   "caught": 1,
+   "events": 330,
+   "false_alarms_per_site_year": 0.0,
+   "quiet_site_years": 488.56
+  }
+ },
+ "site_years": 6672.4,
+ "table": [
+  {
+   "caught": {
+    "10": 0.06,
+    "20": 0.334,
+    "40": 0.749,
+    "80": 0.929
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.246,
+    "inverse velocity 40 mm": 0.662,
+    "steady ramp 20 mm": 0.288,
+    "steady ramp 40 mm": 0.675
+   },
+   "false_alarms_per_site_year": 0.0099,
+   "level_all_ground": 8.233388887348656,
+   "mean_catch": 0.518,
+   "method": "Failure-shape filter",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.015,
+    "20": 0.1,
+    "40": 0.435,
+    "80": 0.8
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.053,
+    "inverse velocity 40 mm": 0.314,
+    "steady ramp 20 mm": 0.203,
+    "steady ramp 40 mm": 0.64
+   },
+   "false_alarms_per_site_year": 0.0099,
+   "level_all_ground": 9.170649706753963,
+   "mean_catch": 0.337,
+   "method": "Speed change (detector v0)",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.006,
+    "20": 0.068,
+    "40": 0.395,
+    "80": 0.723
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.028,
+    "inverse velocity 40 mm": 0.228,
+    "steady ramp 20 mm": 0.254,
+    "steady ramp 40 mm": 0.655
+   },
+   "false_alarms_per_site_year": 0.0103,
+   "level_all_ground": 18.988772079822418,
+   "mean_catch": 0.298,
+   "method": "Twin site",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.004,
+    "20": 0.024,
+    "40": 0.22,
+    "80": 0.667
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.01,
+    "inverse velocity 40 mm": 0.109,
+    "steady ramp 20 mm": 0.121,
+    "steady ramp 40 mm": 0.496
+   },
+   "false_alarms_per_site_year": 0.0106,
+   "level_all_ground": 17.700123167919,
+   "mean_catch": 0.229,
+   "method": "Left its own track",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.001,
+    "20": 0.03,
+    "40": 0.219,
+    "80": 0.63
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.014,
+    "inverse velocity 40 mm": 0.122,
+    "steady ramp 20 mm": 0.006,
+    "steady ramp 40 mm": 0.071
+   },
+   "false_alarms_per_site_year": 0.0106,
+   "level_all_ground": 2.4506279238364774,
+   "mean_catch": 0.22,
+   "method": "Chaos: critical slowing down",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.008,
+    "20": 0.023,
+    "40": 0.15,
+    "80": 0.594
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.012,
+    "inverse velocity 40 mm": 0.066,
+    "steady ramp 20 mm": 0.076,
+    "steady ramp 40 mm": 0.382
+   },
+   "false_alarms_per_site_year": 0.01,
+   "level_all_ground": 21.882124999767047,
+   "mean_catch": 0.193,
+   "method": "Flock: neighbours move together",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.007,
+    "20": 0.017,
+    "40": 0.113,
+    "80": 0.462
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.013,
+    "inverse velocity 40 mm": 0.091,
+    "steady ramp 20 mm": 0.081,
+    "steady ramp 40 mm": 0.372
+   },
+   "false_alarms_per_site_year": 0.0093,
+   "level_all_ground": 64.43418796471303,
+   "mean_catch": 0.15,
+   "method": "Betting against quiet",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.005,
+    "20": 0.019,
+    "40": 0.047,
+    "80": 0.062
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.012,
+    "inverse velocity 40 mm": 0.05,
+    "steady ramp 20 mm": 0.057,
+    "steady ramp 40 mm": 0.214
+   },
+   "false_alarms_per_site_year": 0.0108,
+   "level_all_ground": 11.429684955581541,
+   "mean_catch": 0.033,
+   "method": "Bend in the curve",
+   "tried": 1021
+  },
+  {
+   "caught": {
+    "10": 0.004,
+    "20": 0.011,
+    "40": 0.015,
+    "80": 0.009
+   },
+   "caught_other_shapes": {
+    "inverse velocity 20 mm": 0.017,
+    "inverse velocity 40 mm": 0.035,
+    "steady ramp 20 mm": 0.123,
+    "steady ramp 40 mm": 0.449
+   },
+   "false_alarms_per_site_year": 0.0106,
+   "level_all_ground": 15.346475660606142,
+   "mean_catch": 0.01,
+   "method": "Recent speed only (baseline)",
+   "tried": 1021
+  }
+ ],
+ "title": "Nine ways to spot a run-up, side by side"
+}

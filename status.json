@@ -1,5 +1,5 @@
 {
- "code_commit": "c461009703ed92d5504f75b3519255c75bd87f23",
+ "code_commit": "20740ecc582ff08121d6666d98038db4114c8780",
  "counters": {
   "labels": 1626051,
   "labelsGradeA": 65209,
@@ -12,13 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-22T20:31:43.325482+00:00",
+ "generated_at": "2026-12-22T23:40:33.560490+00:00",
  "loads": [
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.1,
+   "minutes": 0.0,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -37,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 1.7,
+   "minutes": 1.8,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -97,22 +97,29 @@
      "product_reads_this_run": 0
     },
     "slow-speedup-v1": {
-     "chosen_frames": 43,
-     "coverage_failed_frames": [],
-     "frames_listed": 91,
-     "movement_reads": "not started: slow-speedup-v1 is not locked",
-     "product_reads_planned": 10859,
-     "sites": 314,
-     "sites_coverage_at_least_half": 223,
-     "sites_with_a_frame": 314,
-     "static_failed_frames": 0,
-     "static_failures_sample": [],
-     "static_sites_read": 1164
+     "failed": 0,
+     "failures_sample": [],
+     "megabytes_fetched": 0.0,
+     "movement_reads": "by workflow slow-read.yml",
+     "product_reads_left": 0,
+     "product_reads_this_run": 0
     }
    },
-   "minutes": 2.9,
+   "minutes": 0.0,
    "ok": true,
    "source_id": "opera_disp_slow"
+  },
+  {
+   "blocks": 267,
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 43,
+   "megabytes_fetched": 209.2,
+   "minutes": 1.3,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 23,
+   "source_id": "opera_disp_live"
   },
   {
    "failed": 0,
@@ -237,6 +244,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51161476107",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51199318494",
  "schema": 1
 }
