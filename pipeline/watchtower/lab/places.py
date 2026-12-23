@@ -6,6 +6,10 @@ Movement is the cell minus its block's background, along the satellite's line of
 slow_sight.site_series. A cell is drawn on its longest unbroken piece only, with zero at that piece's first five dates; a piece that
 starts more than 180 days after the block's usual start is left empty, because its zero would not compare.
 A picture of published values. It adds no result.
+
+Held-out ground is never drawn (handoff D60; audit of 24 Dec 2026): a block around an open place can also cover slides of the
+held-out half of slow-v1, or held-out event sites. Every cell within HIDE_M of one of those is left empty. The place's own
+watched cell is kept: it belongs to the open site.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from watchtower.radar.tiles import CELL, GRID
 INDEX, OUT = Path("results") / "places.json", Path("results") / "places"
 LATE_START_DAYS = 180
 MIN_DATES = 12
+HIDE_M = 500
 WORD = {"observable": "see", "thin": "thin", "blind": "blind"}
 
 
@@ -73,6 +78,19 @@ def corners(lon: float, lat: float, ss: dict) -> list[list[float]]:
     return [[round(c, 5) for c in back.transform(west + a * side, north - b * side)] for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
 
 
+def hidden_cells(lon: float, lat: float, ss: dict, boxes: list[tuple], points: list[tuple]) -> set[tuple[int, int]]:
+    """Cells within HIDE_M of a held-out slide's outline box or of a held-out event site."""
+    near = [b for b in boxes if b[0] - 0.12 <= lon <= b[2] + 0.12 and b[1] - 0.12 <= lat <= b[3] + 0.12]
+    near += [(x, y, x, y) for x, y in points if abs(x - lon) <= 0.12 and abs(y - lat) <= 0.12]
+    out = set()
+    for c in ss["cells"]:
+        if near and c != tuple(ss["site_cell"]):
+            lo, la = S.cell_lonlat(lon, lat, ss, c[0], c[1], ss["pixel_m"])
+            if min(S.bbox_distance_m(lo, la, b) for b in near) < HIDE_M:
+                out.add(c)
+    return out
+
+
 def _read(paths: list[Path]):
     """Rows and grids of the files that exist; own = the row comes from the first (historic) file."""
     metas, grids = [], []
@@ -99,7 +117,11 @@ def run(data_dir: Path) -> dict:
     choice = json.loads((data_dir / th["frame_choice_file"]).read_text())["by_site"]
     gj = json.loads(gzip.decompress((data_dir / "context" / "usgs_slow_landslides.geojson.gz").read_bytes()))
     rings = {f["properties"]["name"]: f["geometry"]["coordinates"] for f in gj["features"] if f["geometry"]}
+    from watchtower.suites import slow as slow_split
     inv = pd.read_csv(data_dir / S.CONTEXT).set_index("name")
+    shut = inv[[slow_split.held_out(n) for n in inv.index] & inv.min_lon.notna().to_numpy()]
+    boxes = [(r.min_lon, r.min_lat, r.max_lon, r.max_lat) for r in shut.itertuples()]
+    points, hidden = [], 0
     for r in pd.read_csv(data_dir / "results" / f"{S.ID}.sites.csv").itertuples():
         i = inv.loc[r.site]
         p = {"id": slug(r.site), "kind": "slow landslide", "title": f"Slow landslide {r.site}", "lat": round(i.lat, 4), "lon": round(i.lon, 4),
@@ -114,6 +136,8 @@ def run(data_dir: Path) -> dict:
         p = {"id": slug(r.site), "kind": kind, "title": str(r.type) if kind == "volcano" else str(r.type).capitalize(), "date": str(r.date)[:10],
              "lat": round(r.lat, 4), "lon": round(r.lon, 4), "class": WORD[r["class"]], "locked": bool(locked)}
         index.append(p)
+        if locked:
+            points.append((float(r.lon), float(r.lat)))
         if not locked and pd.notna(r.best_frame):
             jobs.setdefault(("event", int(r.best_frame)), []).append((r.site, p, r.lon, r.lat, None, None))
     made = 0
@@ -134,6 +158,9 @@ def run(data_dir: Path) -> dict:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 ss = S.site_series(m, grids, th, cell)
+            hide = hidden_cells(lon, lat, ss, boxes, points)
+            hidden += len(hide)
+            ss["cells"] = {c: v for c, v in ss["cells"].items() if c not in hide}
             mv = movement(ss)
             if mv is None:
                 continue
@@ -145,4 +172,5 @@ def run(data_dir: Path) -> dict:
             p.update(movement=True, moved_mm=here[-1] if here else None)
             made += 1
     write(data_dir / INDEX, index)
-    return {"places": len(index), "with_movement": made, "locked": sum(p["locked"] for p in index)}
+    return {"places": len(index), "with_movement": made, "locked": sum(p["locked"] for p in index),
+            "cells_hidden_as_held_out": hidden}

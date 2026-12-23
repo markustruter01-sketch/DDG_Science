@@ -86,3 +86,14 @@ def test_places_corners_are_the_block():
     nw, ne, se, sw = P.corners(-120.0, 40.0, {"row": 300, "col": 400, "block_row": 256, "block_col": 256})
     assert nw[1] > sw[1] and ne[0] > nw[0] and sw[1] < 40.0 < nw[1] and nw[0] < -120.0 < ne[0]
     assert abs((nw[1] - sw[1]) * 111.2 - 7.68) < 0.1
+
+
+def test_places_never_draw_held_out_ground():
+    from watchtower.lab import places as P
+    ss = {"cells": {(i, j): None for i in range(16) for j in range(16)}, "site_cell": (8, 8), "row": 128, "col": 128, "block_row": 0,
+          "block_col": 0, "pixel_m": 30.0}
+    lo, la = P.S.cell_lonlat(-120.0, 40.0, ss, 2, 3, 30.0)
+    hide = P.hidden_cells(-120.0, 40.0, ss, [(lo, la, lo, la)], [])
+    assert (2, 3) in hide and (8, 8) not in hide and (15, 15) not in hide and 1 < len(hide) < 16
+    own = P.S.cell_lonlat(-120.0, 40.0, ss, 8, 8, 30.0)
+    assert (8, 8) not in P.hidden_cells(-120.0, 40.0, ss, [], [own])      # the open site's own cell stays
