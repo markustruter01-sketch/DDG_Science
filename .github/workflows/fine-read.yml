@@ -1,0 +1,118 @@
+# WP1 "sharp eyes": 30 m pixels inside every TRAINING slide outline (watchtower.loaders.opera_disp_fine), split over up to 20
+# free public-repo runners. Reads exactly the frozen product list of slow-sight-v1. Run by hand; carries on where it stopped.
+name: Fine read (30 m, parallel)
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "only these frames, as a JSON list (a pilot); empty reads all that is left"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - id: p
+        env: { FRAMES: "${{ inputs.frames }}" }
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from pathlib import Path
+          from watchtower.loaders import opera_disp_fine as F
+          only = os.environ["FRAMES"].strip()
+          print("shards=" + json.dumps([[int(f) for f in json.loads(only)]] if only else F.shards(Path("data"))))
+          PY
+
+  read:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        frames: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - name: Read this shard's frames
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+          FRAMES: ${{ toJSON(matrix.frames) }}
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from watchtower.loaders import opera_disp_fine as F
+          fr = json.loads(os.environ["FRAMES"])
+          print(json.dumps(F.read(Path("data"), fr), indent=1))
+          Path("shard").mkdir()
+          for f in fr:
+              p = Path("data") / F.OUT / f"F{f}.npz"
+              if p.exists():
+                  shutil.copy(p, "shard")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fine-${{ strategy.job-index }}
+          path: shard/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  merge:
+    needs: [plan, read]
+    if: always() && needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: publish-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - uses: actions/download-artifact@v4
+        with: { path: shards, pattern: "fine-*", merge-multiple: true }
+      - name: Place shard files, count what is left, measure once complete
+        run: |
+          mkdir -p data/radar/fine && cp -r shards/. data/radar/fine/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from watchtower.lab import fine_sight
+          from watchtower.loaders import opera_disp_fine as F
+          d = Path("data")
+          if not (d / F.OUT / "layout.json").exists():
+              print(F.write_layout(d))
+          print("left", F.left(d))
+          if not (d / fine_sight.OUT).exists():
+              print(json.dumps(fine_sight.run(d), indent=1))
+          PY
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "fine-read $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data

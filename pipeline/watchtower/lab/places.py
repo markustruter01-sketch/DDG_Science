@@ -129,24 +129,35 @@ def check_sealed(data_dir: Path, boxes: list[tuple], points: list[tuple]) -> Non
                 raise RuntimeError(f"{f.name} shows held-out ground; not published")
 
 
+def event_is_locked(r) -> bool:
+    """A row of results/observability/events.csv. Both records of the split must say it is open."""
+    from watchtower.suites.split import held_out
+    return bool(r["split"] != "training" or held_out(r["lat"], r["lon"], str(r["date"])))
+
+
+def closed_ground(data_dir: Path) -> tuple[list[tuple], list[tuple]]:
+    """Everything held out: slide outline boxes (lon, lat) and event sites (lon, lat)."""
+    from watchtower.suites.slow import held_out
+    inv = pd.read_csv(data_dir / S.CONTEXT)
+    boxes = [(r.min_lon, r.min_lat, r.max_lon, r.max_lat) for r in inv.itertuples() if held_out(r.name) and pd.notna(r.min_lon)]
+    ev = pd.read_csv(data_dir / "results" / "observability" / "events.csv")
+    return boxes, [(float(r["lon"]), float(r["lat"])) for _, r in ev.iterrows() if event_is_locked(r)]
+
+
 def write(path: Path, doc) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n")
 
 
 def run(data_dir: Path) -> dict:
-    from watchtower.suites.split import held_out
     from watchtower.suites.tiles import TILES
     th = json.loads((S.REG_DIR / f"{S.ID}.json").read_text())["spec"]["thresholds"]
     index, jobs = [], {}
     choice = json.loads((data_dir / th["frame_choice_file"]).read_text())["by_site"]
     gj = json.loads(gzip.decompress((data_dir / "context" / "usgs_slow_landslides.geojson.gz").read_bytes()))
     rings = {f["properties"]["name"]: f["geometry"]["coordinates"] for f in gj["features"] if f["geometry"]}
-    from watchtower.suites import slow as slow_split
     inv = pd.read_csv(data_dir / S.CONTEXT).set_index("name")
-    shut = inv[[slow_split.held_out(n) for n in inv.index] & inv.min_lon.notna().to_numpy()]
-    boxes = [(r.min_lon, r.min_lat, r.max_lon, r.max_lat) for r in shut.itertuples()]
-    points, hidden = [], 0
+    (boxes, points), hidden = closed_ground(data_dir), 0
     for r in pd.read_csv(data_dir / "results" / f"{S.ID}.sites.csv").itertuples():
         i = inv.loc[r.site]
         p = {"id": slug(r.site), "kind": "slow landslide", "title": f"Slow landslide {r.site}", "lat": round(i.lat, 4), "lon": round(i.lon, 4),
@@ -156,13 +167,11 @@ def run(data_dir: Path) -> dict:
         if c and c.get("site_cell") is not None and r.usable_dates > 0:
             jobs.setdefault(("slow", int(c["frame"])), []).append((r.site, p, c["lon"], c["lat"], tuple(c["site_cell"]), rings.get(r.site)))
     for _, r in pd.read_csv(data_dir / "results" / "observability" / "events.csv").iterrows():
-        locked = r["split"] != "training" or held_out(r.lat, r.lon, str(r.date))      # both must say it is open
+        locked = event_is_locked(r)
         kind = "volcano" if r.hazard == "volcano" else "landslide"
         p = {"id": slug(r.site), "kind": kind, "title": str(r.type) if kind == "volcano" else str(r.type).capitalize(), "date": str(r.date)[:10],
              "lat": round(r.lat, 4), "lon": round(r.lon, 4), "class": WORD[r["class"]], "locked": bool(locked)}
         index.append(p)
-        if locked:
-            points.append((float(r.lon), float(r.lat)))
         if not locked and pd.notna(r.best_frame):
             jobs.setdefault(("event", int(r.best_frame)), []).append((r.site, p, r.lon, r.lat, None, None))
     made = 0
