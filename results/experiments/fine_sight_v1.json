@@ -1,0 +1,91 @@
+{
+ "both_usable": {
+  "seen_only_at_30": 17,
+  "seen_only_at_480": 5,
+  "slides": 83
+ },
+ "headline_recipe": "headline",
+ "noise_mm_on_ordinary_ground": {
+  "fastest_tenth": 1.6773704220594774,
+  "headline": 1.3628634679233276,
+  "short_wavelength": 1.362863467923327,
+  "whole_block_reference": 3.5119943211870375
+ },
+ "recipes_tried": 4,
+ "same_slides_at_30_m": {
+  "fastest_tenth": {
+   "ordinary_ground_share": 0.7505587792821834,
+   "seen": 93,
+   "seen_share": 0.96875,
+   "slides": 139,
+   "slides_with_controls": 94,
+   "usable": 96
+  },
+  "headline": {
+   "ordinary_ground_share": 0.013416075650118205,
+   "seen": 51,
+   "seen_share": 0.53125,
+   "slides": 139,
+   "slides_with_controls": 94,
+   "usable": 96
+  },
+  "short_wavelength": {
+   "ordinary_ground_share": 0.013416075650118205,
+   "seen": 53,
+   "seen_share": 0.5520833333333334,
+   "slides": 139,
+   "slides_with_controls": 94,
+   "usable": 96
+  },
+  "whole_block_reference": {
+   "ordinary_ground_share": 0.02434182248012035,
+   "seen": 51,
+   "seen_share": 0.53125,
+   "slides": 139,
+   "slides_with_controls": 94,
+   "usable": 96
+  }
+ },
+ "same_slides_at_480_m": {
+  "seen": 35,
+  "seen_share": 0.39325842696629215,
+  "usable": 89
+ },
+ "slides_measured": 302,
+ "speed_ratio_30_over_480_where_both_see": 0.8632449450044949,
+ "too_small_for_480_m": {
+  "fastest_tenth": {
+   "ordinary_ground_share": 0.5448973865640533,
+   "seen": 59,
+   "seen_share": 0.8082191780821918,
+   "slides": 86,
+   "slides_with_controls": 72,
+   "usable": 73
+  },
+  "headline": {
+   "ordinary_ground_share": 0.007666947250280583,
+   "seen": 36,
+   "seen_share": 0.4931506849315068,
+   "slides": 86,
+   "slides_with_controls": 72,
+   "usable": 73
+  },
+  "short_wavelength": {
+   "ordinary_ground_share": 0.009403058361391693,
+   "seen": 36,
+   "seen_share": 0.4931506849315068,
+   "slides": 86,
+   "slides_with_controls": 72,
+   "usable": 73
+  },
+  "whole_block_reference": {
+   "ordinary_ground_share": 0.01418292514182925,
+   "seen": 34,
+   "seen_share": 0.4657534246575342,
+   "slides": 86,
+   "slides_with_controls": 73,
+   "usable": 73
+  }
+ },
+ "what": "measurement on the training half, not a registered test"
+}
