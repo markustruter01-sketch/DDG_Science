@@ -1,0 +1,113 @@
+{
+ "budget": 0.01,
+ "failure_shape_on_slides": {
+  "false_alarms_per_site_year_at_logged_level": 0.0151,
+  "level_logged": 8.2334,
+  "level_that_meets_the_budget": 8.611,
+  "note": "Slides have real speed-ups, so some of these are not false. Use the higher level before any claim.",
+  "site_years": 1062.5,
+  "slide_cells": 188
+ },
+ "kind": "measurement (training half, already opened)",
+ "observable_places": 108,
+ "places": 161,
+ "series_at_observable_places": 228,
+ "table": [
+  {
+   "caught": 3,
+   "caught_sites": [
+    "usgsls-pt4803",
+    "usgsls-pt5376",
+    "usgsls-pt6116"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2018-10-15",
+    "2019-08-23",
+    "2020-12-10"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Speed change (detector v0)",
+   "p_after_counting_all_methods": 0.081
+  },
+  {
+   "caught": 2,
+   "caught_sites": [
+    "gvp-22380",
+    "usgsls-pt5378"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2019-09-24",
+    "2020-12-20"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Failure-shape filter",
+   "p_after_counting_all_methods": 0.548
+  },
+  {
+   "caught": 2,
+   "caught_sites": [
+    "usgsls-pt5371",
+    "usgsls-pt5375"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2019-07-14",
+    "2019-08-22"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Left its own track",
+   "p_after_counting_all_methods": 0.548
+  },
+  {
+   "caught": 1,
+   "caught_sites": [
+    "usgsls-pt6116"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2020-12-10"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Bend in the curve",
+   "p_after_counting_all_methods": 1.0
+  },
+  {
+   "caught": 1,
+   "caught_sites": [
+    "usgsls-pt5375"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2019-08-22"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Chaos: critical slowing down",
+   "p_after_counting_all_methods": 1.0
+  },
+  {
+   "caught": 1,
+   "caught_sites": [
+    "usgsls-pt5379"
+   ],
+   "expected_by_chance": 0.46,
+   "failure_dates": [
+    "2019-09-25"
+   ],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Betting against quiet",
+   "p_after_counting_all_methods": 1.0
+  },
+  {
+   "caught": 0,
+   "caught_sites": [],
+   "expected_by_chance": 0.46,
+   "failure_dates": [],
+   "false_alarms_per_site_year": 0.0082,
+   "method": "Recent speed only (baseline)",
+   "p_after_counting_all_methods": 1.0
+  }
+ ],
+ "title": "Real failures caught, counted by place"
+}
