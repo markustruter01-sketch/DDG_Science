@@ -76,16 +76,16 @@
   "data-delay": {
    "audience": "emergency managers, every user",
    "caveats": "Time from satellite pass to the file's stated production time, for passes in each frame's last 180 days. A warning cannot arrive sooner than the data does.",
-   "headline": "Products from the last six months were made a median 96 days after the satellite pass (range 8-190); the newest data we can read today is 33-45 days old",
+   "headline": "Products from the last six months were made a median 96 days after the satellite pass (range 8-190); the newest data we can read today is 33-46 days old",
    "numbers": {
     "max_days": 190.3,
     "median_days": 96.4,
     "min_days": 7.6,
     "newest_data_age_days": [
      33,
-     33,
+     34,
      40,
-     45
+     46
     ],
     "products": 112
    },
