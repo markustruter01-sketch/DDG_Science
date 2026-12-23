@@ -13,6 +13,8 @@ Added after the first run (23 Dec 2026), because its winner, the failure-shape f
 planted: (1) the same test with two shapes it was not built for (a steady ramp, and the 1/(time left) log curve of
 Fukuzono's inverse-velocity law); (2) the one-series methods on the REAL failures of the training half of the event suites.
 The first run's table is unchanged by these.
+Corrected 24 Dec 2026 (audit F2): (2) counted series as events and was too strict; it now lives in lab/real_failures.py.
+The block real_training_failures inside the published v1 file is superseded by real_failures_v2.json.
 """
 
 from __future__ import annotations
@@ -229,29 +231,6 @@ def level(q: list, years: float) -> float:
     return float(allv[lo]) if lo < len(allv) else np.inf
 
 
-def real_failures(data_dir: Path) -> dict:
-    """The one-series methods on the training half's real landslides and eruptions (already opened; never a result)."""
-    from watchtower.detectors import evaluate as E
-    from watchtower.suites.factory import split
-    from watchtower.suites.tiles import tile_series
-    train, _ = split(tile_series(data_dir))
-    out = {}
-    for name in ("Speed change (detector v0)", "Recent speed only (baseline)", "Left its own track", "Failure-shape filter", "Bend in the curve",
-                 "Chaos: critical slowing down", "Betting against quiet"):
-        fn = METHODS[name]
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            sc = [(s, *E.scores(s, lambda t, y, fn=fn: fn(t, y, None, None))) for s in train]
-        r = E.score_set(sc, E.calibrate(sc, BUDGET))
-        by = {}
-        for hz in sorted({s.hazard for s in train if s.kind == "event"}):
-            e = E.score_set([x for x in sc if x[0].kind == "event" and x[0].hazard == hz], E.calibrate(sc, BUDGET))["event"]
-            by[hz] = {"events": e["suites"], "caught": e["hits"]}
-        out[name] = {"events": r["event"]["suites"], "caught": r["event"]["hits"], "by_hazard": by,
-                     "false_alarms_per_site_year": r["quiet"]["alarms_per_site_year"], "quiet_site_years": r["quiet"]["site_years"]}
-    return out
-
-
 def run(data_dir: Path, workers: int = 2) -> dict:
     from concurrent.futures import ProcessPoolExecutor
     cells = load_cells(data_dir)
@@ -279,7 +258,7 @@ def run(data_dir: Path, workers: int = 2) -> dict:
     rows.sort(key=lambda r: -r["mean_catch"])
     doc = {"title": "Nine ways to spot a run-up, side by side", "kind": "measurement (planted run-ups on training ground)",
            "cells": len(R), "blocks": len(blocks), "site_years": round(sum(r["years"] for r in R), 1), "budget": BUDGET,
-           "table": rows, "real_training_failures": real_failures(data_dir) if (data_dir / "radar" / "tiles").exists() else None,
+           "table": rows,
            "caveat": "Planted run-ups are cleaner than real ones: read this as a ranking, not a promise. Catch rates "
                                     "include alarms the quiet ground would have raised in those 90 days anyway (at most about the budget)."}
     p = data_dir / OUT

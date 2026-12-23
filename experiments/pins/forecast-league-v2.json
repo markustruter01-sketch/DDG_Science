@@ -1,0 +1,1 @@
+{"code_sha256": "f61f5c3d3d433274922f07a84d96f846c4d9be8cc9258dda81a28764cb443c25", "taken_from_commit": "20740ec", "why": "Audit 24 Dec 2026, F3: the registration names the forecasters; this pins their code as it stood at the lock."}

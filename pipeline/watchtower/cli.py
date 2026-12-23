@@ -107,8 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         if (Path(args.data_dir) / slow_speedups.OUT).exists() is False and (Path(args.data_dir) / "results" / "slow-sight-v1.sites.csv").exists():
             slow_speedups.run(Path(args.data_dir))   # frozen training data: measured once
         from watchtower.forecast import live_league
-        from watchtower.lab import detector_league, places
-        for out, make in ((detector_league.OUT, detector_league.run), (live_league.PRACTICE, live_league.practice)):
+        from watchtower.lab import detector_league, places, real_failures
+        for out, make in ((detector_league.OUT, detector_league.run), (live_league.PRACTICE, live_league.practice),
+                          (real_failures.OUT, real_failures.run)):
             if not (Path(args.data_dir) / out).exists():   # measurements on frozen, already-opened data: made once
                 make(Path(args.data_dir))
         if (Path(args.data_dir) / "results" / "slow-sight-v1.sites.csv").exists():

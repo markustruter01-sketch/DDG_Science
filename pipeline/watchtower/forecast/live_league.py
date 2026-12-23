@@ -11,6 +11,8 @@ A forecast can only be scored on the same unbroken piece of the radar chain: if 
 
 from __future__ import annotations
 
+import hashlib
+import inspect
 import json
 import warnings
 from math import comb
@@ -20,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from watchtower.accuracy import slow_sight as S
+from watchtower.lab import detector_league as dl
 from watchtower.lab.detector_league import matched_filter
 from watchtower.ledger import chain
 from watchtower.loaders.opera_disp_live import OUT as LIVE
@@ -182,6 +185,17 @@ def cells(data_dir: Path, live: bool = True):
                 yield f, f"{f}:{ch['block_row']}:{ch['block_col']}", kind, c, ss["dates"][ok], v[ok], seg[ok]
 
 
+PIN = S.REG_DIR.parent / "pins" / f"{LEAGUE}.json"
+
+
+def code_pin() -> str:
+    """Hash of everything that turns a radar series into a forecast (audit 24 Dec 2026, F3). It must match the pin taken from the
+    code as it stood at the lock (commit 20740ec): a changed forecaster is a new league, not this one."""
+    parts = [str((HORIZONS, MIN_DATES, STEP, ENTRANTS, dl.RUNUP))]
+    parts += [inspect.getsource(f) for f in (_grid, *MODELS.values(), predict, cells, matched_filter, dl._noise, S.site_series, blocks)]
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
 def _entries(data_dir: Path) -> list[dict]:
     p = data_dir / CHAIN
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
@@ -191,6 +205,9 @@ def issue(data_dir: Path) -> int:
     """Forecast from the newest radar date of every cell that is not on the chain yet."""
     if not (S.REG_DIR / f"{LEAGUE}.json").exists():
         return 0
+    pin = code_pin()
+    if pin != json.loads(PIN.read_text())["code_sha256"]:
+        raise RuntimeError(f"{LEAGUE}: the forecasting code changed after the lock; no forecast issued")
     done = {(e["payload"]["block"], e["payload"]["kind"], e["payload"]["origin"]) for e in _entries(data_dir)}
     new = []
     for f, b, kind, c, dates, v, seg in cells(data_dir):
@@ -202,7 +219,7 @@ def issue(data_dir: Path) -> int:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             fs = matched_filter(t, v[now], None, None)
-        new.append({"league": LEAGUE, "frame": f, "block": b, "cell": [int(c[0]), int(c[1])], "kind": kind, "origin": o,
+        new.append({"league": LEAGUE, "frame": f, "block": b, "cell": [int(c[0]), int(c[1])], "kind": kind, "origin": o, "code": pin[:12],
                     "last_mm": round(float(v[-1]), 1), "values_mm": predict(t, v[now]),
                     "failure_shape_score": round(float(fs), 3) if np.isfinite(fs) else None})
     if new:

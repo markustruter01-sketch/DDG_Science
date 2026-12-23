@@ -50,7 +50,7 @@ export function LiveLeague() {
           <p className="note">Practice is a rehearsal, not proof. {p.data.starts} hidden starts on history already opened.</p>
         </Fold>
       )}
-      <p className="note">Nobody is called the winner before 1 April 2027 at the earliest. <a href="https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/forecast-league-v2.json" target="_blank" rel="noreferrer">See the locked rules</a>.</p>
+      <p className="note">Nobody is called the winner before 1 April 2027 at the earliest. The bar is strict: with 30 radar frames, a forecaster must win 25. A winner on that first date is unlikely. <a href="https://github.com/markustruter01-sketch/DDG_Science/blob/main/experiments/registered/forecast-league-v2.json" target="_blank" rel="noreferrer">See the locked rules</a>.</p>
     </section>
   );
 }

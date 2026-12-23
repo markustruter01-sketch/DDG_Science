@@ -30,6 +30,7 @@ INDEX, OUT = Path("results") / "places.json", Path("results") / "places"
 LATE_START_DAYS = 180
 MIN_DATES = 12
 HIDE_M = 500
+PIXEL_M = 30
 WORD = {"observable": "see", "thin": "thin", "blind": "blind"}
 
 
@@ -64,31 +65,36 @@ def movement(ss: dict) -> tuple[list[str], list[list]] | None:
     return names, [[None if not np.isfinite(x) else int(round(x)) for x in g.ravel()] for g in grid]
 
 
-def corners(lon: float, lat: float, ss: dict) -> list[list[float]]:
-    """Longitude and latitude of the block's outer corners: north-west, north-east, south-east, south-west. The block is square in
-    the product's UTM grid, taken here as the site's own UTM zone."""
+def ground(lon: float, lat: float, row) -> tuple[list[list[float]], np.ndarray]:
+    """The block on the map, from the product's own grid coordinates: outer corners (north-west, north-east, south-east,
+    south-west) and the lon, lat of all GRID x GRID cell centres. The files do not name their UTM zone, so it is the zone, of the
+    site's and its two neighbours, that puts the site on the pixel the reader chose. (Until 24 Dec 2026 the site's own zone was
+    assumed, which put blocks near a zone edge up to about 380 m off.)"""
     from pyproj import Transformer
-    zone = int((lon + 180) // 6) + 1
-    epsg = (32600 if lat >= 0 else 32700) + zone
-    x0, y0 = Transformer.from_crs(4326, epsg, always_xy=True).transform(lon, lat)
-    west = x0 - (ss["col"] - ss["block_col"] + 0.5) * 30
-    north = y0 + (ss["row"] - ss["block_row"] + 0.5) * 30
-    side = GRID * CELL * 30
-    back = Transformer.from_crs(epsg, 4326, always_xy=True)
-    return [[round(c, 5) for c in back.transform(west + a * side, north - b * side)] for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    px, py = row.x0 + (row.col - row.block_col) * PIXEL_M, row.y0 - (row.row - row.block_row) * PIXEL_M
+    own = int((lon + 180) // 6) + 1
+    best = None
+    for z in (own, own - 1, own + 1):
+        epsg = (32600 if lat >= 0 else 32700) + (z - 1) % 60 + 1
+        x, y = Transformer.from_crs(4326, epsg, always_xy=True).transform(lon, lat)
+        d = float(np.hypot(x - px, y - py))
+        if best is None or d < best[0]:
+            best = (d, epsg)
+    if best[0] > 2 * PIXEL_M:
+        raise RuntimeError(f"no UTM zone puts {lon}, {lat} on its pixel (closest {best[0]:.0f} m)")
+    back = Transformer.from_crs(best[1], 4326, always_xy=True)
+    west, north, side = row.x0 - PIXEL_M / 2, row.y0 + PIXEL_M / 2, GRID * CELL * PIXEL_M
+    out = [[round(c, 5) for c in back.transform(west + a * side, north - b * side)] for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    i, j = (np.indices((GRID, GRID)) + 0.5) * CELL * PIXEL_M
+    return out, np.stack(back.transform(west + j, north - i), axis=-1)
 
 
-def hidden_cells(lon: float, lat: float, ss: dict, boxes: list[tuple], points: list[tuple]) -> set[tuple[int, int]]:
-    """Cells within HIDE_M of a held-out slide's outline box or of a held-out event site."""
-    near = [b for b in boxes if b[0] - 0.12 <= lon <= b[2] + 0.12 and b[1] - 0.12 <= lat <= b[3] + 0.12]
-    near += [(x, y, x, y) for x, y in points if abs(x - lon) <= 0.12 and abs(y - lat) <= 0.12]
-    out = set()
-    for c in ss["cells"]:
-        if near and c != tuple(ss["site_cell"]):
-            lo, la = S.cell_lonlat(lon, lat, ss, c[0], c[1], ss["pixel_m"])
-            if min(S.bbox_distance_m(lo, la, b) for b in near) < HIDE_M:
-                out.add(c)
-    return out
+def hidden_cells(at: np.ndarray, site_cell: tuple[int, int], boxes: list[tuple], points: list[tuple]) -> set[tuple[int, int]]:
+    """Cells whose centre is within HIDE_M of a held-out slide's outline box or of a held-out event site, except the site's own."""
+    (x0, y0), (x1, y1) = at.reshape(-1, 2).min(0) - 0.02, at.reshape(-1, 2).max(0) + 0.02
+    near = [b for b in boxes + [(x, y, x, y) for x, y in points] if b[0] <= x1 and b[2] >= x0 and b[1] <= y1 and b[3] >= y0]
+    return {(i, j) for i in range(GRID) for j in range(GRID)
+            if (i, j) != tuple(site_cell) and near and min(S.bbox_distance_m(*at[i, j], b) for b in near) < HIDE_M}
 
 
 def _read(paths: list[Path]):
@@ -102,6 +108,25 @@ def _read(paths: list[Path]):
             metas.append(m.assign(own=k == 0))
     meta = pd.concat(metas, ignore_index=True)
     return meta, np.concatenate(grids), meta.own.to_numpy()
+
+
+def check_sealed(data_dir: Path, boxes: list[tuple], points: list[tuple]) -> None:
+    """Read back every published file and stop the run if one shows held-out ground (audit 24 Dec 2026). Works from the file's own
+    corners, not from the masking code, with 10% slack for the corner interpolation."""
+    shut = np.array(boxes + [(x, y, x, y) for x, y in points], float).reshape(-1, 4)
+    ij = (np.indices((GRID, GRID)) + 0.5) / GRID
+    for f in sorted((data_dir / OUT).glob("*.json")):
+        p = json.loads(f.read_text())
+        nw, ne, _, sw = np.array(p["corners"])
+        at = nw + ij[1][..., None] * (ne - nw) + ij[0][..., None] * (sw - nw)
+        has = np.array([[v is not None for v in q] for q in p["mm"]]).any(0).reshape(GRID, GRID)
+        has[tuple(p["site_cell"])] = False
+        lo, la = at[has].T if has.any() else (np.array([]), np.array([]))
+        for x0, y0, x1, y1 in shut[(shut[:, 0] < nw[0] + 0.12) & (shut[:, 2] > nw[0] - 0.02) & (shut[:, 1] < nw[1] + 0.02) & (shut[:, 3] > nw[1] - 0.12)]:
+            dx = np.maximum(np.maximum(x0 - lo, lo - x1), 0) * S.M_PER_DEG * np.cos(np.radians(la))
+            dy = np.maximum(np.maximum(y0 - la, la - y1), 0) * S.M_PER_DEG
+            if (np.hypot(dx, dy) < 0.9 * HIDE_M).any():
+                raise RuntimeError(f"{f.name} shows held-out ground; not published")
 
 
 def write(path: Path, doc) -> None:
@@ -158,19 +183,21 @@ def run(data_dir: Path) -> dict:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 ss = S.site_series(m, grids, th, cell)
-            hide = hidden_cells(lon, lat, ss, boxes, points)
+            outer, at = ground(lon, lat, b)
+            hide = hidden_cells(at, ss["site_cell"], boxes, points)
             hidden += len(hide)
             ss["cells"] = {c: v for c, v in ss["cells"].items() if c not in hide}
             mv = movement(ss)
             if mv is None:
                 continue
-            write(data_dir / OUT / f"{p['id']}.json", {**p, "frame": f, "corners": corners(lon, lat, ss), "site_cell": list(ss["site_cell"]),
+            write(data_dir / OUT / f"{p['id']}.json", {**p, "frame": f, "corners": outer, "site_cell": list(ss["site_cell"]),
                                                        "quarters": mv[0], "mm": mv[1], "radar_to": str(ss["dates"][-1]),
                                                        "outline": [[[round(x, 5), round(y, 5)] for x, y in q] for q in ring] if ring else None})
             i, j = ss["site_cell"]
             here = [q[i * GRID + j] for q in mv[1] if q[i * GRID + j] is not None]
             p.update(movement=True, moved_mm=here[-1] if here else None)
             made += 1
+    check_sealed(data_dir, boxes, points)
     write(data_dir / INDEX, index)
     return {"places": len(index), "with_movement": made, "locked": sum(p["locked"] for p in index),
             "cells_hidden_as_held_out": hidden}

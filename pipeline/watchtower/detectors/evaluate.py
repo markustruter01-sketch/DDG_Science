@@ -85,6 +85,24 @@ def calibrate(scored: list[tuple[Series, np.ndarray, np.ndarray]], budget_per_si
     return float("inf")
 
 
+def calibrate_exact(scored, budget_per_site_year: float) -> tuple[float, float]:
+    """For NEW work: the lowest score value that meets the budget, and the rate it achieved. calibrate() above looks at 400
+    steps only and can land far stricter than the budget (audit 24 Dec 2026, F2); it stays so that old tests reproduce."""
+    quiet = [(s, d, sc) for s, d, sc in scored if s.quiet_until is not None and s.kind != "synthetic"]
+    vals = np.unique(np.concatenate([sc[np.isfinite(sc)] for _, _, sc in scored if len(sc)] or [np.array([])]))
+
+    def rate(thr):
+        n = [quiet_alarms(d, sc, s.quiet_until, thr) for s, d, sc in quiet]
+        y = sum(b for _, b in n)
+        return sum(a for a, _ in n) / y if y else math.inf
+    lo, hi = 0, len(vals)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        lo, hi = (lo, mid) if rate(vals[mid]) <= budget_per_site_year else (mid + 1, hi)
+    thr = float(vals[lo]) if lo < len(vals) else math.inf
+    return thr, rate(thr)
+
+
 def score_set(scored, thr: float, delay_days: float = 0.0) -> dict:
     out = {"event": {"suites": 0, "hits": 0, "lead_days": []}, "synthetic": {}, "quiet": {"alarms": 0, "site_years": 0.0}}
     for s, d, sc in scored:

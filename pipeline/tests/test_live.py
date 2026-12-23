@@ -46,6 +46,7 @@ def test_issue_once_then_score_when_the_radar_arrives(tmp_path, monkeypatch):
     reg.mkdir()
     (reg / f"{V.LEAGUE}.json").write_text(json.dumps({"spec": {"thresholds": {"failure_shape_level": 5}}}))
     monkeypatch.setattr(V.S, "REG_DIR", reg)
+    monkeypatch.setattr(V, "code_pin", lambda: json.loads(V.PIN.read_text())["code_sha256"])
     monkeypatch.setattr(V, "cells", lambda d: _ground(120))
     assert V.issue(tmp_path) == 1 and V.issue(tmp_path) == 0
     assert V.score(tmp_path)["forecasts_scored"] == 0
@@ -81,19 +82,53 @@ def test_places_draw_one_unbroken_piece_from_zero_and_never_mix_pieces():
     assert max(q[16] for q in mm if q[16] is not None) < 60      # the 500 mm chain offset is never drawn
 
 
-def test_places_corners_are_the_block():
+def _block(lon, lat, epsg):
+    from types import SimpleNamespace
+
+    from pyproj import Transformer
+    x, y = Transformer.from_crs(4326, epsg, always_xy=True).transform(lon, lat)
+    return SimpleNamespace(x0=x - 128 * 30, y0=y + 128 * 30, row=128, col=128, block_row=0, block_col=0)
+
+
+def test_places_ground_finds_the_files_own_zone_at_a_zone_edge():
     from watchtower.lab import places as P
-    nw, ne, se, sw = P.corners(-120.0, 40.0, {"row": 300, "col": 400, "block_row": 256, "block_col": 256})
-    assert nw[1] > sw[1] and ne[0] > nw[0] and sw[1] < 40.0 < nw[1] and nw[0] < -120.0 < ne[0]
-    assert abs((nw[1] - sw[1]) * 111.2 - 7.68) < 0.1
+    for epsg in (32610, 32611):                       # the same place, delivered in either zone
+        (nw, ne, se, sw), at = P.ground(-119.98, 49.2, _block(-119.98, 49.2, epsg))
+        assert abs(at[8, 8][0] + 119.98) < 0.004 and abs(at[8, 8][1] - 49.2) < 0.003
+        assert nw[1] > sw[1] and ne[0] > nw[0] and abs((nw[1] - sw[1]) * 111.2 - 7.68) < 0.1
 
 
 def test_places_never_draw_held_out_ground():
     from watchtower.lab import places as P
-    ss = {"cells": {(i, j): None for i in range(16) for j in range(16)}, "site_cell": (8, 8), "row": 128, "col": 128, "block_row": 0,
-          "block_col": 0, "pixel_m": 30.0}
-    lo, la = P.S.cell_lonlat(-120.0, 40.0, ss, 2, 3, 30.0)
-    hide = P.hidden_cells(-120.0, 40.0, ss, [(lo, la, lo, la)], [])
-    assert (2, 3) in hide and (8, 8) not in hide and (15, 15) not in hide and 1 < len(hide) < 16
-    own = P.S.cell_lonlat(-120.0, 40.0, ss, 8, 8, 30.0)
-    assert (8, 8) not in P.hidden_cells(-120.0, 40.0, ss, [], [own])      # the open site's own cell stays
+    _, at = P.ground(-120.5, 40.0, _block(-120.5, 40.0, 32610))
+    x, y = at[2, 3]
+    hide = P.hidden_cells(at, (8, 8), [(x, y, x, y)], [])
+    assert (2, 3) in hide and (15, 15) not in hide and 1 < len(hide) < 16
+    assert (8, 8) not in P.hidden_cells(at, (8, 8), [], [tuple(at[8, 8])])      # the open site's own cell stays
+
+
+def test_live_league_code_is_the_code_that_was_locked():
+    assert V.code_pin() == json.loads(V.PIN.read_text())["code_sha256"]
+
+
+def test_exact_calibration_meets_the_budget_and_is_not_stricter_than_needed():
+    from types import SimpleNamespace
+
+    from watchtower.detectors import evaluate as E
+    rng = np.random.default_rng(3)
+    d = np.datetime64("2018-01-01") + 12 * np.arange(300)
+    sc = [(SimpleNamespace(quiet_until=d[-1], kind="event"), d, np.exp(3 * rng.normal(size=300))) for _ in range(40)]
+    thr, rate = E.calibrate_exact(sc, 0.02)
+    assert 0.015 < rate <= 0.02
+    assert rate >= sum(E.quiet_alarms(a, b, s.quiet_until, E.calibrate(sc, 0.02))[0] for s, a, b in sc) / (40 * 299 * 12 / 365.25)
+
+
+def test_sealed_check_stops_a_file_that_shows_held_out_ground(tmp_path):
+    import pytest
+
+    from watchtower.lab import places as P
+    doc = {"corners": [[-120.0, 40.0], [-119.91, 40.0], [-119.91, 39.931], [-120.0, 39.931]], "site_cell": [0, 0], "mm": [[1] * 256]}
+    P.write(tmp_path / P.OUT / "a.json", doc)
+    P.check_sealed(tmp_path, [], [(-119.0, 39.0)])
+    with pytest.raises(RuntimeError):
+        P.check_sealed(tmp_path, [], [(-119.95, 39.96)])
