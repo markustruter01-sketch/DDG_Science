@@ -865,3 +865,17 @@ platforms:
     limits:
       - {amount: 1000, unit: events, per: month}
     note: Then US$6 per 1,000; billing required; hard cap must be set and confirmed by Markus
+
+  - id: aws_terrain_tiles
+    name: Terrain Tiles on AWS
+    licence_note: Open; attribution required (tilezen/joerd attribution page, read 23 Dec 2026)
+    label: VERIFIED
+    limits: []
+    note: Terrain heights for the dashboard's 3D place view, read by the viewer's browser. Display only, never an input to a result
+
+  - id: usgs_national_map
+    name: USGS National Map imagery
+    licence_note: Public domain (USGS terms of use FAQ, read 23 Dec 2026)
+    label: VERIFIED
+    limits: []
+    note: Aerial photo for the dashboard's 3D place view, United States only. Display only, never an input to a result

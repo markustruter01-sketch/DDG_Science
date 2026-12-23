@@ -252,3 +252,14 @@ a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thic
 .globe-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 10px 14px 0; }
 .globe-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 @media (min-width: 760px) { .globe-key { position: absolute; z-index: 2; top: 92px; right: 40px; margin: 0; } }
+/* Home figures: all eight on one line on a desktop. */
+@media (min-width: 1200px) { .home-stats { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px 20px; } .home-stats .number { font-size: clamp(26px, 2.25vw, 40px); } }
+.globe-hint { font-size: 14px; color: var(--ng-ice); margin: 10px 14px 0; }
+@media (min-width: 760px) { .globe-hint { position: absolute; z-index: 2; top: 118px; right: 40px; margin: 0; } }
+
+/* A place in 3D (23 Dec 2026) */
+.terrain-wrap { position: relative; border-radius: 14px; overflow: hidden; background: var(--ng-night); }
+.terrain { height: min(64vh, 680px); min-height: 340px; cursor: grab; touch-action: pan-y; }
+.terrain canvas { width: 100%; height: 100%; display: block; }
+.terrain-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ng-text-2); pointer-events: none; }
+.linkish { background: none; border: 0; padding: 6px 0; color: var(--ng-ice); font: 14px var(--ng-sans); text-decoration: underline; cursor: pointer; }

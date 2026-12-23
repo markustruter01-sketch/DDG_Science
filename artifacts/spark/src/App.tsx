@@ -6,6 +6,7 @@ import Scoreboard from './pages/Scoreboard';
 import Ledger from './pages/Ledger';
 import Movement from './pages/Movement';
 import Accuracy from './pages/Accuracy';
+import Place from './pages/Place';
 import Experiments from './pages/Experiments';
 
 const PAGES = TOUR;
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/sources" component={Sources} />
         <Route path="/scoreboard" component={Scoreboard} />
         <Route path="/ledger" component={Ledger} />
+        <Route path="/place/:id" component={Place} />
         <Route component={NotFound} />
       </Switch>
     </WouterRouter>

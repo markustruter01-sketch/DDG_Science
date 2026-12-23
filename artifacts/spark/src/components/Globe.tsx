@@ -35,8 +35,10 @@ const ORBITS = [
 export type GlobePoint = [lat: number, lon: number, cls: 'see' | 'thin' | 'blind'];
 const POINT_COLOR = { see: '--ng-ice', thin: '--ng-violet', blind: '--ng-amber' } as const;
 
-/** points: watched sites, coloured by whether the radar can see them (results/watch-map.json). */
-export function Globe({ points }: { points?: GlobePoint[] }) {
+/** points: watched sites, coloured by whether the radar can see them. onPick: a click on the sphere, once the camera has flown in. */
+export function Globe({ points, onPick }: { points?: GlobePoint[]; onPick?: (lat: number, lon: number) => { lat: number; lon: number; go: () => void } | null }) {
+  const pickRef = useRef(onPick);
+  pickRef.current = onPick;
   const mount = useRef<HTMLDivElement>(null);
   const worldRef = useRef<{ world: THREE.Group; redraw: () => void } | null>(null);
 
@@ -63,7 +65,7 @@ export function Globe({ points }: { points?: GlobePoint[] }) {
     camera.position.set(0, 1.1, 5.4);
 
     const world = new THREE.Group();
-    world.rotation.y = THREE.MathUtils.degToRad(-150); // start facing the Pacific rim
+    world.rotation.y = THREE.MathUtils.degToRad(15); // start facing the Americas, where the watched sites are
     scene.add(world);
 
     // Solid body so the far side stays hidden.
@@ -147,7 +149,37 @@ export function Globe({ points }: { points?: GlobePoint[] }) {
 
     worldRef.current = { world, redraw: () => draw(elapsed()) };
     let frame = 0;
+    // A click flies in to the place, then opens it. A drag still just turns the globe.
+    let down: [number, number] | null = null, fly: { from: THREE.Vector3; to: THREE.Vector3; t0: number; go: () => void } | null = null;
+    const ray = new THREE.Raycaster();
+    const ball = new THREE.Sphere(new THREE.Vector3(), R);
+    const onDown = (e: PointerEvent) => { down = [e.clientX, e.clientY]; };
+    const onUp = (e: PointerEvent) => {
+      if (!down || fly || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+      const r = renderer.domElement.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
+      const hit = ray.ray.intersectSphere(ball, new THREE.Vector3());
+      if (!hit) return;
+      world.worldToLocal(hit).normalize();
+      const got = pickRef.current?.(THREE.MathUtils.radToDeg(Math.asin(hit.y)), THREE.MathUtils.radToDeg(Math.atan2(-hit.z, hit.x)));
+      if (!got) return;
+      if (still) { got.go(); return; }
+      controls.enabled = false;
+      fly = { from: camera.position.clone(), to: world.localToWorld(onSphere(got.lat, got.lon, 1.35)), t0: performance.now(), go: got.go };
+    };
+    renderer.domElement.addEventListener('pointerdown', onDown);
+    renderer.domElement.addEventListener('pointerup', onUp);
     const loop = () => {
+      if (fly) {
+        const k = Math.min(1, (performance.now() - fly.t0) / 1100), s = k * k * (3 - 2 * k);
+        const len = THREE.MathUtils.lerp(fly.from.length(), fly.to.length(), s);
+        camera.position.lerpVectors(fly.from.clone().normalize(), fly.to.clone().normalize(), s).setLength(len);
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        if (k === 1) { fly.go(); return; }
+        frame = requestAnimationFrame(loop);
+        return;
+      }
       world.rotation.y += 0.0006;
       draw(elapsed());
       frame = requestAnimationFrame(loop);

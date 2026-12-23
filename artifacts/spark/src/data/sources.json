@@ -111,6 +111,22 @@
    ],
    "name": "Google Photorealistic 3D Tiles",
    "note": "Then US$6 per 1,000; billing required; hard cap must be set and confirmed by Markus"
+  },
+  {
+   "id": "aws_terrain_tiles",
+   "label": "VERIFIED",
+   "licence_note": "Open; attribution required (tilezen/joerd attribution page, read 23 Dec 2026)",
+   "limits": [],
+   "name": "Terrain Tiles on AWS",
+   "note": "Terrain heights for the dashboard's 3D place view, read by the viewer's browser. Display only, never an input to a result"
+  },
+  {
+   "id": "usgs_national_map",
+   "label": "VERIFIED",
+   "licence_note": "Public domain (USGS terms of use FAQ, read 23 Dec 2026)",
+   "limits": [],
+   "name": "USGS National Map imagery",
+   "note": "Aerial photo for the dashboard's 3D place view, United States only. Display only, never an input to a result"
   }
  ],
  "registry_date": "2026-12-18",

@@ -66,11 +66,23 @@ def test_alarm_level_meets_the_budget_and_filter_finds_its_shape():
     assert D.matched_filter(t, y + ramp, None, None) > 5 * D.matched_filter(t, y, None, None)
 
 
-def test_watch_map_joins_two_published_results(tmp_path):
-    from watchtower.lab import watch_map
-    for d in ("results/observability", "context"):
-        (tmp_path / d).mkdir(parents=True)
-    (tmp_path / "results/observability/events.csv").write_text("lat,lon,class\n1,2,observable\n3,4,blind\n")
-    (tmp_path / "results/slow-sight-v1.sites.csv").write_text("site,usable,usable_dates\na,True,90\nb,False,30\nc,False,0\n")
-    (tmp_path / "context/usgs_slow_landslides.csv").write_text("name,lat,lon\na,5,6\nb,5,6\nc,5,6\n")
-    assert watch_map.run(tmp_path) == {"see": 2, "thin": 1, "blind": 2}
+def test_places_draw_one_unbroken_piece_from_zero_and_never_mix_pieces():
+    from watchtower.lab import places as P
+    n = 40
+    dates = np.datetime64("2020-01-01") + 12 * np.arange(n)
+    v, seg = np.arange(n, dtype=float) + 7, np.zeros(n, int)
+    late = np.where(np.arange(n) < 20, np.nan, v)
+    broken, bseg = v.copy(), np.where(np.arange(n) < 12, 0, 1)
+    broken[bseg == 1] += 500
+    names, mm = P.movement({"dates": dates, "cells": {(0, 0): (v, seg), (0, 1): (v, seg), (0, 2): (late, seg), (0, 3): (v, seg), (0, 4): (v, seg), (1, 0): (broken, bseg)}})
+    first, last = mm[0], mm[-1]
+    assert names[0] == "2020-01" and abs(first[0]) <= 3 and last[0] == round(np.median(v[dates >= np.datetime64("2021-04-01")]) - v[:5].mean())
+    assert all(q[2] is None for q in mm)                         # starts much later than the rest: its zero would not compare
+    assert max(q[16] for q in mm if q[16] is not None) < 60      # the 500 mm chain offset is never drawn
+
+
+def test_places_corners_are_the_block():
+    from watchtower.lab import places as P
+    nw, ne, se, sw = P.corners(-120.0, 40.0, {"row": 300, "col": 400, "block_row": 256, "block_col": 256})
+    assert nw[1] > sw[1] and ne[0] > nw[0] and sw[1] < 40.0 < nw[1] and nw[0] < -120.0 < ne[0]
+    assert abs((nw[1] - sw[1]) * 111.2 - 7.68) < 0.1
