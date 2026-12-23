@@ -12,11 +12,14 @@ const SIGHT = { see: ['working', 'Radar can see it'], thin: ['late', 'Too little
 
 function View({ p }: { p: PlaceDetail }) {
   const last = p.quarters.length - 1;
-  const [at, setAt] = useState(last);
   const [playing, setPlaying] = useState(false);
   const [clear, setClear] = useState(false);
   const home = p.site_cell[0] * N + p.site_cell[1];
   const [cell, setCell] = useState(home);
+  const [at, setAt] = useState(() => { // open at the watched square's last real reading, not on a blank
+    for (let i = last; i >= 0; i--) if (p.mm[i][home] != null) return i;
+    return last;
+  });
   const [state, setState] = useState<TerrainState>('loading');
   useEffect(() => {
     if (!playing) return;
