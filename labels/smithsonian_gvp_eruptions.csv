@@ -12,7 +12,7 @@ gvp-10010,smithsonian_gvp,volcano,eruption_start,gvp-volcano-210020,Chaine des P
 gvp-10011,smithsonian_gvp,volcano,eruption_start,gvp-volcano-210020,Chaine des Puys,45.786,2.981,-4040,,,year,D,Confirmed Eruption
 gvp-10012,smithsonian_gvp,volcano,eruption_start,gvp-volcano-210040,Calatrava Volcanic Field,38.87,-4.02,-3600,,,year,D,Confirmed Eruption
 gvp-10014,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211003,Vulsini,,,-104,,,year,D,Uncertain Eruption
-gvp-10015,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211004,Colli Albani,41.7569,12.7251,-600,,,year,D,Uncertain Eruption
+gvp-10015,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211004,Colli Albani,,,-600,,,year,D,Uncertain Eruption
 gvp-10018,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211010,Campi Flegrei,40.827,14.139,-8480,,,year,D,Confirmed Eruption
 gvp-10019,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211010,Campi Flegrei,40.827,14.139,-7980,,,year,D,Confirmed Eruption
 gvp-10020,smithsonian_gvp,volcano,eruption_start,gvp-volcano-211010,Campi Flegrei,40.827,14.139,-7590,,,year,D,Confirmed Eruption
@@ -3877,7 +3877,7 @@ gvp-14135,smithsonian_gvp,volcano,eruption_start,gvp-volcano-224010,Cameroon,4.2
 gvp-14136,smithsonian_gvp,volcano,eruption_start,gvp-volcano-231080,"Yar, Jabal",17.05,42.83,1810,7,2,day,D,Confirmed Eruption
 gvp-14137,smithsonian_gvp,volcano,eruption_start,gvp-volcano-224030,Oku Volcanic Field,6.25,10.5,1550,,,year,D,Uncertain Eruption
 gvp-14138,smithsonian_gvp,volcano,eruption_start,gvp-volcano-224030,Oku Volcanic Field,6.25,10.5,1986,8,21,day,D,Uncertain Eruption
-gvp-14139,smithsonian_gvp,volcano,eruption_start,gvp-volcano-225030,"Marra, Jebel",12.95,24.27,-2000,,,year,D,Confirmed Eruption
+gvp-14139,smithsonian_gvp,volcano,eruption_start,gvp-volcano-225030,Jebel Marra Volcanic Field,12.95,24.27,-2000,,,year,D,Confirmed Eruption
 gvp-14140,smithsonian_gvp,volcano,eruption_start,gvp-volcano-225050,Meidob Volcanic Field,15.32,26.47,-6050,,,year,D,Confirmed Eruption
 gvp-14141,smithsonian_gvp,volcano,eruption_start,gvp-volcano-225050,Meidob Volcanic Field,15.32,26.47,-5250,,,year,D,Confirmed Eruption
 gvp-14142,smithsonian_gvp,volcano,eruption_start,gvp-volcano-225050,Meidob Volcanic Field,15.32,26.47,-4150,,,year,D,Confirmed Eruption
@@ -9316,9 +9316,9 @@ gvp-19720,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311110,Kanaga,51.92
 gvp-19721,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311110,Kanaga,51.923,-177.168,1994,1,5,day,A,Confirmed Eruption
 gvp-19722,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311110,Kanaga,51.923,-177.168,1995,6,19,day,A,Confirmed Eruption
 gvp-19723,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311110,Kanaga,51.923,-177.168,1996,6,11,day,D,Uncertain Eruption
-gvp-19724,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311111,Moffett,51.944,-176.747,-7850,,,year,D,Confirmed Eruption
-gvp-19725,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311111,Moffett,51.944,-176.747,-3750,,,year,D,Confirmed Eruption
-gvp-19726,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311111,Moffett,51.944,-176.747,-1600,,,year,D,Confirmed Eruption
+gvp-19724,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311800,Adagdak,51.988,-176.592,-7850,,,year,D,Confirmed Eruption
+gvp-19725,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311800,Adagdak,51.988,-176.592,-3750,,,year,D,Confirmed Eruption
+gvp-19726,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311800,Adagdak,51.988,-176.592,-1600,,,year,D,Confirmed Eruption
 gvp-19727,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311120,Great Sitkin,52.076,-176.13,1760,,,year,D,Uncertain Eruption
 gvp-19728,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311120,Great Sitkin,52.076,-176.13,1784,,,year,D,Uncertain Eruption
 gvp-19729,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311120,Great Sitkin,52.076,-176.13,1792,5,26,day,A,Confirmed Eruption
@@ -9379,12 +9379,12 @@ gvp-19787,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311190,Amukta,52.5,
 gvp-19788,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311190,Amukta,52.5,-171.252,1987,9,4,day,A,Confirmed Eruption
 gvp-19789,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311190,Amukta,52.5,-171.252,1996,9,17,day,A,Confirmed Eruption
 gvp-19790,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311190,Amukta,52.5,-171.252,1997,3,3,day,D,Uncertain Eruption
-gvp-19791,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1817,7,2,day,D,Uncertain Eruption
-gvp-19792,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1824,7,2,day,A,Confirmed Eruption
-gvp-19793,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1830,7,2,day,A,Confirmed Eruption
-gvp-19794,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1873,7,2,day,D,Uncertain Eruption
-gvp-19795,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1929,7,2,day,D,Uncertain Eruption
-gvp-19796,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,Yunaska,52.6394,-170.6317,1937,11,3,day,A,Confirmed Eruption
+gvp-19791,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1817,7,2,day,D,Uncertain Eruption
+gvp-19792,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1824,7,2,day,A,Confirmed Eruption
+gvp-19793,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1830,7,2,day,A,Confirmed Eruption
+gvp-19794,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1873,7,2,day,D,Uncertain Eruption
+gvp-19795,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1929,7,2,day,D,Uncertain Eruption
+gvp-19796,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311210,East Yunaska,52.6394,-170.6317,1937,11,3,day,A,Confirmed Eruption
 gvp-19797,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311230,Carlisle,52.894,-170.054,1774,7,2,day,A,Confirmed Eruption
 gvp-19798,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311230,Carlisle,52.894,-170.054,1828,7,2,day,A,Confirmed Eruption
 gvp-19799,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311230,Carlisle,52.894,-170.054,1838,7,2,day,D,Uncertain Eruption
@@ -9776,8 +9776,8 @@ gvp-20201,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312130,Ugashik-Peul
 gvp-20202,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312130,Ugashik-Peulik,57.751,-156.368,1050,,,year,D,Confirmed Eruption
 gvp-20203,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312130,Ugashik-Peulik,57.751,-156.368,1814,7,2,day,A,Confirmed Eruption
 gvp-20204,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312130,Ugashik-Peulik,57.751,-156.368,1852,7,2,day,D,Uncertain Eruption
-gvp-20205,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312131,Ukinrek Maars,57.8344,-156.5203,-350,,,year,D,Confirmed Eruption
-gvp-20206,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312131,Ukinrek Maars,57.8344,-156.5203,1977,3,30,day,A,Confirmed Eruption
+gvp-20205,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312131,Ukinrek Volcanic Field,57.8344,-156.5203,-350,,,year,D,Confirmed Eruption
+gvp-20206,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312131,Ukinrek Volcanic Field,57.8344,-156.5203,1977,3,30,day,A,Confirmed Eruption
 gvp-20207,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312140,Martin,58.172,-155.361,-1750,,,year,D,Confirmed Eruption
 gvp-20208,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312140,Martin,58.172,-155.361,-800,,,year,D,Confirmed Eruption
 gvp-20209,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312140,Martin,58.172,-155.361,1951,7,22,day,A,Confirmed Eruption
@@ -9808,8 +9808,7 @@ gvp-20233,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312160,Trident,58.2
 gvp-20234,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312160,Trident,58.236,-155.1,1966,7,2,day,D,Confirmed Eruption
 gvp-20235,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312160,Trident,58.236,-155.1,1967,9,5,day,A,Confirmed Eruption
 gvp-20236,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312160,Trident,58.236,-155.1,1974,7,15,day,A,Confirmed Eruption
-gvp-20237,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312170,Katmai,58.279,-154.9533,1912,6,6,day,A,Confirmed Eruption
-gvp-20243,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312180,Novarupta,58.2655,-155.1588,1912,6,6,day,A,Confirmed Eruption
+gvp-20243,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312170,Katmai,58.279,-154.9533,1912,6,6,day,A,Confirmed Eruption
 gvp-20246,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312190,Griggs,58.354,-155.092,-1790,,,year,D,Confirmed Eruption
 gvp-20247,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312200,Snowy Mountain,58.336,-154.682,1710,,,year,D,Confirmed Eruption
 gvp-20248,smithsonian_gvp,volcano,eruption_start,gvp-volcano-312250,Kaguyak,58.6113,-154.0245,-4060,,,year,D,Confirmed Eruption
@@ -9990,14 +9989,14 @@ gvp-20428,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320060,Edziza,57.72
 gvp-20429,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320060,Edziza,57.72,-130.63,630,,,year,D,Confirmed Eruption
 gvp-20430,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320060,Edziza,57.72,-130.63,950,,,year,D,Confirmed Eruption
 gvp-20431,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320080,Hoodoo Mountain,56.78,-131.28,-7050,,,year,D,Confirmed Eruption
-gvp-20432,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,-6830,,,year,D,Confirmed Eruption
-gvp-20433,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,-4700,,,year,D,Confirmed Eruption
-gvp-20434,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,-3450,,,year,D,Confirmed Eruption
-gvp-20435,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,-1830,,,year,D,Confirmed Eruption
-gvp-20436,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,-620,,,year,D,Confirmed Eruption
-gvp-20437,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,1590,,,year,D,Confirmed Eruption
-gvp-20438,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,1800,7,2,day,D,Confirmed Eruption
-gvp-20439,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk River Cones,56.567,-130.75,1904,7,2,day,D,Uncertain Eruption
+gvp-20432,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,-6830,,,year,D,Confirmed Eruption
+gvp-20433,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,-4700,,,year,D,Confirmed Eruption
+gvp-20434,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,-3450,,,year,D,Confirmed Eruption
+gvp-20435,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,-1830,,,year,D,Confirmed Eruption
+gvp-20436,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,-620,,,year,D,Confirmed Eruption
+gvp-20437,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,1590,,,year,D,Confirmed Eruption
+gvp-20438,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,1800,7,2,day,D,Confirmed Eruption
+gvp-20439,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320090,Iskut-Unuk Volcanic Field,56.567,-130.75,1904,7,2,day,D,Uncertain Eruption
 gvp-20440,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320100,Tseax River Cone,55.1109,-128.8991,1330,,,year,D,Confirmed Eruption
 gvp-20441,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320100,Tseax River Cone,55.1109,-128.8991,1690,,,year,D,Confirmed Eruption
 gvp-20442,smithsonian_gvp,volcano,eruption_start,gvp-volcano-320140,Nazko,52.928,-123.732,-5220,,,year,D,Confirmed Eruption
@@ -11092,7 +11091,7 @@ gvp-22660,smithsonian_gvp,volcano,eruption_start,gvp-volcano-250030,Titan Ridge,
 gvp-22661,smithsonian_gvp,volcano,eruption_start,gvp-volcano-252120,Ulawun,-5.05,151.33,2026,7,23,day,A,Confirmed Eruption
 gvp-22663,smithsonian_gvp,volcano,eruption_start,gvp-volcano-257040,Ambrym,-16.25,168.12,2026,9,19,day,A,Confirmed Eruption
 gvp-22664,smithsonian_gvp,volcano,eruption_start,gvp-volcano-261080,Sinabung,3.17,98.392,2026,8,31,day,A,Confirmed Eruption
-gvp-22665,smithsonian_gvp,volcano,eruption_start,gvp-volcano-243018,Pelorus Reef,-22.846,-176.43,2026,11,13,day,A,Confirmed Eruption
+gvp-22665,smithsonian_gvp,volcano,eruption_start,gvp-volcano-243018,Pelorus Reef,-22.846,-176.43,2026,11,12,day,A,Confirmed Eruption
 gvp-22666,smithsonian_gvp,volcano,eruption_start,gvp-volcano-261230,Dempo,-4.016,103.121,2026,4,7,day,A,Confirmed Eruption
 gvp-22667,smithsonian_gvp,volcano,eruption_start,gvp-volcano-262000,Krakatau,-6.1009,105.4233,2026,6,26,day,A,Confirmed Eruption
 gvp-22668,smithsonian_gvp,volcano,eruption_start,gvp-volcano-267020,Karangetang,2.781,125.407,2026,7,12,day,A,Confirmed Eruption
@@ -11108,3 +11107,8 @@ gvp-22677,smithsonian_gvp,volcano,eruption_start,gvp-volcano-311160,Atka Volcani
 gvp-22678,smithsonian_gvp,volcano,eruption_start,gvp-volcano-345020,Rincon de la Vieja,10.8314,-85.3364,2025,3,12,day,A,Confirmed Eruption
 gvp-22679,smithsonian_gvp,volcano,eruption_start,gvp-volcano-345020,Rincon de la Vieja,10.8314,-85.3364,2026,3,26,day,A,Confirmed Eruption
 gvp-22680,smithsonian_gvp,volcano,eruption_start,gvp-volcano-357070,"Chillan, Nevados de",-36.868,-71.378,2026,6,15,day,A,Confirmed Eruption
+gvp-22681,smithsonian_gvp,volcano,eruption_start,gvp-volcano-284120,Ioto,24.7503,141.2892,2026,10,27,day,A,Confirmed Eruption
+gvp-22682,smithsonian_gvp,volcano,eruption_start,gvp-volcano-268050,Todoko-Ranu,1.2389,127.4556,1722,2,3,day,A,Confirmed Eruption
+gvp-22683,smithsonian_gvp,volcano,eruption_start,gvp-volcano-263170,Ciremai,-6.895,108.408,1712,3,15,day,A,Confirmed Eruption
+gvp-22684,smithsonian_gvp,volcano,eruption_start,gvp-volcano-263170,Ciremai,-6.895,108.408,1780,2,20,day,A,Confirmed Eruption
+gvp-22685,smithsonian_gvp,volcano,eruption_start,gvp-volcano-263180,Slamet,-7.242,109.208,1780,2,20,day,A,Confirmed Eruption
