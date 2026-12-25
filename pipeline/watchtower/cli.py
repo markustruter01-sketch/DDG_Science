@@ -112,6 +112,14 @@ def main(argv: list[str] | None = None) -> int:
                           (real_failures.OUT, real_failures.run)):
             if not (Path(args.data_dir) / out).exists():   # measurements on frozen, already-opened data: made once
                 make(Path(args.data_dir))
+        from watchtower.lab import alpha, crash_maths
+        from watchtower.loaders import gridmet_rain, opera_disp_fine
+        data = Path(args.data_dir)
+        if not (data / crash_maths.OUT).exists():
+            crash_maths.run(data)
+        if not (data / alpha.OUT).exists() and (data / gridmet_rain.OUT / "daily.npz").exists() and (data / "radar/slow/listing.json").exists() \
+                and not opera_disp_fine.left(data):
+            alpha.run(data)
         if (Path(args.data_dir) / "results" / "slow-sight-v1.sites.csv").exists():
             heads["places"] = places.run(Path(args.data_dir))
         st = stacking.run(Path(args.data_dir))
