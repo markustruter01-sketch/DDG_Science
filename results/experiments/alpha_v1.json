@@ -1,0 +1,231 @@
+{
+ "alpha_this_year_vs_next_rank_correlation": 0.34510328450222993,
+ "auc": {
+  "alpha": {
+   "range95": [
+    0.4810101548133849,
+    0.656559977228744
+   ],
+   "value": 0.579076813100121
+  },
+  "alpha_and_dark": {
+   "range95": [
+    0.4694826819503649,
+    0.6098171117677146
+   ],
+   "value": 0.5461893940271489
+  },
+  "dark": {
+   "range95": [
+    0.447291189172805,
+    0.5907971560552369
+   ],
+   "value": 0.5095752575984357
+  },
+  "last_speed": {
+   "range95": [
+    0.48755855712605234,
+    0.6871644078424508
+   ],
+   "value": 0.5960138160163057
+  },
+  "rain": {
+   "range95": [
+    0.4282641410243828,
+    0.5767683301199752
+   ],
+   "value": 0.49926617798072126
+  }
+ },
+ "beats_better_baseline": {
+  "alpha": {
+   "by": -0.016937002916184607,
+   "range95": [
+    -0.05065510256682669,
+    0.01902443439238264
+   ],
+   "signal": false
+  },
+  "alpha_and_dark": {
+   "by": -0.04982442198915671,
+   "range95": [
+    -0.12149832158351057,
+    0.03270570538655745
+   ],
+   "signal": false
+  },
+  "dark": {
+   "by": -0.08643855841786996,
+   "range95": [
+    -0.2096248710035203,
+    0.06755090980166492
+   ],
+   "signal": false
+  }
+ },
+ "beta": {
+  "extra_speed_per_100pct_extra_rain": 0.2913392408323833,
+  "median_rain_mm_by_year": {
+   "2017": 2223,
+   "2018": 1185,
+   "2019": 1728,
+   "2020": 956,
+   "2021": 913,
+   "2022": 1155,
+   "2023": 1661,
+   "2024": 1616,
+   "2025": 1776,
+   "2026": 1216
+  },
+  "median_speed_by_year": {
+   "2017": 7.4,
+   "2018": 7.6,
+   "2019": 9.2,
+   "2020": 7.7,
+   "2021": 6.1,
+   "2022": 7.0,
+   "2023": 7.1,
+   "2024": 6.4,
+   "2025": 7.0,
+   "2026": 6.0
+  },
+  "range95": [
+   0.06264064591374087,
+   0.5112039232344421
+  ],
+  "slide_years": 1798,
+  "slides": 224
+ },
+ "beta_on_ordinary_ground": {
+  "extra_speed_per_100pct_extra_rain": -0.05776112812418261,
+  "median_rain_mm_by_year": {
+   "2017": 2236,
+   "2018": 1160,
+   "2019": 1734,
+   "2020": 977,
+   "2021": 938,
+   "2022": 1174,
+   "2023": 1575,
+   "2024": 1619,
+   "2025": 1737,
+   "2026": 1289
+  },
+  "median_speed_by_year": {
+   "2017": -0.1,
+   "2018": 0.1,
+   "2019": -0.4,
+   "2020": -0.2,
+   "2021": -0.1,
+   "2022": 0.0,
+   "2023": -0.1,
+   "2024": -0.4,
+   "2025": 0.2,
+   "2026": 0.1
+  },
+  "range95": [
+   -0.21367137328629596,
+   0.10200270322395597
+  ],
+  "slide_years": 1853,
+  "slides": 218
+ },
+ "better_baseline": "last_speed",
+ "blocks": 151,
+ "lags": {
+  "ordinary ground": {
+   "rain 0 to 12 days before": {
+    "mean_rank_correlation": -0.0003008709478223061,
+    "share_positive": 0.4954128440366973,
+    "slides": 218
+   },
+   "rain 12 to 24 days before": {
+    "mean_rank_correlation": -0.003736025125651656,
+    "share_positive": 0.48623853211009177,
+    "slides": 218
+   },
+   "rain 24 to 36 days before": {
+    "mean_rank_correlation": 0.0027199066660533473,
+    "share_positive": 0.555045871559633,
+    "slides": 218
+   },
+   "rain 36 to 48 days before": {
+    "mean_rank_correlation": 0.0016375749444616523,
+    "share_positive": 0.5045871559633027,
+    "slides": 218
+   }
+  },
+  "slides": {
+   "rain 0 to 12 days before": {
+    "mean_rank_correlation": 0.03847151827343887,
+    "share_positive": 0.6801801801801802,
+    "slides": 222
+   },
+   "rain 12 to 24 days before": {
+    "mean_rank_correlation": 0.00472981816616964,
+    "share_positive": 0.4864864864864865,
+    "slides": 222
+   },
+   "rain 24 to 36 days before": {
+    "mean_rank_correlation": 0.02259200532873061,
+    "share_positive": 0.581081081081081,
+    "slides": 222
+   },
+   "rain 36 to 48 days before": {
+    "mean_rank_correlation": 0.032708559597685774,
+    "share_positive": 0.6711711711711712,
+    "slides": 222
+   }
+  }
+ },
+ "ordinary_ground": {
+  "false_surges": 11,
+  "slide_years": 997
+ },
+ "rain_factor_used_by_year": {
+  "2018": 0.0,
+  "2019": 0.0,
+  "2020": 0.5415211506086325,
+  "2021": 0.462786003267699,
+  "2022": 0.3805642621727544,
+  "2023": 0.5123591219279005,
+  "2024": 0.5157036305969115,
+  "2025": 0.4817352384338377,
+  "2026": 0.4748041322603793
+ },
+ "scores_tried": 3,
+ "slide_years": 697,
+ "slides": 167,
+ "surge_rule": "next water year at least 2 x usual and at least 10 mm/yr above it",
+ "surge_share_by_year": {
+  "2020": 0.093,
+  "2021": 0.025,
+  "2022": 0.115,
+  "2023": 0.107,
+  "2024": 0.107,
+  "2025": 0.066
+ },
+ "surges": 60,
+ "top_tenth": {
+  "alpha": {
+   "of": 73,
+   "surged": 14
+  },
+  "alpha_and_dark": {
+   "of": 73,
+   "surged": 7
+  },
+  "dark": {
+   "of": 73,
+   "surged": 5
+  },
+  "last_speed": {
+   "of": 73,
+   "surged": 16
+  },
+  "rain": {
+   "of": 73,
+   "surged": 9
+  }
+ },
+ "what": "measurement on the training half, not a registered test"
+}
