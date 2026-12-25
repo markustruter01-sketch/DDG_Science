@@ -1,5 +1,6 @@
 import { Fold, Intro, Next } from '@/components/Journey';
 import { TestVisibility } from '@/components/Observability';
+import { Gate } from '@/components/Gate';
 import { SlowSpeedup } from '@/components/SlowSpeedup';
 import { Status } from '@/components/Status';
 import { usePublished } from '@/data/published';
@@ -98,6 +99,7 @@ export default function Scoreboard() {
         Every registered test will be listed here, pass or fail, with its misses and false alarms.
         Real-event, quiet and synthetic tests are always counted separately.
       </p>
+      <Gate />
       <SlowSpeedup />
       {track.data && track.data.tests.length > 0 && <TrackRecord t={track.data} />}
       <section className="panel">

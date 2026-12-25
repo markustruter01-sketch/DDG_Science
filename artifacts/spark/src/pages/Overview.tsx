@@ -48,7 +48,7 @@ export default function Overview() {
       <section className="home-hero">
         <p className="label">DDG Kestrel · Digital Dynamics Group</p>
         <h1>Watching the ground move, from space.</h1>
-        <p className="tour-line">NASA radar, GPS stations and records of real disasters. We test, in public, whether moving ground warns us before it fails.</p>
+        <p className="tour-line">NASA radar, GPS stations and records of real disasters. We show which known slides are moving, and test in public what satellites can and cannot see coming.</p>
         <Link href="/sources" className="btn">Take the tour →</Link>
         <p className="note home-run">
           {isError ? <Status kind="problem">Could not read the pipeline's status</Status>
