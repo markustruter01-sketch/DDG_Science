@@ -3,7 +3,8 @@
 For every pair of passes up to MAX_GAP days and MAX_STEP passes apart:
   1. multiply one image by the conjugate of the other and average to 30 m cells (3 x 6 image cells), with the coherence of each cell;
   2. subtract the ring's phase: one constant for the pair, from ordinary ground 60-500 m around the shape, weighted by coherence squared;
-  3. the shape's phase is the coherence-weighted average direction of its cells, in millimetres along the line of sight.
+  3. the shape's phase is the coherence-weighted average direction of its cells, in millimetres along the line of sight. If the cells
+     agree no better than chance the pair is dropped: noise read "downhill" would otherwise look like steady movement.
 Then the steps between neighbouring passes are solved from all pairs together (weighted least squares), after a whole-cycle check: a long
 pair that disagrees with the short ones by about a full cycle is moved by that cycle.
 Positive = towards the satellite, as in DISP-S1. A step of more than 14 mm between passes relative to the ring cannot be told from a
@@ -96,6 +97,8 @@ def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.
             if ref == 0 or v == 0:
                 continue
             agree = np.abs(v) / np.abs(ref) / (c[m] ** 2).sum()       # 1 = every cell says the same
+            if agree < min(3 / np.sqrt(m.sum()), 0.9):                # no better than chance (random cells reach this about once in 8,000)
+                continue
             s["mm"][k], s["w"][k] = -np.angle(v) * MM, max(agree, 1e-3) ** 2
             s["coh"][k], s["coh_ring"][k] = c[m].mean(), c[ring].mean()
     d = dates.astype("datetime64[D]")

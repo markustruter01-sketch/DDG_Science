@@ -55,3 +55,11 @@ def test_seen_rule_needs_direction_both_years_and_distance_from_still_ground():
 def test_reading_downhill_keeps_fast_slides_right_and_still_ground_still():
     (slide, still) = O.measure(*scene(-480.0), downhill=-1)
     assert abs(slide["speed"] + 480) < 15 and abs(still["speed"]) < 6
+
+
+def test_pure_noise_never_looks_like_downhill_movement():
+    z, d, shapes = scene(0.0)
+    m = np.kron(shapes[0][0], np.ones(O.LOOKS, bool))
+    z = np.where(m, RNG.normal(size=z.shape) + 1j * RNG.normal(size=z.shape), z)
+    slide = O.measure(z, d, shapes, downhill=-1)[0]
+    assert np.isfinite(slide["position"]).sum() < 8 and np.isnan(slide["speed"])

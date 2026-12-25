@@ -124,11 +124,16 @@ def judge_outline(refs, secs, feats: np.ndarray, th: dict) -> dict:
     out["reported_going_dark"] = dark
     if not me["usable"] or len(ctl) < th["min_controls"]:
         return {**out, "verdict": "INSUFFICIENT"}
+    return {**out, **bars(me, ctl, th)}
+
+
+def bars(me: dict, ctl: list[dict], th: dict) -> dict:
+    """The four registered bars, the same for every reader of this gate."""
     moved, change = (np.array([r[q] for r in ctl]) for q in ("moved_mm", "speed_change"))
     tests = {"A_moved_enough": me["moved_mm"] <= -th["min_moved_mm"], "A_beats_controls": pct_beaten(me["moved_mm"], moved) >= th["beat_share"],
              "B_sped_up_3se": me["speed_change"] <= -th["z"] * me["speed_change_se"],
              "B_beats_controls": pct_beaten(me["speed_change"], change) >= th["beat_share"]}
-    return {**out, "tests": tests, "beats_controls": {"moved": pct_beaten(me["moved_mm"], moved), "speed_change": pct_beaten(me["speed_change"], change)},
+    return {"tests": tests, "beats_controls": {"moved": pct_beaten(me["moved_mm"], moved), "speed_change": pct_beaten(me["speed_change"], change)},
             "controls_5th_percentile": {"moved_mm": float(np.percentile(moved, 5)), "speed_change": float(np.percentile(change, 5))},
             "verdict": "PASS" if all(tests.values()) else "FAIL"}
 
