@@ -1,0 +1,295 @@
+{
+ "downhill": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.3640106197890585,
+   "fast_slides": 20,
+   "middle_difference_mm_yr": -10.801127582559559,
+   "rank_correlation": 0.6026056520611877,
+   "slides": 57
+  },
+  "fastest": [
+   [
+    "wc459",
+    -163.5,
+    -60.3
+   ],
+   [
+    "wc699",
+    -154.7,
+    null
+   ],
+   [
+    "wc016",
+    -111.8,
+    -23.7
+   ],
+   [
+    "wc528",
+    -100.0,
+    null
+   ],
+   [
+    "wc457",
+    -99.4,
+    -64.6
+   ],
+   [
+    "wc447",
+    -91.7,
+    null
+   ],
+   [
+    "wc565",
+    -71.2,
+    null
+   ],
+   [
+    "wc322",
+    -71.1,
+    null
+   ],
+   [
+    "wc033",
+    -64.0,
+    null
+   ],
+   [
+    "wc108",
+    -62.8,
+    -25.8
+   ],
+   [
+    "wc497",
+    -62.4,
+    -0.3
+   ],
+   [
+    "wc609",
+    -62.2,
+    null
+   ],
+   [
+    "wc472",
+    -60.8,
+    -59.6
+   ],
+   [
+    "wc097",
+    -59.8,
+    null
+   ],
+   [
+    "wc292",
+    -58.0,
+    null
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -1.3189596594722475,
+  "middle_spread_of_ordinary_ground_mm_yr": 4.882406561934659,
+  "ordinary_ground_share": 0.07410231886976072,
+  "seen": 74,
+  "seen_share": 0.5736434108527132,
+  "usable": 129,
+  "where_nasa_is_blind": {
+   "seen": 11,
+   "usable": 24
+  }
+ },
+ "headline": "short",
+ "long": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.2162261426912158,
+   "fast_slides": 20,
+   "middle_difference_mm_yr": -4.757870654680659,
+   "rank_correlation": 0.6980128579777909,
+   "slides": 59
+  },
+  "fastest": [
+   [
+    "wc459",
+    -153.5,
+    -60.3
+   ],
+   [
+    "wc453",
+    -91.4,
+    null
+   ],
+   [
+    "wc016",
+    -90.7,
+    -23.7
+   ],
+   [
+    "wc528",
+    -81.1,
+    null
+   ],
+   [
+    "wc457",
+    -73.3,
+    -64.6
+   ],
+   [
+    "wc609",
+    -62.5,
+    null
+   ],
+   [
+    "wc447",
+    -56.0,
+    null
+   ],
+   [
+    "wc508",
+    -55.9,
+    -16.4
+   ],
+   [
+    "wc608",
+    -49.2,
+    null
+   ],
+   [
+    "wc565",
+    -48.8,
+    null
+   ],
+   [
+    "wc472",
+    -48.7,
+    -59.6
+   ],
+   [
+    "wc335",
+    -48.1,
+    -20.2
+   ],
+   [
+    "wc297",
+    -47.6,
+    null
+   ],
+   [
+    "wc346",
+    -45.2,
+    null
+   ],
+   [
+    "wc655",
+    -43.8,
+    null
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.009605755787596454,
+  "middle_spread_of_ordinary_ground_mm_yr": 3.0052785123203556,
+  "ordinary_ground_share": 0.01757803599908863,
+  "seen": 106,
+  "seen_share": 0.5578947368421052,
+  "usable": 190,
+  "where_nasa_is_blind": {
+   "seen": 25,
+   "usable": 47
+  }
+ },
+ "recipes_tried": 3,
+ "short": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.316791752143902,
+   "fast_slides": 20,
+   "middle_difference_mm_yr": -7.306144523486058,
+   "rank_correlation": 0.6573113819030336,
+   "slides": 57
+  },
+  "fastest": [
+   [
+    "wc459",
+    -163.5,
+    -60.3
+   ],
+   [
+    "wc016",
+    -111.8,
+    -23.7
+   ],
+   [
+    "wc457",
+    -99.4,
+    -64.6
+   ],
+   [
+    "wc528",
+    -96.8,
+    null
+   ],
+   [
+    "wc033",
+    -64.0,
+    null
+   ],
+   [
+    "wc447",
+    -62.3,
+    null
+   ],
+   [
+    "wc609",
+    -62.2,
+    null
+   ],
+   [
+    "wc472",
+    -60.8,
+    -59.6
+   ],
+   [
+    "wc508",
+    -57.6,
+    -16.4
+   ],
+   [
+    "wc335",
+    -53.3,
+    -20.2
+   ],
+   [
+    "wc292",
+    -52.4,
+    null
+   ],
+   [
+    "wc350",
+    -49.4,
+    null
+   ],
+   [
+    "wc495",
+    -48.9,
+    null
+   ],
+   [
+    "wc565",
+    -48.5,
+    null
+   ],
+   [
+    "wc001",
+    -46.8,
+    null
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": 0.024799466529288043,
+  "middle_spread_of_ordinary_ground_mm_yr": 3.508088283623587,
+  "ordinary_ground_share": 0.020741188183048646,
+  "seen": 85,
+  "seen_share": 0.6589147286821705,
+  "usable": 129,
+  "where_nasa_is_blind": {
+   "seen": 14,
+   "usable": 24
+  }
+ },
+ "skipped": 34,
+ "slides": 264,
+ "what": "measurement on the training half, not a registered test"
+}
