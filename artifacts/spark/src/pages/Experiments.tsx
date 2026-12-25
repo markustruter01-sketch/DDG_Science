@@ -1,5 +1,6 @@
 import { Fold, Intro, Next } from '@/components/Journey';
 import { MathsLeague } from '@/components/MathsLeague';
+import { OwnEyes } from '@/components/OwnEyes';
 import { SharpEyes } from '@/components/SharpEyes';
 import { SlideMarket } from '@/components/SlideMarket';
 import { Status } from '@/components/Status';
@@ -79,6 +80,7 @@ export default function Experiments() {
         <p className="finding">Most of these are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
         <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. The cards below come from a small test area in California.</p>
       </section>
+      <OwnEyes />
       <SharpEyes />
       <SlideMarket />
       <MathsLeague />
