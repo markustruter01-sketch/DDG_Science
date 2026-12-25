@@ -1,0 +1,277 @@
+{
+ "locked_at": "2026-12-25T05:03:42.240396+00:00",
+ "result": null,
+ "spec": {
+  "description": "Second positive control on the same slide: the same dates and the same bars, only the processing differs. It is a second try at one site and must always be quoted with the first. PASS shows that our own processing sees a known fast slide move and speed up in the wet season; it is not specific to the failure and is no evidence of warning skill. Published facts used are those of gate-mud-creek-v1. Unlike NASA's finished product, no date here is estimated together with a later one, and no image after the failure is read. Numbers marked as ours (all processing settings) are PROPOSED by the coder and were set on open training slides and simulations. How the processing did on the open training half (results/experiments/own_sight_v3.json, Oct 2016 to Sep 2018, 129 usable slides): plain reading saw 66% moving against 2.1% of ordinary ground; the downhill reading used here saw 57% against 7.4%. Three versions of that measurement were run; the first is withdrawn. Known limits: steps of more than 20.7 mm between passes are read wrongly (about 630 mm a year at 12 days, 315 at the two 24-day gaps); in simulation a uniform slide at 700 mm a year fails, one that is slower at its edges passes. Reading downhill can turn noise into false movement; the controls are read the same way, but a slide whose surface is noisier than ordinary ground is NOT protected by them; condition C is the guard. In the reviewer's simulations (separate Fable session, 25 Dec 2026) a still but noisy slide passed up to 87% of the time without C and about 5% with it; a real run-up from 150 to 400 mm a year passed 95%, falling to about 19% if its speed varies by half from step to step; 700 mm a year passed 4%. If only the core moves at the published speed, this test will probably FAIL. The downhill reading was added after the first gate failed, with this slide's published speed known. The neighbour wc475 (3 km away, same burst) was opened in training.",
+  "detector_version": "gate-own/1",
+  "hazard": "landslide (positive control: can this radar see a documented run-up to a catastrophic failure?)",
+  "held_out_split": "wc476 is in the HELD-OUT half of slow-v1. This is the THIRD AND LAST use of that half (first slow-speedup-v1, second gate-mud-creek-v1; the project's rule allows three). After this a fresh split is needed. Disclosed: the coder has read the full result of gate-mud-creek-v1 for this same slide (NASA's product showed 2.8 mm and no speed-up; its good pixels vanished) and the published studies, which report the answer. No image over this slide has been opened. Before 24 Dec 2026 the public 3D place pages briefly drew held-out ground (audit F1).",
+  "id": "gate-mud-creek-own-v1",
+  "idea": "gate-real-run-up",
+  "pass_bar": "The bars of gate-mud-creek-v1, unchanged, plus C. PASS if all hold: A1 the slide moved at least 50 mm away from the satellite; A2 that is more than at least 95% of the usable controls; B1 the speed change is away from the satellite and at least 3 standard errors; B2 it is more negative than in at least 95% of usable controls; C the slide's 12-day steps after 1 Dec agree with each other (0.5 or more). INSUFFICIENT if fewer than 5 passes of the longest piece lie on either side of 1 Dec 2016, or fewer than 20 usable controls, or fewer than 6 such steps. Otherwise FAIL. Meaning: PASS reopens warning research on our own processing, and only that; FAIL closes it for this project's own processing of Sentinel-1 at this site; INSUFFICIENT leaves it undecided. B1's standard error is nominal: on added-up series it is about 8 times too small, so B2 is the real test. A pass is to be reported as 'PASS on the second attempt, first FAILED'. The first gate's FAIL stands for NASA's finished product whatever happens here.",
+  "primary_measure": "radar/own.measure: pairs up to 3 passes and 60 days apart; 30 m cells; phase of the outline's cells minus the phase of a 60-500 m ring of ordinary ground, weighted by coherence squared; pairs whose cells agree no better than chance dropped; steps read in the downhill range (7 mm uphill to 20.7 mm downhill, because this slope moves away from the satellite when it moves downhill); steps between passes by weighted least squares; a break starts a new piece and the longest piece is judged. Then the two numbers of gate-mud-creek-v1, unchanged: (A) median of the last 3 passes minus median of the first 3; (B) speed after minus speed before 1 Dec 2016. The same for up to 200 copies of the shape on ordinary ground within 6 km, read the same way; a copy counts if its coherence is at least 0.28 or the slide's own, whichever is lower. (C) How well the slide's own 12-day steps after 1 Dec 2016 agree with each other (length of the mean direction of the steps, one full turn = 27.7 mm).",
+  "suite_set": "Mud Creek, Big Sur, California; failed 20 May 2017. USGS outline wc476. NASA OPERA CSLC-S1 (coregistered radar images, 5 x 10 m), burst T042-088927-IW2 (descending track 42, the track of the published study and of the first gate), all 26 images from 5 Jul 2016 to 13 May 2017 (list frozen below), processed by our own code (radar/own.py).",
+  "thresholds": {
+   "beat_share": 0.95,
+   "controls_sought": 200,
+   "downhill_sign": -1,
+   "ends_median_of": 3,
+   "failed_on": "20170520",
+   "max_gap_days": 60,
+   "max_step": 3,
+   "min_control_coherence": 0.28,
+   "min_controls": 20,
+   "min_moved_mm": 50,
+   "min_passes_each_side": 5,
+   "min_steadiness": 0.5,
+   "min_steady_steps": 6,
+   "outline": "wc476",
+   "outline_is_held_out": true,
+   "point": [
+    -121.4309,
+    35.86602
+   ],
+   "products": [
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160705T140813Z",
+     "gen": "20240425T203915Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160705T140813Z_20240425T203915Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160705T140813Z_20240425T203915Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160729T140814Z",
+     "gen": "20240426T084112Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160729T140814Z_20240426T084112Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160729T140814Z_20240426T084112Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160810T140814Z",
+     "gen": "20240426T170523Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160810T140814Z_20240426T170523Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160810T140814Z_20240426T170523Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160822T140815Z",
+     "gen": "20240426T201708Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160822T140815Z_20240426T201708Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160822T140815Z_20240426T201708Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160903T140816Z",
+     "gen": "20240426T192914Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160903T140816Z_20240426T192914Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160903T140816Z_20240426T192914Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160915T140816Z",
+     "gen": "20240426T225002Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160915T140816Z_20240426T225002Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160915T140816Z_20240426T225002Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20160927T140816Z",
+     "gen": "20240427T021007Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20160927T140816Z_20240427T021007Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20160927T140816Z_20240427T021007Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161009T140817Z",
+     "gen": "20240427T053144Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161009T140817Z_20240427T053144Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161009T140817Z_20240427T053144Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161009T140817Z_20240427T053144Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161021T140816Z",
+     "gen": "20240427T085202Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161021T140816Z_20240427T085202Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161021T140816Z_20240427T085202Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161021T140816Z_20240427T085202Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161102T140816Z",
+     "gen": "20240426T225254Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161102T140816Z_20240426T225254Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161102T140816Z_20240426T225254Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161114T140816Z",
+     "gen": "20240427T021717Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161114T140816Z_20240427T021717Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161114T140816Z_20240427T021717Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161126T140816Z",
+     "gen": "20240427T054504Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161126T140816Z_20240427T054504Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161126T140816Z_20240427T054504Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161126T140816Z_20240427T054504Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161208T140816Z",
+     "gen": "20240427T092013Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161208T140816Z_20240427T092013Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161208T140816Z_20240427T092013Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161208T140816Z_20240427T092013Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20161220T140815Z",
+     "gen": "20240427T124454Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20161220T140815Z_20240427T124454Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161220T140815Z_20240427T124454Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20161220T140815Z_20240427T124454Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170101T140814Z",
+     "gen": "20240426T232407Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170101T140814Z_20240426T232407Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170101T140814Z_20240426T232407Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170113T140813Z",
+     "gen": "20240427T030041Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170113T140813Z_20240427T030041Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://datapool.asf.alaska.edu/CSLC/OPERA-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170113T140813Z_20240427T030041Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170119T140731Z",
+     "gen": "20240427T042459Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170119T140731Z_20240427T042459Z_S1B_VV_v1.1",
+     "sat": "S1B",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170119T140731Z_20240427T042459Z_S1B_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170119T140731Z_20240427T042459Z_S1B_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170125T140813Z",
+     "gen": "20240427T061400Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170125T140813Z_20240427T061400Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170125T140813Z_20240427T061400Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170125T140813Z_20240427T061400Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170206T140813Z",
+     "gen": "20240427T093000Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170206T140813Z_20240427T093000Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170206T140813Z_20240427T093000Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170206T140813Z_20240427T093000Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170218T140813Z",
+     "gen": "20240427T124804Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170218T140813Z_20240427T124804Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170218T140813Z_20240427T124804Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170218T140813Z_20240427T124804Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170302T140812Z",
+     "gen": "20240427T160221Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170302T140812Z_20240427T160221Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170302T140812Z_20240427T160221Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170302T140812Z_20240427T160221Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170326T140813Z",
+     "gen": "20240427T224601Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170326T140813Z_20240427T224601Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170326T140813Z_20240427T224601Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170326T140813Z_20240427T224601Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170407T140813Z",
+     "gen": "20240428T020649Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170407T140813Z_20240428T020649Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170407T140813Z_20240428T020649Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170407T140813Z_20240428T020649Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170419T140814Z",
+     "gen": "20240428T052349Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170419T140814Z_20240428T052349Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170419T140814Z_20240428T052349Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170419T140814Z_20240428T052349Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170501T140815Z",
+     "gen": "20240428T083754Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170501T140815Z_20240428T083754Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170501T140815Z_20240428T083754Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170501T140815Z_20240428T083754Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    },
+    {
+     "burst": "T042-088927-IW2",
+     "date": "20170513T140815Z",
+     "gen": "20240428T120255Z",
+     "name": "OPERA_L2_CSLC-S1_T042-088927-IW2_20170513T140815Z_20240428T120255Z_S1A_VV_v1.1",
+     "sat": "S1A",
+     "url": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_CSLC-S1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170513T140815Z_20240428T120255Z_S1A_VV_v1.1/OPERA_L2_CSLC-S1_T042-088927-IW2_20170513T140815Z_20240428T120255Z_S1A_VV_v1.1.h5",
+     "version": "1.1"
+    }
+   ],
+   "products_sha256": "8892cfc3c5ff86b0d95f2c79d7a63c9dfd7148d1860c1605b6f31d3dc47edce2",
+   "split": "2016-12-01",
+   "window_margin_m": 6000,
+   "z": 3
+  }
+ },
+ "spec_hash": "a901be760f5514a794d98b4739269eb778d97a3f195e9590dc2ed0680bd744bf"
+}
