@@ -1,0 +1,199 @@
+{
+ "headline": "short",
+ "long": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.2806658076757365,
+   "fast_slides": 20,
+   "middle_difference_mm_yr": -7.484056958364199,
+   "rank_correlation": 0.5458738538482912,
+   "slides": 60
+  },
+  "fastest": [
+   [
+    "wc016",
+    -139.2,
+    -23.7
+   ],
+   [
+    "wc459",
+    -138.6,
+    -60.3
+   ],
+   [
+    "wc453",
+    -121.1,
+    null
+   ],
+   [
+    "wc528",
+    -114.1,
+    null
+   ],
+   [
+    "wc565",
+    -86.4,
+    null
+   ],
+   [
+    "wc358",
+    -85.7,
+    null
+   ],
+   [
+    "wc322",
+    -79.1,
+    null
+   ],
+   [
+    "wc457",
+    -77.9,
+    -64.6
+   ],
+   [
+    "wc477",
+    -74.8,
+    null
+   ],
+   [
+    "wc490",
+    -74.4,
+    null
+   ],
+   [
+    "wc034",
+    -74.2,
+    -7.7
+   ],
+   [
+    "wc001",
+    -74.1,
+    null
+   ],
+   [
+    "wc447",
+    -73.4,
+    null
+   ],
+   [
+    "wc464",
+    -70.2,
+    null
+   ],
+   [
+    "wc495",
+    -66.9,
+    null
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.147559810481285,
+  "middle_spread_of_ordinary_ground_mm_yr": 9.844961923508528,
+  "ordinary_ground_share": 0.039743977516903284,
+  "seen": 88,
+  "seen_share": 0.38427947598253276,
+  "usable": 229,
+  "where_nasa_is_blind": {
+   "seen": 21,
+   "usable": 51
+  }
+ },
+ "recipes_tried": 2,
+ "short": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.2536179089980348,
+   "fast_slides": 20,
+   "middle_difference_mm_yr": -7.696973316572691,
+   "rank_correlation": 0.5369824951375383,
+   "slides": 60
+  },
+  "fastest": [
+   [
+    "wc459",
+    -147.0,
+    -60.3
+   ],
+   [
+    "wc016",
+    -140.8,
+    -23.7
+   ],
+   [
+    "wc358",
+    -115.4,
+    null
+   ],
+   [
+    "wc453",
+    -110.8,
+    null
+   ],
+   [
+    "wc528",
+    -105.2,
+    null
+   ],
+   [
+    "wc490",
+    -82.3,
+    null
+   ],
+   [
+    "wc565",
+    -79.4,
+    null
+   ],
+   [
+    "wc477",
+    -77.9,
+    null
+   ],
+   [
+    "wc457",
+    -77.5,
+    -64.6
+   ],
+   [
+    "wc034",
+    -73.1,
+    -7.7
+   ],
+   [
+    "wc322",
+    -68.4,
+    null
+   ],
+   [
+    "wc488",
+    -67.1,
+    null
+   ],
+   [
+    "wc495",
+    -65.0,
+    null
+   ],
+   [
+    "wc472",
+    -64.3,
+    -59.6
+   ],
+   [
+    "wc657",
+    -63.9,
+    null
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.2385931128398482,
+  "middle_spread_of_ordinary_ground_mm_yr": 9.785058432168409,
+  "ordinary_ground_share": 0.039975447438134,
+  "seen": 73,
+  "seen_share": 0.36318407960199006,
+  "usable": 201,
+  "where_nasa_is_blind": {
+   "seen": 16,
+   "usable": 53
+  }
+ },
+ "skipped": 34,
+ "slides": 264,
+ "what": "measurement on the training half, not a registered test"
+}
