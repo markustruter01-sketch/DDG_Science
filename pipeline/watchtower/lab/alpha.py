@@ -163,7 +163,8 @@ def summary(t: pd.DataFrame, draws: int = 1000) -> dict:
         top[s] = {"surged": int(pick.surge.astype(bool).sum()), "of": int(len(pick))}
     out["top_tenth"] = top
     a = t.pivot(index="site", columns="year", values="alpha")
-    rho = [a[y].corr(a[y + 1], method="spearman") for y in a.columns if y + 1 in a.columns and a[[y, y + 1]].dropna().shape[0] >= 20]
+    pairs = [a[[y, y + 1]].dropna().rank() for y in a.columns if y + 1 in a.columns]
+    rho = [p.iloc[:, 0].corr(p.iloc[:, 1]) for p in pairs if len(p) >= 20]
     out["alpha_this_year_vs_next_rank_correlation"] = float(np.mean(rho)) if rho else None
     return out
 
