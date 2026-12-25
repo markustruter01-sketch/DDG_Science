@@ -1,5 +1,5 @@
 {
- "code_commit": "193ea18da2d378a2d5c1523ed25151622a119546",
+ "code_commit": "a45695ae19715e64a41ba6fd5ef3ed25f6243b45",
  "counters": {
   "labels": 1626055,
   "labelsGradeA": 65213,
@@ -12,8 +12,57 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-25T00:18:30.856168+00:00",
+ "generated_at": "2026-12-25T00:52:59.775466+00:00",
  "loads": [
+  {
+   "landslides": 620796,
+   "ok": true,
+   "skipped": "refreshed less than 7 days ago",
+   "source_id": "iffi"
+  },
+  {
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
+   "source_id": "usgs_slow_landslides"
+  },
+  {
+   "days": 4375,
+   "empty_share": 0.0017,
+   "first": "2015-01-01",
+   "grid_cells": 573,
+   "last": "2026-12-23",
+   "mean_mm_a_year": 1703,
+   "missing_days": 0,
+   "ok": true,
+   "repeated_days": 0,
+   "slides": 705,
+   "source_id": "gridmet_rain",
+   "wettest_day_mm": 346.9,
+   "years_read": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -220,30 +269,9 @@
    "product_reads_left": 0,
    "product_reads_this_run": 0,
    "source_id": "opera_disp_live"
-  },
-  {
-   "landslides": 620796,
-   "ok": true,
-   "skipped": "refreshed less than 7 days ago",
-   "source_id": "iffi"
-  },
-  {
-   "area_m2_median": 333357,
-   "by_flag": {
-    "ALOS": 146,
-    "ALOS-2": 242,
-    "both": 229,
-    "rock glacier": 89
-   },
-   "multi_ring": 0,
-   "no_outline": 1,
-   "ok": true,
-   "rows_in": 706,
-   "rows_out": 706,
-   "source_id": "usgs_slow_landslides"
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51692339082",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51697169278",
  "schema": 1
 }
