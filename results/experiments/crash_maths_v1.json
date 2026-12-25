@@ -1,0 +1,394 @@
+{
+ "credit": "Lei and Sornette 2025, Zenodo 16400500, CC BY 4.0",
+ "each": [
+  {
+   "alarm": 0.0,
+   "blind_days": 37.0,
+   "days_recorded": 48,
+   "every": 12,
+   "name": "Agoyama",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 13.0,
+   "days_recorded": 76,
+   "every": 12,
+   "name": "Arvigo",
+   "passes": 6,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.06,
+   "blind_days": 1.0,
+   "days_recorded": 431,
+   "every": 12,
+   "name": "Baiyan",
+   "passes": 36,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 420,
+   "every": 12,
+   "name": "Cadia",
+   "passes": 35,
+   "time_right": 0.3
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 13.0,
+   "days_recorded": 276,
+   "every": 12,
+   "name": "CopperOpenPit",
+   "passes": 22,
+   "time_right": 0.425
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 2,
+   "every": 12,
+   "name": "Dosan",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 37.0,
+   "days_recorded": 69,
+   "every": 12,
+   "name": "IronMine",
+   "passes": 3,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.66,
+   "blind_days": 13.0,
+   "days_recorded": 442,
+   "every": 12,
+   "name": "Kagemori",
+   "passes": 36,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 986,
+   "every": 12,
+   "name": "Maoxian",
+   "passes": 83,
+   "time_right": 0.37
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 25.0,
+   "days_recorded": 263,
+   "every": 12,
+   "name": "NevisBluff",
+   "passes": 20,
+   "time_right": 0.4
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 145.0,
+   "days_recorded": 155,
+   "every": 12,
+   "name": "NorthernBohemia",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 1,
+   "every": 12,
+   "name": "OpenPitMineCase3",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 2,
+   "every": 12,
+   "name": "OpenPitMineCase4",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 11,
+   "every": 12,
+   "name": "OpenPitMineCase5",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2194,
+   "every": 12,
+   "name": "PuigcercosArea4",
+   "passes": 183,
+   "time_right": 0.34
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2190,
+   "every": 12,
+   "name": "PuigcercosArea6",
+   "passes": 183,
+   "time_right": 0.24
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2190,
+   "every": 12,
+   "name": "PuigcercosArea7",
+   "passes": 183,
+   "time_right": 0.93
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 37.0,
+   "days_recorded": 2186,
+   "every": 12,
+   "name": "PuigcercosArea9",
+   "passes": 180,
+   "time_right": 0.25
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 121,
+   "every": 12,
+   "name": "Roesgrenda",
+   "passes": 10,
+   "time_right": 0.09
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1117.0,
+   "days_recorded": 1221,
+   "every": 12,
+   "name": "Vajont",
+   "passes": 9,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 43.0,
+   "days_recorded": 48,
+   "every": 6,
+   "name": "Agoyama",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 7.0,
+   "days_recorded": 76,
+   "every": 6,
+   "name": "Arvigo",
+   "passes": 12,
+   "time_right": 0.98
+  },
+  {
+   "alarm": 0.94,
+   "blind_days": 1.0,
+   "days_recorded": 431,
+   "every": 6,
+   "name": "Baiyan",
+   "passes": 72,
+   "time_right": 0.245
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 420,
+   "every": 6,
+   "name": "Cadia",
+   "passes": 70,
+   "time_right": 0.33
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 276,
+   "every": 6,
+   "name": "CopperOpenPit",
+   "passes": 46,
+   "time_right": 0.435
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 2,
+   "every": 6,
+   "name": "Dosan",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 31.0,
+   "days_recorded": 69,
+   "every": 6,
+   "name": "IronMine",
+   "passes": 7,
+   "time_right": 0.45
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 7.0,
+   "days_recorded": 442,
+   "every": 6,
+   "name": "Kagemori",
+   "passes": 73,
+   "time_right": 0.635
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 986,
+   "every": 6,
+   "name": "Maoxian",
+   "passes": 165,
+   "time_right": 0.235
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 263,
+   "every": 6,
+   "name": "NevisBluff",
+   "passes": 44,
+   "time_right": 0.18
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 151.0,
+   "days_recorded": 155,
+   "every": 6,
+   "name": "NorthernBohemia",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 1,
+   "every": 6,
+   "name": "OpenPitMineCase3",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 1.0,
+   "days_recorded": 2,
+   "every": 6,
+   "name": "OpenPitMineCase4",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.0,
+   "blind_days": 7.0,
+   "days_recorded": 11,
+   "every": 6,
+   "name": "OpenPitMineCase5",
+   "passes": 1,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2194,
+   "every": 6,
+   "name": "PuigcercosArea4",
+   "passes": 366,
+   "time_right": 0.02
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2190,
+   "every": 6,
+   "name": "PuigcercosArea6",
+   "passes": 365,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2190,
+   "every": 6,
+   "name": "PuigcercosArea7",
+   "passes": 365,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 1.0,
+   "blind_days": 1.0,
+   "days_recorded": 2186,
+   "every": 6,
+   "name": "PuigcercosArea9",
+   "passes": 365,
+   "time_right": 0.0
+  },
+  {
+   "alarm": 0.95,
+   "blind_days": 1.0,
+   "days_recorded": 121,
+   "every": 6,
+   "name": "Roesgrenda",
+   "passes": 20,
+   "time_right": 0.07
+  },
+  {
+   "alarm": 0.11,
+   "blind_days": 1105.0,
+   "days_recorded": 1221,
+   "every": 6,
+   "name": "Vajont",
+   "passes": 20,
+   "time_right": 0.0
+  }
+ ],
+ "records": 57,
+ "records_with_stated_units": 20,
+ "run_up_days": {
+  "median": 15.44816875,
+  "share_at_least_12_days": 0.543859649122807,
+  "share_at_least_36_days": 0.3157894736842105,
+  "share_under_6_days": 0.3157894736842105
+ },
+ "satellite": {
+  "every_12_days": {
+   "alarm_expected": 9.72,
+   "failure_time_right_expected": 3.345,
+   "median_blind_days_before_peak": 1.0,
+   "records": 20,
+   "with_14_for_log_periodic": 10,
+   "with_50_for_b_value": 5,
+   "with_6_countable_passes": 13
+  },
+  "every_6_days": {
+   "alarm_expected": 11.0,
+   "failure_time_right_expected": 3.58,
+   "median_blind_days_before_peak": 1.0,
+   "records": 20,
+   "with_14_for_log_periodic": 12,
+   "with_50_for_b_value": 8,
+   "with_6_countable_passes": 14
+  }
+ },
+ "what": "measurement on a public library; no Kestrel radar used"
+}
