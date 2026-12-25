@@ -68,13 +68,16 @@ def _axis(v: np.ndarray, a: int, b: int) -> np.ndarray:
     return v[0] + np.arange(a, b) * (v[1] - v[0])
 
 
-def layout_site(name: str, rings_all: dict, x: np.ndarray, y: np.ndarray, closed_xy: np.ndarray) -> dict | None:
-    """Where one slide, its ring's allowed ground and its controls sit. rings_all: name -> rings in the grid's metres."""
+def layout_site(name: str, rings_all: dict, x: np.ndarray, y: np.ndarray, closed_xy: np.ndarray, controls: int = CONTROLS,
+                pad_blocks: int = 0) -> dict | None:
+    """Where one slide, its ring's allowed ground and its controls sit. rings_all: name -> rings in the grid's metres.
+    pad_blocks: also take this many blocks on every side (room for more controls)."""
     pts = np.vstack(rings_all[name])
     st = x[1] - x[0]
     c0, c1 = int((pts[:, 0].min() - x[0]) / st) // BLOCK * BLOCK, (int((pts[:, 0].max() - x[0]) / st) // BLOCK + 1) * BLOCK
     r0, r1 = int((y[0] - pts[:, 1].max()) / st) // BLOCK * BLOCK, (int((y[0] - pts[:, 1].min()) / st) // BLOCK + 1) * BLOCK
-    r0, c0, r1, c1 = max(r0, 0), max(c0, 0), min(r1, len(y)), min(c1, len(x))
+    q = pad_blocks * BLOCK
+    r0, c0, r1, c1 = max(r0 - q, 0), max(c0 - q, 0), min(r1 + q, len(y)), min(c1 + q, len(x))
     if r1 <= r0 or c1 <= c0:
         return None
     k = CONTROL_PX
@@ -93,7 +96,7 @@ def layout_site(name: str, rings_all: dict, x: np.ndarray, y: np.ndarray, closed
     cut = (slice(k, -k), slice(k, -k))
     me = raster(rings_all[name], x[c0:c1], y[r0:r1])
     for n, rr in rings_all.items():                # where a held-out slide overlaps this one, those pixels stay closed
-        if slow.held_out(n):
+        if slow.held_out(n) and n != name:
             me &= ~raster(rr, x[c0:c1], y[r0:r1])
     if not me.any():
         return None
@@ -104,8 +107,8 @@ def layout_site(name: str, rings_all: dict, x: np.ndarray, y: np.ndarray, closed
     moves = []
     rng = np.random.default_rng(int(hashlib.sha256(f"fine:{name}".encode()).hexdigest()[:8], 16))
     lo_i, hi_i, lo_j, hi_j = -ii.min(), me.shape[0] - ii.max(), -jj.min(), me.shape[1] - jj.max()
-    for _ in range(4000):
-        if len(moves) == CONTROLS:
+    for _ in range(4000 if controls <= CONTROLS else 60000):
+        if len(moves) == controls:
             break
         di, dj = int(rng.integers(lo_i, hi_i)), int(rng.integers(lo_j, hi_j))
         a, b = ii + di, jj + dj
@@ -184,6 +187,23 @@ def read_fine(g: dict, sites: list[tuple[str, dict]]) -> dict:
 
 
 def from_file(h, sites: list[tuple[str, dict]]) -> dict:
+    window = windows(h)
+    res = {}
+    for name, lay in sites:
+        a = {k: window(k, *lay["window"]) for k in LAYERS}
+        ii, jj = (np.asarray(v) for v in lay["pixels"])
+        res[name] = (measure(a, cached_shapes(name, lay), lay["ordinary"]), good_mm(a, ii, jj))
+    return res
+
+
+def good_mm(a: dict, ii: np.ndarray, jj: np.ndarray) -> np.ndarray:
+    """Displacement of single pixels, int16 tenths of a mm; missing where NASA's mask says bad."""
+    v = np.where((a["m"][ii, jj] == 1), a["d"][ii, jj], np.nan) * 1e4
+    return np.where(np.isfinite(v), np.clip(np.round(v), -32767, 32767), NODATA).astype(np.int16)
+
+
+def windows(h):
+    """window(layer key, r0, r1, c0, c1) over one open file; each stored block is fetched once."""
     blocks: dict = {}
 
     def window(key, r0, r1, c0, c1):
@@ -196,15 +216,7 @@ def from_file(h, sites: list[tuple[str, dict]]) -> dict:
                 b = blocks[key, r, c]
                 out[r - r0:r - r0 + b.shape[0], c - c0:c - c0 + b.shape[1]] = b
         return out
-
-    res = {}
-    for name, lay in sites:
-        a = {k: window(k, *lay["window"]) for k in LAYERS}
-        ii, jj = (np.asarray(v) for v in lay["pixels"])
-        v = np.where((a["m"][ii, jj] == 1), a["d"][ii, jj], np.nan) * 1e4
-        px = np.where(np.isfinite(v), np.clip(np.round(v), -32767, 32767), NODATA).astype(np.int16)
-        res[name] = (measure(a, cached_shapes(name, lay), lay["ordinary"]), px)
-    return res
+    return window
 
 
 def layouts(out_dir: Path, frames: list[int] | None = None) -> dict[int, dict[str, dict]]:
