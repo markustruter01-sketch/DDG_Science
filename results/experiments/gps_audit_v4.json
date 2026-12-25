@@ -13,11 +13,11 @@
   "p2-radar-gps-2017-2020": {
    "by_frame": {
     "16942": {
-     "fraction_within_bar": 0.9259,
-     "median_abs_residual_mm_yr": 2.418,
-     "pairs": 27,
-     "rms_residual_mm_yr": 3.237,
-     "within_bar": 25
+     "fraction_within_bar": 0.931,
+     "median_abs_residual_mm_yr": 2.326,
+     "pairs": 29,
+     "rms_residual_mm_yr": 3.151,
+     "within_bar": 27
     },
     "16943": {
      "fraction_within_bar": 0.8814,
@@ -27,11 +27,11 @@
      "within_bar": 171
     },
     "18902": {
-     "fraction_within_bar": 0.8438,
-     "median_abs_residual_mm_yr": 2.684,
-     "pairs": 32,
-     "rms_residual_mm_yr": 5.317,
-     "within_bar": 27
+     "fraction_within_bar": 0.8571,
+     "median_abs_residual_mm_yr": 2.532,
+     "pairs": 35,
+     "rms_residual_mm_yr": 5.115,
+     "within_bar": 30
     },
     "38501": {
      "fraction_within_bar": 0.9143,
@@ -56,11 +56,11 @@
     "within_bar": 388
    },
    "with_bad_gps_days_dropped": {
-    "fraction_within_bar": 0.8949,
-    "median_abs_residual_mm_yr": 2.175,
-    "pairs": 428,
-    "rms_residual_mm_yr": 3.283,
-    "within_bar": 383
+    "fraction_within_bar": 0.8961,
+    "median_abs_residual_mm_yr": 2.173,
+    "pairs": 433,
+    "rms_residual_mm_yr": 3.27,
+    "within_bar": 388
    }
   },
   "p2-radar-gps-2022-2026": {

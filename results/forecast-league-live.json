@@ -2,18 +2,18 @@
  "blocks_watched": 31,
  "failure_shape": {
   "cells_over": 0,
-  "checks": 54,
+  "checks": 72,
   "level": 8.2334,
   "over_the_level": 0,
   "status": "unvalidated: logged, never sent as an alert"
  },
  "first_issued_at": "2026-12-22T23:41:11.399375+00:00",
- "forecasts_issued": 1712,
+ "forecasts_issued": 2288,
  "forecasts_scored": 0,
  "horizon_checks_lost_to_a_broken_chain": 0,
  "league": "forecast-league-v2",
- "lines_on_the_chain": 54,
- "newest_radar_date": "2026-12-19",
+ "lines_on_the_chain": 72,
+ "newest_radar_date": "2026-12-24",
  "next_target_to_score": "2026-11-29",
  "note": "Forward only. No model is called better until it meets the bar in the registration.",
  "table": [
