@@ -10,6 +10,8 @@ A measurement on the TRAINING half, not a registered test. Rules fixed 25 Dec 20
   10 mm a year and at least 3 robust spreads (1.4826 x MAD, at least 3 mm a year). Each copy is judged the same way against the other copies.
 - Two recipes: "short" (up to 3 passes apart, 60 days; the headline) and "long" (up to 8 passes, 120 days). Short pairs can carry a bias
   from wet plants and soil; if it were large, the two recipes would disagree.
+Version 2 (same day, after version 1 was read): a third recipe, "downhill" = short pairs read in the downhill range (radar/own.py), added
+because simulation showed slides faster than about 350 mm a year being read backwards. Rules unchanged. It is the recipe the second gate uses.
 """
 
 from __future__ import annotations
@@ -31,13 +33,13 @@ from watchtower.radar import own as O
 from watchtower.radar.disp import rebase_segments
 from watchtower.suites import slow
 
-OUT = Path("results") / "experiments" / "own_sight_v1.json"
-TABLE = Path("results") / "experiments" / "own_sight_v1.sites.csv"
+OUT = Path("results") / "experiments" / "own_sight_v2.json"
+TABLE = Path("results") / "experiments" / "own_sight_v2.sites.csv"
 SERIES = Path("radar") / "own"
 FIRST, SPLIT, LAST = "20161001", "20171001", "20180930"
 CONTROLS, MIN_CONTROLS, MIN_COH, MIN_PASSES, MIN_SPEED = 12, 6, 0.28, 40, 10.0
 FAR = 17                       # cells of 30 m: 500 m
-RECIPES = {"short": (3, 60), "long": (8, 120)}
+RECIPES = {"short": (3, 60, False), "long": (8, 120, False), "downhill": (3, 60, True)}
 
 
 def lay_out(site: str, x: np.ndarray, y: np.ndarray, epsg: int, rings: dict, closed: list) -> dict:
@@ -112,8 +114,8 @@ def one_site(site: str, frame: int, los: float, box, images: list[dict], rings: 
     z, d, a, nbytes = read_site(site, images, box, ex)
     shapes = lay_out(site, a["x"], a["y"], a["epsg"], rings, closed)["shapes"]
     out = {"site": site, "frame": frame, "burst": images[0]["burst"], "los": los, "dates": [str(q) for q in d], "cells": int(shapes[0][0].sum()), "bytes": nbytes, "recipes": {}}
-    for name, (step, gap) in RECIPES.items():
-        res = O.measure(z, d, shapes, step, gap)
+    for name, (step, gap, down) in RECIPES.items():
+        res = O.measure(z, d, shapes, step, gap, int(np.sign(los)) if down else 0)
         out["recipes"][name] = [{"position": [None if not np.isfinite(v) else round(float(v), 2) for v in r["position"]], "coh": float(np.nanmedian(r["coh"])) if np.isfinite(r["coh"]).any() else 0.0,
                                  "misfit": r["misfit"], "ambiguous": r["ambiguous"]} for r in res]
     return out
@@ -228,7 +230,14 @@ def summarise(data_dir: Path) -> dict:
     return doc
 
 
+def done(p: Path) -> bool:
+    if not p.exists():
+        return False
+    q = json.loads(p.read_text())
+    return "skipped" in q or set(q["recipes"]) == set(RECIPES)
+
+
 def shards(data_dir: Path, n: int = 20) -> list[list[str]]:
     frames = json.loads((data_dir / F.SLOW / "frames.json").read_text())["by_site"]
-    todo = [s for s in sorted(frames) if not (data_dir / SERIES / f"{s}.json").exists()]
+    todo = [s for s in sorted(frames) if not done(data_dir / SERIES / f"{s}.json")]
     return [todo[i::n] for i in range(min(n, len(todo)))]

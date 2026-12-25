@@ -50,3 +50,8 @@ def test_seen_rule_needs_direction_both_years_and_distance_from_still_ground():
     assert not W.seen({"v": 60, "a": 60, "b": 60}, still, -0.8)[0]
     wet = [{"v": v - 50, "a": v - 50, "b": v - 50} for v in (-6, -3, 0, 2, 5, 1, -2)]      # everything drifts: not a slide
     assert not W.seen({"v": -58, "a": -58, "b": -58}, wet, -0.8)[0]
+
+
+def test_reading_downhill_keeps_fast_slides_right_and_still_ground_still():
+    (slide, still) = O.measure(*scene(-480.0), downhill=-1)
+    assert abs(slide["speed"] + 480) < 15 and abs(still["speed"]) < 6

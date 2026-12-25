@@ -7,7 +7,9 @@ For every pair of passes up to MAX_GAP days and MAX_STEP passes apart:
 Then the steps between neighbouring passes are solved from all pairs together (weighted least squares), after a whole-cycle check: a long
 pair that disagrees with the short ones by about a full cycle is moved by that cycle.
 Positive = towards the satellite, as in DISP-S1. A step of more than 14 mm between passes relative to the ring cannot be told from a
-smaller one the other way; `ambiguous` reports how often a step sits near that limit.
+smaller one the other way; `ambiguous` reports how often a step sits near that limit. With `downhill` = -1 or +1 (the sign downhill
+movement has in this view) a step is read between UPHILL_MM the wrong way and 20.7 mm downhill, because slides do not climb. The same
+reading must then be given to the ordinary ground a slide is compared with.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ MM = WAVELENGTH_MM / (4 * np.pi)
 CYCLE = WAVELENGTH_MM / 2
 LOOKS = (3, 6)
 MAX_GAP, MAX_STEP = 60, 3
+UPHILL_MM = 7.0
 MIN_CELLS, MIN_RING = 5, 50
 
 
@@ -78,7 +81,7 @@ def ring_of(shape: np.ndarray, ordinary: np.ndarray, grow) -> np.ndarray:
 
 
 def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.ndarray]], max_step: int = MAX_STEP,
-            max_gap: int = MAX_GAP) -> list[dict]:
+            max_gap: int = MAX_GAP, downhill: int = 0) -> list[dict]:
     """z [pass, row, col] complex; shapes: (30 m mask of the shape, 30 m mask of its ring). One series per shape."""
     n, pr = len(z), pairs(dates, max_step, max_gap)
     power = np.stack([multilook(np.abs(q) ** 2) for q in z])
@@ -97,6 +100,9 @@ def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.
             s["coh"][k], s["coh_ring"][k] = c[m].mean(), c[ring].mean()
     d = dates.astype("datetime64[D]")
     for s in out:
+        if downhill:
+            along = s["mm"] * downhill                       # downhill counts positive here
+            s["mm"] = np.where(along < -UPHILL_MM, along + CYCLE, along) * downhill
         s["position"], s["misfit"] = solve(n, pr, s["mm"], s["w"])
         near = [abs(v) for v, (i, j) in zip(s["mm"], pr) if j == i + 1 and np.isfinite(v)]
         s["ambiguous"] = float(np.mean(np.array(near) > 0.35 * CYCLE)) if near else np.nan
