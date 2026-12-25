@@ -1,0 +1,105 @@
+# Raw radar, step 1 (watchtower.lab.own_sight): our own movement processing at every TRAINING slide, split over up to 20 free runners.
+name: Own radar (parallel)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - id: p
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          from watchtower.lab import own_sight as W
+          print("shards=" + json.dumps(W.shards(Path("data"))))
+          PY
+
+  read:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        frames: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - name: Read and process this shard's slides
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+          SITES: ${{ toJSON(matrix.frames) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from watchtower.lab import own_sight as W
+          if __name__ == "__main__":
+              Path("shard").mkdir()
+              done = W.read(Path("data"), json.loads(os.environ["SITES"]))
+              for q in done:
+                  Path("shard", q["site"] + ".json").write_text(json.dumps(q) + "\n")
+              print("MB", sum(q.get("bytes", 0) for q in done) / 1e6, "skipped", [(q["site"], q["skipped"]) for q in done if "skipped" in q])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: own-${{ strategy.job-index }}
+          path: shard/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  merge:
+    needs: [plan, read]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: publish-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: shards, pattern: "own-*", merge-multiple: true }
+      - name: Place shard files and measure
+        run: |
+          mkdir -p data/radar/own shards && cp -r shards/. data/radar/own/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from watchtower.lab import own_sight as W
+          print(json.dumps(W.summarise(Path("data")), indent=1))
+          PY
+      - name: Publish to the data branch
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "own-radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data

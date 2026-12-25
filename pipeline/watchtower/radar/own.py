@@ -34,9 +34,9 @@ def cells(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return x[: c * LOOKS[1]].reshape(c, -1).mean(1), y[: r * LOOKS[0]].reshape(r, -1).mean(1)
 
 
-def pairs(dates: np.ndarray) -> list[tuple[int, int]]:
+def pairs(dates: np.ndarray, max_step: int = MAX_STEP, max_gap: int = MAX_GAP) -> list[tuple[int, int]]:
     d = dates.astype("datetime64[D]").astype(int)
-    return [(i, j) for i in range(len(d)) for j in range(i + 1, min(i + 1 + MAX_STEP, len(d))) if d[j] - d[i] <= MAX_GAP]
+    return [(i, j) for i in range(len(d)) for j in range(i + 1, min(i + 1 + max_step, len(d))) if d[j] - d[i] <= max_gap]
 
 
 def interferogram(a: np.ndarray, b: np.ndarray, pa: np.ndarray, pb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -77,9 +77,10 @@ def ring_of(shape: np.ndarray, ordinary: np.ndarray, grow) -> np.ndarray:
     return grow(shape, 17) & ~grow(shape, 2) & ordinary
 
 
-def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.ndarray]]) -> list[dict]:
+def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.ndarray]], max_step: int = MAX_STEP,
+            max_gap: int = MAX_GAP) -> list[dict]:
     """z [pass, row, col] complex; shapes: (30 m mask of the shape, 30 m mask of its ring). One series per shape."""
-    n, pr = len(z), pairs(dates)
+    n, pr = len(z), pairs(dates, max_step, max_gap)
     power = np.stack([multilook(np.abs(q) ** 2) for q in z])
     out = [{"mm": np.full(len(pr), np.nan), "w": np.zeros(len(pr)), "coh": np.full(len(pr), np.nan), "coh_ring": np.full(len(pr), np.nan)} for _ in shapes]
     for k, (i, j) in enumerate(pr):

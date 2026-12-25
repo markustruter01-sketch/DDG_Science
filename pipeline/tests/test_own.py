@@ -40,3 +40,13 @@ def test_long_pairs_are_put_on_the_right_cycle_and_breaks_stay_broken():
     pr = [(0, 1), (1, 2), (0, 2), (3, 4)]
     p, _ = O.solve(5, pr, np.array([-10.0, -11.0, -21.0 + O.CYCLE, 5.0]), np.ones(4))
     assert np.allclose(p[:3], [0, -10, -21]) and np.isnan(p[3:]).all()
+
+
+def test_seen_rule_needs_direction_both_years_and_distance_from_still_ground():
+    from watchtower.lab import own_sight as W
+    still = [{"v": v, "a": v, "b": v} for v in (-6, -3, 0, 2, 5, 1, -2)]
+    assert W.seen({"v": -60, "a": -40, "b": -80}, still, -0.8)[0]
+    assert not W.seen({"v": -60, "a": 10, "b": -130}, still, -0.8)[0]
+    assert not W.seen({"v": 60, "a": 60, "b": 60}, still, -0.8)[0]
+    wet = [{"v": v - 50, "a": v - 50, "b": v - 50} for v in (-6, -3, 0, 2, 5, 1, -2)]      # everything drifts: not a slide
+    assert not W.seen({"v": -58, "a": -58, "b": -58}, wet, -0.8)[0]
