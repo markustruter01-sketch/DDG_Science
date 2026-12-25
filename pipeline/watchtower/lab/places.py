@@ -38,11 +38,11 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
 
 
-def movement(ss: dict) -> tuple[list[str], list[list]] | None:
-    """Quarter labels and, per quarter, the 256 cell values (row by row, north-west first) as whole mm or None."""
-    q = ss["dates"].astype("datetime64[M]").astype(int) // 3
+def steady(dates: np.ndarray, cells: dict) -> tuple[np.ndarray, dict]:
+    """Quarter numbers and, per cell with one long enough unbroken record, its {quarter: median mm since its start}."""
+    q = dates.astype("datetime64[M]").astype(int) // 3
     first, val = {}, {}
-    for c, (v, seg) in ss["cells"].items():
+    for c, (v, seg) in cells.items():
         ok = np.isfinite(v)
         if ok.sum() < MIN_DATES:
             continue
@@ -50,19 +50,24 @@ def movement(ss: dict) -> tuple[list[str], list[list]] | None:
         k = np.nonzero(ok & (seg == ids[n.argmax()]))[0]
         if len(k) < MIN_DATES:
             continue
-        first[c] = ss["dates"][k[0]].astype(int)
+        first[c] = dates[k[0]].astype(int)
         val[c] = (q[k], v[k] - v[k[:5]].mean())
+    usual = np.median(list(first.values())) if first else 0
+    val = {c: {int(u): float(np.median(v[qq == u])) for u in np.unique(qq)} for c, (qq, v) in val.items() if first[c] - usual <= LATE_START_DAYS}
+    return np.array(sorted({u for x in val.values() for u in x}), int), val
+
+
+def quarter_name(u: int) -> str:
+    return str(np.datetime64(int(u) * 3, "M"))
+
+
+def movement(ss: dict) -> tuple[list[str], list[list]] | None:
+    """Quarter labels and, per quarter, the 256 cell values (row by row, north-west first) as whole mm or None."""
+    qs, val = steady(ss["dates"], ss["cells"])
     if not val:
         return None
-    usual = np.median(list(first.values()))
-    val = {c: x for c, x in val.items() if first[c] - usual <= LATE_START_DAYS}
-    qs = np.unique(np.concatenate([x[0] for x in val.values()]))
-    grid = np.full((len(qs), GRID, GRID), np.nan)
-    for (i, j), (qq, v) in val.items():
-        for u in np.unique(qq):
-            grid[np.searchsorted(qs, u), i, j] = np.median(v[qq == u])
-    names = [str(np.datetime64(int(u) * 3, "M")) for u in qs]
-    return names, [[None if not np.isfinite(x) else int(round(x)) for x in g.ravel()] for g in grid]
+    return ([quarter_name(u) for u in qs],
+            [[None if (x := val.get((i, j), {}).get(int(u))) is None else int(round(x)) for i in range(GRID) for j in range(GRID)] for u in qs])
 
 
 def ground(lon: float, lat: float, row) -> tuple[list[list[float]], np.ndarray]:

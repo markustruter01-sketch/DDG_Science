@@ -4,7 +4,7 @@ import { logger } from "../lib/logger";
 
 // Published pipeline files the dashboard charts read, passed through with a one-minute cache.
 // Only these names, so this is not a general proxy.
-const ALLOWED = /^(radar\/opera_disp_s1\/(series|progress)\.json|radar\/opera_disp_sites\/progress\.json|results\/[a-z0-9-]+(\.stations|\.pairs|\.points|\.placebo|\.controls|\.sites)?\.(json|csv)|results\/phase3\/exploration\.json|results\/experiments\/(batch[0-9]+|gps_audit_v[0-9]+|detectability_v[0-9]+|observability_v[0-9]+|stacking_v[0-9]+|slow_speedups_v[0-9]+|detector_league_v[0-9]+|real_failures_v[0-9]+|fine_sight_v[0-9]+|forecast_practice_v[0-9]+|delay_v[0-9]+)\.json|context\/usgs_slow_landslides\.csv|results\/observability\/(rating\.json|events\.csv|tests\/[a-z0-9-]+\.csv)|results\/places\/[a-z0-9-]+\.json|ledger\/summary\.json)$/;
+const ALLOWED = /^(radar\/opera_disp_s1\/(series|progress)\.json|radar\/opera_disp_sites\/progress\.json|results\/[a-z0-9-]+(\.stations|\.pairs|\.points|\.placebo|\.controls|\.sites)?\.(json|csv)|results\/phase3\/exploration\.json|results\/experiments\/(batch[0-9]+|gps_audit_v[0-9]+|detectability_v[0-9]+|observability_v[0-9]+|stacking_v[0-9]+|slow_speedups_v[0-9]+|detector_league_v[0-9]+|real_failures_v[0-9]+|fine_sight_v[0-9]+|forecast_practice_v[0-9]+|delay_v[0-9]+)\.json|context\/usgs_slow_landslides\.csv|results\/observability\/(rating\.json|events\.csv|tests\/[a-z0-9-]+\.csv)|results\/places(-fine)?\/[a-z0-9-]+\.json|ledger\/summary\.json)$/;
 
 const router: IRouter = Router();
 

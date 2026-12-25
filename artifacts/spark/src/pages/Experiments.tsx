@@ -1,5 +1,6 @@
 import { Fold, Intro, Next } from '@/components/Journey';
 import { MathsLeague } from '@/components/MathsLeague';
+import { SharpEyes } from '@/components/SharpEyes';
 import { Status } from '@/components/Status';
 import program from '@/data/program.json';
 import uses from '@/data/uses.json';
@@ -77,6 +78,7 @@ export default function Experiments() {
         <p className="finding">Most of these are <span className="hi">measurements</span>, not pass-or-fail tests.</p>
         <p className="note">Each method was fixed before its numbers were read. "Best use" and the tags are aims, not results. The cards below come from a small test area in California.</p>
       </section>
+      <SharpEyes />
       <MathsLeague />
       {(b1.isLoading || b2.isLoading) ? <section className="panel empty"><Status kind="none">Checking</Status></section> : <>
       <p className="label">Results in · {done.length}</p>

@@ -4,7 +4,7 @@ import { Fold } from '@/components/Journey';
 import { Status } from '@/components/Status';
 import { LIFT, Terrain, type TerrainState } from '@/components/Terrain';
 import { TimeChart } from '@/components/charts';
-import { N, PLACES_PATH, km, quarter, type Place as P, type PlaceDetail } from '@/data/places';
+import { N, PLACES_PATH, km, quarter, type Fine, type Place as P, type PlaceDetail } from '@/data/places';
 import { usePublished } from '@/data/published';
 import { day } from '@/data/radar';
 
@@ -12,6 +12,7 @@ const SIGHT = { see: ['working', 'Radar can see it'], thin: ['late', 'Too little
 
 function View({ p }: { p: PlaceDetail }) {
   const last = p.quarters.length - 1;
+  const fine = usePublished<Fine>(p.outline ? `results/places-fine/${p.id}.json` : null).data ?? null;
   const [playing, setPlaying] = useState(false);
   const [clear, setClear] = useState(false);
   const home = p.site_cell[0] * N + p.site_cell[1];
@@ -38,7 +39,7 @@ function View({ p }: { p: PlaceDetail }) {
       <section className="panel terrain-panel">
         {state === 'no-webgl' ? <p className="note">The 3D view needs WebGL, which this browser has switched off. The chart below still works.</p> : (
           <div className="terrain-wrap">
-            <Terrain place={p} at={at} scale={scale} cell={cell} onCell={setCell} onState={setState} clear={clear} />
+            <Terrain place={p} fine={fine} at={at} scale={scale} cell={cell} onCell={setCell} onState={setState} clear={clear} />
             {state === 'loading' && <p className="terrain-wait">Building the landscape…</p>}
           </div>
         )}
@@ -52,7 +53,7 @@ function View({ p }: { p: PlaceDetail }) {
           <span><i style={{ background: 'var(--ng-ice)' }} />Moved towards it</span>
           <button className="linkish" onClick={() => setClear((x) => !x)}>{clear ? 'Show movement' : 'Hide movement'}</button>
         </div>
-        <p className="note">Drag to turn, scroll to zoom, tap a square to see its history. Full colour = {scale} mm or more. {p.outline && 'White line: the mapped landslide. '}Hills are drawn {LIFT} times taller.</p>
+        <p className="note">Drag to turn, scroll to zoom, tap a square to see its history. Full colour = {scale} mm or more. {p.outline && 'White line: the mapped landslide. '}{fine && `Inside it, small squares are ${fine.size_m} m wide, compared with the ground within 500 m. `}Hills are drawn {LIFT} times taller.</p>
       </section>
       <section className="panel">
         <p className="label">{cell === home ? 'The watched square' : 'The square you picked'} · 480 m wide</p>

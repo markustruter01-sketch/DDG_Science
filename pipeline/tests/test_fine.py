@@ -65,3 +65,17 @@ def test_reads_are_kept_and_never_repeated(tmp_path):
     assert set(back) == set(rows) and all((back[k][me][0] == rows[k][me][0]).all() for k in rows)
     with np.load(tmp_path / "F1.npz") as z:
         assert np.round(np.diff(M.series(M.table(z, me), 0, "headline", 1.0)), 3).tolist() == [4.0]
+
+
+def test_fine_squares_sit_where_the_slide_is_and_show_its_movement():
+    import pandas as pd
+
+    from watchtower.lab import fine_view as V
+    (me, _), _ = names()
+    lay = F.layout_site(me, {me: ring(100, 100, 12)}, X, Y, np.zeros((0, 2)))
+    days = pd.date_range("2017-01-01", periods=60, freq="12D")
+    out = [F.from_file(fake(-0.5 * n, lay), [(me, lay)])[me] for n in range(60)]
+    z = {me + "_f": np.stack([o[0] for o in out]), me + "_p": np.stack([o[1] for o in out])}
+    d = V.slide(z, me, lay, (0, 0), days.values.astype("datetime64[D]"), ["20161220T000000Z"] * 60, [t.strftime("%Y%m%dT000000Z") for t in days])
+    assert d["size_m"] == 30 and min(d["rows"]) == 100 and max(d["cols"]) == 111 and len(d["rows"]) == 144
+    assert d["quarters"][0] == "2017-01" and d["mm"][-1][0] < -20

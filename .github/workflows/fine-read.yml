@@ -77,7 +77,7 @@ jobs:
 
   merge:
     needs: [plan, read]
-    if: always() && needs.plan.outputs.shards != '[]'
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -91,14 +91,15 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e pipeline
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with: { path: shards, pattern: "fine-*", merge-multiple: true }
       - name: Place shard files, count what is left, measure once complete
         run: |
-          mkdir -p data/radar/fine && cp -r shards/. data/radar/fine/
+          mkdir -p data/radar/fine shards && cp -r shards/. data/radar/fine/
           python - <<'PY'
           import json
           from pathlib import Path
-          from watchtower.lab import fine_sight
+          from watchtower.lab import fine_sight, fine_view
           from watchtower.loaders import opera_disp_fine as F
           d = Path("data")
           if not (d / F.OUT / "layout.json").exists():
@@ -106,6 +107,8 @@ jobs:
           print("left", F.left(d))
           if not (d / fine_sight.OUT).exists():
               print(json.dumps(fine_sight.run(d), indent=1))
+          if not (d / fine_view.OUT).exists():
+              print(fine_view.run(d))
           PY
       - name: Publish to the data branch
         working-directory: data

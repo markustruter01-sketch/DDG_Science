@@ -5,6 +5,9 @@ type LonLat = [number, number];
 export type PlaceDetail = Place & { corners: [LonLat, LonLat, LonLat, LonLat]; site_cell: [number, number]; quarters: string[]; mm: (number | null)[][];
   outline: LonLat[][] | null; radar_to: string; frame: number };
 
+/** Squares inside the slide's outline, counted in 30 m pixels x size_px from the block's north-west corner (lab/fine_view.py). */
+export type Fine = { id: string; size_px: number; size_m: number; rows: number[]; cols: number[]; quarters: string[]; mm: (number | null)[][] };
+
 export const PLACES_PATH = 'results/places.json';
 export const N = 16;        // cells per side of a block
 

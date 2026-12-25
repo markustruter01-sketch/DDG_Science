@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { N, type PlaceDetail } from '@/data/places';
+import { N, type Fine, type PlaceDetail } from '@/data/places';
 
 // The real landscape at one watched place: terrain heights and an aerial photo, with ground movement draped on top.
 // Heights: Terrain Tiles on AWS (terrarium encoding). Photo: USGS National Map, United States only; elsewhere plain shaded relief.
@@ -50,12 +50,12 @@ const css = (name: string) => getComputedStyle(document.documentElement).getProp
 
 export type TerrainState = 'loading' | 'photo' | 'relief' | 'flat' | 'no-webgl';
 
-export function Terrain({ place, at, scale, cell, onCell, onState, clear }:
-  { place: PlaceDetail; at: number; scale: number; cell: number; onCell: (c: number) => void; onState: (s: TerrainState) => void; clear: boolean }) {
+export function Terrain({ place, fine, at, scale, cell, onCell, onState, clear }:
+  { place: PlaceDetail; fine: Fine | null; at: number; scale: number; cell: number; onCell: (c: number) => void; onState: (s: TerrainState) => void; clear: boolean }) {
   const mount = useRef<HTMLDivElement>(null);
   const paint = useRef<((at: number, cell: number, clear: boolean) => void) | null>(null);
-  const live = useRef({ at, cell, clear, onCell, onState });
-  live.current = { at, cell, clear, onCell, onState };
+  const live = useRef({ at, cell, clear, fine, onCell, onState });
+  live.current = { at, cell, clear, fine, onCell, onState };
 
   useEffect(() => {
     const el = mount.current;
@@ -163,14 +163,24 @@ export function Terrain({ place, at, scale, cell, onCell, onState, clear }:
       const square = (i: number, j: number) => path([spot(i, j), spot(i, j + 1), spot(i + 1, j + 1), spot(i + 1, j)]);
       paint.current = (t, sel, hide) => {
         g.clearRect(0, 0, S, S);
+        const tint = (v: number | null | undefined) => {
+          if (!v) return;
+          g.globalAlpha = 0.08 + 0.77 * Math.min(1, Math.abs(v) / scale);
+          g.fillStyle = v > 0 ? ice : violet;
+          g.fill();
+        };
         if (!hide) {
-          (place.mm[t] ?? []).forEach((v, k) => {
-            if (v == null || !v) return;
-            square(Math.floor(k / N), k % N);
-            g.globalAlpha = 0.08 + 0.77 * Math.min(1, Math.abs(v) / scale);
-            g.fillStyle = v > 0 ? ice : violet;
-            g.fill();
-          });
+          (place.mm[t] ?? []).forEach((v, k) => { square(Math.floor(k / N), k % N); tint(v); });
+          const f = live.current.fine, now = f?.mm[f.quarters.indexOf(place.quarters[t])];
+          if (f && now) {                       // inside the outline the finer squares replace the big ones
+            const s = f.size_px / 16;           // 16 pixels of 30 m to one 480 m square
+            f.rows.forEach((r, k) => {
+              const c = f.cols[k];
+              path([spot(r * s, c * s), spot(r * s, (c + 1) * s), spot((r + 1) * s, (c + 1) * s), spot((r + 1) * s, c * s)]);
+              g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fill(); g.globalCompositeOperation = 'source-over';
+              tint(now[k]);
+            });
+          }
         }
         g.globalAlpha = 0.5; g.strokeStyle = white; g.lineWidth = 2; g.setLineDash([10, 8]);
         path([spot(0, 0), spot(0, N), spot(N, N), spot(N, 0)]); g.stroke();
@@ -220,7 +230,7 @@ export function Terrain({ place, at, scale, cell, onCell, onState, clear }:
     };
   }, [place, scale]);
 
-  useEffect(() => { paint.current?.(at, cell, clear); }, [at, cell, clear]);
+  useEffect(() => { paint.current?.(at, cell, clear); }, [at, cell, clear, fine]);
 
   return <div ref={mount} className="terrain" role="img" aria-label={`3D landscape at ${place.title}, with ground movement coloured on top`} />;
 }
