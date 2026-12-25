@@ -29,8 +29,10 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          from watchtower.accuracy import gate
+          from watchtower.accuracy import gate, gate_own
           print(json.dumps(gate.run_registered(Path("data"), code_commit=os.environ["GITHUB_SHA"]), indent=1))
+          if __name__ == "__main__":
+              print(json.dumps(gate_own.run_registered(Path("data"), code_commit=os.environ["GITHUB_SHA"]), indent=1))
           PY
       - name: Publish to the data branch
         if: always()

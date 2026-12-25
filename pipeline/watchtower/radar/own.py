@@ -53,28 +53,35 @@ def interferogram(a: np.ndarray, b: np.ndarray, pa: np.ndarray, pb: np.ndarray) 
     return np.where(bad, 0, u), np.where(bad, 0, coh)
 
 
-def solve(n: int, pr: list[tuple[int, int]], mm: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, float]:
-    """Position at every pass (first = 0; NaN after a break), and the typical misfit of a pair in mm. mm, w per pair."""
+def solve(n: int, pr: list[tuple[int, int]], mm: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    """(position, piece, typical misfit of a pair in mm). Where no good pair bridges two passes the record breaks: a new piece starts
+    from zero, its offset is unknown and never guessed. A pass with no good pair on either side is NaN, piece -1."""
     ok = np.isfinite(mm) & (w > 0)
     p, mm, w = [q for q, k in zip(pr, ok) if k], mm[ok].copy(), w[ok]
+    pos, piece = np.full(n, np.nan), np.full(n, -1)
+    if not len(p):
+        return pos, piece, np.nan
     a = np.zeros((len(p), n - 1))
     for k, (i, j) in enumerate(p):
         a[k, i:j] = 1
     linked = (a != 0).any(0)
-    out = np.full(n, np.nan)
-    if not len(p):
-        return out, np.nan
     s, short = np.sqrt(w), a.sum(1) == 1
-    est = np.array([np.average(mm[short & (a[:, c] > 0)], weights=w[short & (a[:, c] > 0)]) if (short & (a[:, c] > 0)).any() else 0.0 for c in range(n - 1)])
-    long = ~short
-    mm[long] += CYCLE * np.round((a[long] @ est - mm[long]) / CYCLE)
+    est = np.array([np.average(mm[short & (a[:, c] > 0)], weights=w[short & (a[:, c] > 0)]) if (short & (a[:, c] > 0)).any() else np.nan for c in range(n - 1)])
+    for k in np.nonzero(~short)[0]:
+        guess = est[a[k] > 0]
+        if np.isfinite(guess).all():                        # only a pair whose every short step is known can be checked for a lost cycle
+            mm[k] += CYCLE * np.round((guess.sum() - mm[k]) / CYCLE)
     v, *_ = np.linalg.lstsq(a[:, linked] * s[:, None], mm * s, rcond=None)
     step = np.full(n - 1, np.nan)
     step[linked] = v
-    end = n if linked.all() else int(np.argmin(linked)) + 1
-    out[:end] = np.concatenate([[0], np.cumsum(step[: end - 1])])
-    mis = mm - a[:, linked] @ v
-    return out, float(np.sqrt(np.average(mis ** 2, weights=w)))
+    now = -1
+    for c in range(n - 1):
+        if linked[c]:
+            if piece[c] < 0:
+                now += 1
+                pos[c], piece[c] = 0.0, now
+            pos[c + 1], piece[c + 1] = pos[c] + step[c], now
+    return pos, piece, float(np.sqrt(np.average((mm - a[:, linked] @ v) ** 2, weights=w)))
 
 
 def ring_of(shape: np.ndarray, ordinary: np.ndarray, grow) -> np.ndarray:
@@ -106,20 +113,27 @@ def measure(z: np.ndarray, dates: np.ndarray, shapes: list[tuple[np.ndarray, np.
         if downhill:
             along = s["mm"] * downhill                       # downhill counts positive here
             s["mm"] = np.where(along < -UPHILL_MM, along + CYCLE, along) * downhill
-        s["position"], s["misfit"] = solve(n, pr, s["mm"], s["w"])
+        s["position"], s["piece"], s["misfit"] = solve(n, pr, s["mm"], s["w"])
         near = [abs(v) for v, (i, j) in zip(s["mm"], pr) if j == i + 1 and np.isfinite(v)]
         s["ambiguous"] = float(np.mean(np.array(near) > 0.35 * CYCLE)) if near else np.nan
-        s["speed"], s["speed_se"] = line(d, s["position"])
+        s["speed"], s["speed_se"] = line(d, s["position"], s["piece"])
     return out
 
 
-def line(dates: np.ndarray, p: np.ndarray) -> tuple[float, float]:
-    """mm a year, with an error from the scatter that allows for neighbours in time being alike (random-walk share)."""
-    ok = np.isfinite(p)
+def line(dates: np.ndarray, p: np.ndarray, piece: np.ndarray | None = None) -> tuple[float, float]:
+    """mm a year: one slope for all pieces, a free offset for each piece of 3 passes or more. The error allows for neighbours in time
+    being alike."""
+    piece = np.zeros(len(p), int) if piece is None else np.asarray(piece)
+    ids, n = np.unique(piece[np.isfinite(p)], return_counts=True)
+    ok = np.isfinite(p) & np.isin(piece, ids[n >= 3])
     if ok.sum() < 8:
         return np.nan, np.nan
-    t = (dates[ok] - dates[ok][0]).astype(float) / 365.25
-    b, a = np.polyfit(t, p[ok], 1)
-    r = p[ok] - a - b * t
-    lag = np.clip(np.corrcoef(r[:-1], r[1:])[0, 1], 0, 0.95)
-    return float(b), float(r.std(ddof=2) / np.sqrt(((t - t.mean()) ** 2).sum()) * np.sqrt((1 + lag) / (1 - lag)))
+    t, y, q = (dates[ok] - dates[ok][0]).astype(float) / 365.25, p[ok].copy(), piece[ok]
+    for i in np.unique(q):
+        t[q == i] -= t[q == i].mean()
+        y[q == i] -= y[q == i].mean()
+    b = (t * y).sum() / (t ** 2).sum()
+    r = y - b * t
+    lag = np.clip(np.corrcoef(r[:-1], r[1:])[0, 1], 0, 0.95) if r.std() > 0 else 0.0
+    dof = max(ok.sum() - len(np.unique(q)) - 1, 1)
+    return float(b), float(np.sqrt((r ** 2).sum() / dof / (t ** 2).sum()) * np.sqrt((1 + lag) / (1 - lag)))

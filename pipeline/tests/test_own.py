@@ -38,8 +38,15 @@ def test_a_slide_past_the_limit_is_flagged_ambiguous():
 
 def test_long_pairs_are_put_on_the_right_cycle_and_breaks_stay_broken():
     pr = [(0, 1), (1, 2), (0, 2), (3, 4)]
-    p, _ = O.solve(5, pr, np.array([-10.0, -11.0, -21.0 + O.CYCLE, 5.0]), np.ones(4))
-    assert np.allclose(p[:3], [0, -10, -21]) and np.isnan(p[3:]).all()
+    p, piece, _ = O.solve(5, pr, np.array([-10.0, -11.0, -21.0 + O.CYCLE, 5.0]), np.ones(4))
+    assert np.allclose(p, [0, -10, -21, 0, 5]) and piece.tolist() == [0, 0, 0, 1, 1]
+
+
+def test_speed_across_pieces_ignores_their_unknown_offsets():
+    d = np.datetime64("2017-01-01") + 12 * np.arange(40)
+    p = -100 * (12 * np.arange(40)) / 365.25
+    q = np.repeat([0, 1], 20)
+    assert abs(O.line(d, p + 500 * q, q)[0] + 100) < 1e-6
 
 
 def test_seen_rule_needs_direction_both_years_and_distance_from_still_ground():

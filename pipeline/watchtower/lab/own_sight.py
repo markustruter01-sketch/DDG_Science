@@ -4,14 +4,16 @@ A measurement on the TRAINING half, not a registered test. Rules fixed 25 Dec 20
 - Series: radar/own.measure inside the outline against its 60-500 m ring (held-out slides and event sites left out of every shape and ring).
 - Ordinary ground: up to CONTROLS copies of the same shape in a window 2.5 km wider than the slide, at least 500 m from every mapped
   slide and closed site.
-- USABLE: middle coherence of the shape's cells at least MIN_COH (18 looks of pure noise give about 0.2), an unbroken record of at least
-  40 passes, and at least MIN_CONTROLS usable copies.
+- USABLE: middle coherence of the shape's cells at least MIN_COH (18 looks of pure noise give about 0.2), at least 40 passes in pieces of 3 or more, and at least MIN_CONTROLS usable copies.
 - SEEN MOVING: expected direction in each of the two years, and over both years beyond the middle copy by at least
   10 mm a year and at least 3 robust spreads (1.4826 x MAD, at least 3 mm a year). Each copy is judged the same way against the other copies.
 - Two recipes: "short" (up to 3 passes apart, 60 days; the headline) and "long" (up to 8 passes, 120 days). Short pairs can carry a bias
   from wet plants and soil; if it were large, the two recipes would disagree.
 Version 2 (same day, after version 1 was read): a third recipe, "downhill" = short pairs read in the downhill range (radar/own.py), added
 because simulation showed slides faster than about 350 mm a year being read backwards. Rules unchanged. It is the recipe the second gate uses.
+Also from version 2: a pair whose cells agree no better than chance is dropped (version 1 kept them, so its count of slides seen where
+NASA is blind is withdrawn). Version 3, after reading version 2: a broken record goes on as a new piece with an unknown offset (project
+rule D57) instead of ending; 40 passes are counted over pieces of 3 or more. Nothing else changed.
 """
 
 from __future__ import annotations
@@ -33,8 +35,8 @@ from watchtower.radar import own as O
 from watchtower.radar.disp import rebase_segments
 from watchtower.suites import slow
 
-OUT = Path("results") / "experiments" / "own_sight_v2.json"
-TABLE = Path("results") / "experiments" / "own_sight_v2.sites.csv"
+OUT = Path("results") / "experiments" / "own_sight_v3.json"
+TABLE = Path("results") / "experiments" / "own_sight_v3.sites.csv"
 SERIES = Path("radar") / "own"
 FIRST, SPLIT, LAST = "20161001", "20171001", "20180930"
 CONTROLS, MIN_CONTROLS, MIN_COH, MIN_PASSES, MIN_SPEED = 12, 6, 0.28, 40, 10.0
@@ -42,7 +44,7 @@ FAR = 17                       # cells of 30 m: 500 m
 RECIPES = {"short": (3, 60, False), "long": (8, 120, False), "downhill": (3, 60, True)}
 
 
-def lay_out(site: str, x: np.ndarray, y: np.ndarray, epsg: int, rings: dict, closed: list) -> dict:
+def lay_out(site: str, x: np.ndarray, y: np.ndarray, epsg: int, rings: dict, closed: list, controls: int = CONTROLS) -> dict:
     """Masks on the 30 m cells: the slide and its copies, each with its ring."""
     from pyproj import Transformer
     t = Transformer.from_crs(4326, epsg, always_xy=True)
@@ -70,7 +72,7 @@ def lay_out(site: str, x: np.ndarray, y: np.ndarray, epsg: int, rings: dict, clo
         return {"shapes": shapes}
     rng = np.random.default_rng(abs(hash_name(site)))
     for _ in range(40000):
-        if len(shapes) > CONTROLS:
+        if len(shapes) > controls:
             break
         a = ii + rng.integers(-ii.min(), me.shape[0] - ii.max())
         b = jj + rng.integers(-jj.min(), me.shape[1] - jj.max())
@@ -116,7 +118,7 @@ def one_site(site: str, frame: int, los: float, box, images: list[dict], rings: 
     out = {"site": site, "frame": frame, "burst": images[0]["burst"], "los": los, "dates": [str(q) for q in d], "cells": int(shapes[0][0].sum()), "bytes": nbytes, "recipes": {}}
     for name, (step, gap, down) in RECIPES.items():
         res = O.measure(z, d, shapes, step, gap, int(np.sign(los)) if down else 0)
-        out["recipes"][name] = [{"position": [None if not np.isfinite(v) else round(float(v), 2) for v in r["position"]], "coh": float(np.nanmedian(r["coh"])) if np.isfinite(r["coh"]).any() else 0.0,
+        out["recipes"][name] = [{"position": [None if not np.isfinite(v) else round(float(v), 2) for v in r["position"]], "piece": r["piece"].tolist(), "coh": float(np.nanmedian(r["coh"])) if np.isfinite(r["coh"]).any() else 0.0,
                                  "misfit": r["misfit"], "ambiguous": r["ambiguous"]} for r in res]
     return out
 
@@ -156,10 +158,13 @@ def outlines(data_dir: Path) -> dict:
 def speeds(dates: np.ndarray, r: dict) -> dict | None:
     """Speed over both years and in each; None if the shape is not usable."""
     p = np.array([np.nan if v is None else v for v in r["position"]], float)
-    if r["coh"] < MIN_COH or np.isfinite(p).sum() < MIN_PASSES:
+    g = np.array(r["piece"])
+    ids, n = np.unique(g[g >= 0], return_counts=True)
+    if r["coh"] < MIN_COH or n[n >= 3].sum() < MIN_PASSES:
         return None
     cut = dates < np.datetime64(f"{SPLIT[:4]}-{SPLIT[4:6]}-{SPLIT[6:]}")
-    return {"v": O.line(dates, p)[0], "a": O.line(dates[cut], p[cut])[0], "b": O.line(dates[~cut], p[~cut])[0]}
+    out = {"v": O.line(dates, p, g)[0], "a": O.line(dates[cut], p[cut], g[cut])[0], "b": O.line(dates[~cut], p[~cut], g[~cut])[0]}
+    return out if np.isfinite(list(out.values())).all() else None
 
 
 def seen(me: dict, others: list[dict], sign: float) -> tuple[bool, float]:
@@ -234,7 +239,7 @@ def done(p: Path) -> bool:
     if not p.exists():
         return False
     q = json.loads(p.read_text())
-    return "skipped" in q or set(q["recipes"]) == set(RECIPES)
+    return "skipped" in q or all("piece" in q["recipes"].get(r, [{}])[0] for r in RECIPES)
 
 
 def shards(data_dir: Path, n: int = 20) -> list[list[str]]:
