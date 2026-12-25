@@ -1,0 +1,263 @@
+{
+ "locked_at": "2026-12-25T01:27:42.704162+00:00",
+ "result": null,
+ "spec": {
+  "description": "Positive control: a published case with a known answer. PASS shows the radar sees a known fast slide move and speed up in the wet season. It is not specific to the failure: this slide sped up every wet season. It is no evidence of warning skill and must never be quoted as a warning. Numbers marked as ours (thresholds, windows, control rules) are PROPOSED by the coder, not taken from the papers. Published facts used: failure on 20 May 2017; maximum speed in January 2017, 3 to 4 months earlier than in earlier years; last reliable descending pass 13 May 2017; 2009-2017 mean velocity 0.43 m/yr south, 0.24 m/yr west, 0.17 m/yr down (Handwerger et al. 2019, PMC6367458). With this frame's look vector (east 0.615, north -0.110, up 0.780) that mean is about -0.23 m/yr along the line of sight, so 50 mm in ten months is a low bar, set because fast motion between passes can be measured too small (more than about 14 mm between neighbouring pixels in one step, a quarter wavelength, cannot be counted safely; errors then come in steps of 28 mm). Split date 1 Dec 2016: early in the wet season, before the published January peak. Reported, NOT judged: whether the slide went dark (its phase quality, phase similarity and good-pixel share against the ring, after minus before 1 Dec 2016). It cannot be judged here: NASA computes some quality layers and the mask over a batch of dates, and the batch that starts 1 Jan 2017 may include images taken after the failure, so darkness could come from the future. Every value after 1 Jan 2017 was estimated by NASA together with 4 post-failure images (that batch holds 15 images; 11 are listed here), so the judged movement is not strictly pre-failure information. The likely effect is lost pixels. If that batch is masked on the slide the result is INSUFFICIENT, meaning not tested. Reviewer's notes, kept on the record: '3 standard errors' from the MAD of 11 and 14 points behaves like about 2.3 standard errors; A1 and the controls carry the protection. About 26 of the 60 control shapes fall in the ocean, leaving about 34. In the reviewer's simulations still ground never passed; a run-up measured at a quarter of its true size passed 83 to 85% of the time; with 40% of wet-season passes lost, 41% of runs were INSUFFICIENT. The second case in the plan, Rolling Hills Estates, was reviewed and NOT locked: at the published size (about 1,400 square metres) a real run-up would pass 7 to 12% of the time at realistic noise, still ground 3 to 7%.",
+  "detector_version": "gate/1",
+  "hazard": "landslide (positive control: can this radar see a documented run-up to a catastrophic failure?)",
+  "held_out_split": "wc476 is in the HELD-OUT half of slow-v1. This registration names it and is the SECOND use of that half (first: slow-speedup-v1; the project's rule, handoff.md, allows three). The same outline was already read at 480 m inside slow-speedup-v1 (23 Dec 2026), whose per-site result for wc476 the coder has not looked at; the coder does know that test's overall verdict (FAIL), which pooled this half. Disclosed: before 24 Dec 2026 the public 3D place pages briefly drew held-out ground (audit F1); that ground was masked and re-checked. No rule here was designed from those pages.",
+  "id": "gate-mud-creek-v1",
+  "idea": "gate-real-run-up",
+  "pass_bar": "PASS if all hold: A1 the slide moved at least 50 mm away from the satellite; A2 that is more than at least 95% of the usable controls; B1 the speed change is away from the satellite and at least 3 standard errors; B2 it is more negative than in at least 95% of usable controls. INSUFFICIENT if fewer than 5 usable passes on either side of 1 Dec 2016, or fewer than 20 usable controls. Otherwise FAIL. Gate: decided by Mud Creek alone. PASS = open; FAIL = closed; INSUFFICIENT = not tested, gate undecided, not closed.",
+  "primary_measure": "Median displacement of the good 30 m pixels inside the outline minus the median of its 60-500 m ring of ordinary ground, chained over NASA's reference changes, longest unbroken record. (A) Movement: median of the last 3 usable passes minus median of the first 3. (B) Change of speed at 1 Dec 2016 (straight-line speed after minus before; standard errors from 1.4826 x MAD of residuals). The same two numbers are computed for copies of the same shape on ordinary ground in the 5 x 5 blocks around it.",
+  "suite_set": "Mud Creek, Big Sur, California; failed 20 May 2017. USGS outline wc476 (0.26 km2). NASA OPERA DISP-S1 descending frame 11116, all 25 passes NASA lists from 29 Jul 2016 to 13 May 2017 (product list frozen below).",
+  "thresholds": {
+   "beat_share": 0.95,
+   "controls_sought": 60,
+   "ends_median_of": 3,
+   "failed_on": "20170520",
+   "min_controls": 20,
+   "min_good_permille": 100,
+   "min_moved_mm": 50,
+   "min_passes_each_side": 5,
+   "outline": "wc476",
+   "outline_is_held_out": true,
+   "pad_blocks": 2,
+   "point": [
+    -121.4309,
+    35.86602
+   ],
+   "products": [
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160729T140756Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160729T140756Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160729T140756Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160810T140757Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160810T140757Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160810T140757Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160822T140758Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160822T140758Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160822T140758Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160903T140758Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160903T140758Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160903T140758Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160915T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160915T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160915T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160927T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20160927T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20160927T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161009T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161009T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161009T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161021T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161021T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161021T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161102T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161102T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161102T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161114T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161114T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161114T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161126T140759Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161126T140759Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161126T140759Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161208T140758Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161208T140758Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161208T140758Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161220T140758Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20161220T140758Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20161220T140758Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T163512Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20170101T140756Z_v1.0_20250408T163512Z",
+     "ref": "20160705T140755Z",
+     "sec": "20170101T140756Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20160705T140755Z_20170101T140756Z_v1.0_20250408T163512Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170113T140756Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170113T140756Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170113T140756Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170119T140714Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170119T140714Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170119T140714Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170125T140756Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170125T140756Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170125T140756Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170206T140755Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170206T140755Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170206T140755Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170218T140755Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170218T140755Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170218T140755Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170302T140755Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170302T140755Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170302T140755Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170326T140755Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170326T140755Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170326T140755Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170407T140756Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170407T140756Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170407T140756Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170419T140757Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170419T140757Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170419T140757Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170501T140757Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170501T140757Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170501T140757Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    },
+    {
+     "frame": 11116,
+     "gen": "20250408T214407Z",
+     "name": "OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170513T140758Z_v1.0_20250408T214407Z",
+     "ref": "20170101T140756Z",
+     "sec": "20170513T140758Z",
+     "url": "https://datapool.asf.alaska.edu/DISP/OPERA-S1/OPERA_L3_DISP-S1_IW_F11116_VV_20170101T140756Z_20170513T140758Z_v1.0_20250408T214407Z.nc",
+     "version": "1.0"
+    }
+   ],
+   "products_sha256": "124beece457b3d9f5395f8d7292872bc80dc5630c7490cd44cdebab05676399b",
+   "split": "2016-12-01",
+   "z": 3
+  }
+ },
+ "spec_hash": "31fd7ade54b7644157058b325c79be0c97a662bdb2bef23579f411e5331b72c6"
+}

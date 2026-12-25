@@ -1,7 +1,8 @@
 """WP2, the gate (build plan 2): can this radar see a real run-up at all? Two published cases, two registered positive controls.
 
 gate-mud-creek-v1               one outline (USGS wc476, HELD-OUT half of slow-v1: a counted use), Big Sur, failed 20 May 2017.
-gate-rolling-hills-v1           a 330 m box around the published point of the Rolling Hills Estates slide, failed 8 July 2023.
+gate-rolling-hills-v1           a 330 m box around the published point of the Rolling Hills Estates slide, failed 8 July 2023. Reviewed and NOT
+                                locked: too small for 30 m pixels to test (25 Dec 2026).
 A control proves the chain can see; it proves nothing about warning skill. Each runs once, reads only the frozen product list in its
 registration, and publishes only the numbers below. Rules live in the registrations; this file follows them.
 """

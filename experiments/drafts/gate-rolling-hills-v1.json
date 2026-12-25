@@ -1,5 +1,5 @@
 {
- "status": "DRAFT 25 Dec 2026, not reviewed, not locked",
+ "status": "NOT LOCKED. Reviewed 25 Dec 2026: power 7-12% against 3-7% on still ground at realistic noise. No radar was read. Kept for the record.",
  "spec": {
   "id": "gate-rolling-hills-v1",
   "idea": "gate-real-run-up",

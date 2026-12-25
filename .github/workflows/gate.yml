@@ -1,0 +1,44 @@
+# WP2 gate: the two registered positive controls (watchtower.accuracy.gate). Does nothing unless a registration is locked;
+# each runs once. If any file cannot be read, nothing is judged and nothing is published.
+name: Gate (registered positive controls)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e pipeline
+      - name: Run what is locked and not yet run
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from watchtower.accuracy import gate
+          print(json.dumps(gate.run_registered(Path("data"), code_commit=os.environ["GITHUB_SHA"]), indent=1))
+          PY
+      - name: Publish to the data branch
+        if: always()
+        working-directory: data
+        run: |
+          git config user.name "kestrel-pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A results
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "gate $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+          git push origin data

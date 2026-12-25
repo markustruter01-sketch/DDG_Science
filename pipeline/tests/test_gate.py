@@ -64,3 +64,18 @@ def test_drafts_name_their_products_and_disclose_the_leak():
         assert G.listing_sha(s["thresholds"]["products"]) == s["thresholds"]["products_sha256"]
         assert max(p["sec"][:8] for p in s["thresholds"]["products"]) < s["thresholds"]["failed_on"]
         assert "3D place page" in s["held_out_split"]
+
+
+def test_mud_creek_rule_across_nasas_reference_change():
+    """The real file list: values restart at the 1 Jan 2017 reference and must be chained; a lost join must never be bridged."""
+    t = th("gate-mud-creek-v1")
+    refs, secs = [p["ref"] for p in t["products"]], [p["sec"] for p in t["products"]]
+    n = np.arange(len(secs), dtype=float)
+    true = -2 * n - 8 * np.maximum(0, n - 11)
+    j = secs.index("20170101T140751Z") if "20170101T140751Z" in secs else next(i for i, s in enumerate(secs) if s.startswith("20170101"))
+    given = np.where(np.arange(len(secs)) > j, true - true[j], true)
+    f = feats(np.column_stack([given] + [0 * n] * 40))
+    r = G.judge_outline(refs, secs, f, t)
+    assert r["verdict"] == "PASS" and abs(r["slide"]["moved_mm"] - (np.median(true[-3:]) - np.median(true[:3]))) < 8
+    f[j, 0, K("disp_q50")] = F.NODATA
+    assert G.judge_outline(refs, secs, f, t)["verdict"] == "INSUFFICIENT"
