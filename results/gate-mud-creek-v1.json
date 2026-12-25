@@ -1,0 +1,52 @@
+{
+ "beats_controls": {
+  "moved": 0.8125,
+  "speed_change": 0.0
+ },
+ "code_commit": "9c3e1cb94bc45ae1200e80df66af7f402beb3059",
+ "control_shapes_laid_out": 60,
+ "controls_5th_percentile": {
+  "moved_mm": -3.9699999999999998,
+  "speed_change": -11.940673147274886
+ },
+ "controls_usable": 32,
+ "id": "gate-mud-creek-v1",
+ "locked_at": "2026-12-25T01:27:42.704162+00:00",
+ "pass_bar": "PASS if all hold: A1 the slide moved at least 50 mm away from the satellite; A2 that is more than at least 95% of the usable controls; B1 the speed change is away from the satellite and at least 3 standard errors; B2 it is more negative than in at least 95% of usable controls. INSUFFICIENT if fewer than 5 usable passes on either side of 1 Dec 2016, or fewer than 20 usable controls. Otherwise FAIL. Gate: decided by Mud Creek alone. PASS = open; FAIL = closed; INSUFFICIENT = not tested, gate undecided, not closed.",
+ "passes_read": 25,
+ "pixels_in_shape": 292,
+ "reported_going_dark": {
+  "good_pixels": {
+   "change_in_ratio_to_ring": -0.9737580623680056,
+   "share_of_controls_less_dark": 1.0
+  },
+  "phase_quality": {
+   "change_in_ratio_to_ring": 0.16369602806457506,
+   "share_of_controls_less_dark": 0.26666666666666666
+  },
+  "phase_similarity": {
+   "change_in_ratio_to_ring": -0.6692644635267586,
+   "share_of_controls_less_dark": 0.85
+  }
+ },
+ "slide": {
+  "last_pass": "2017-05-13",
+  "moved_mm": -2.8000000000000007,
+  "passes_after_split": 14,
+  "passes_before_split": 11,
+  "speed_after": 5.717216384137448,
+  "speed_before": -21.250909090909094,
+  "speed_change": 26.96812547504654,
+  "speed_change_se": 6.570734297655668,
+  "usable": true
+ },
+ "spec_hash": "31fd7ade54b7644157058b325c79be0c97a662bdb2bef23579f411e5331b72c6",
+ "tests": {
+  "A_beats_controls": false,
+  "A_moved_enough": false,
+  "B_beats_controls": false,
+  "B_sped_up_3se": false
+ },
+ "variants_registered_for_idea": 1,
+ "verdict": "FAIL"
+}
