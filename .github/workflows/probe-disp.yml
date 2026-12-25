@@ -17,3 +17,6 @@ jobs:
       - run: python pipeline/tools/${{ inputs.script }} ${{ inputs.lon }} ${{ inputs.lat }}
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('code.zip') != ''
+        with: {name: probe-file, path: code.zip, retention-days: 1}
