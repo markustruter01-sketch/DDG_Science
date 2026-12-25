@@ -1,0 +1,295 @@
+{
+ "downhill": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.1925805778300167,
+   "fast_slides": 9,
+   "middle_difference_mm_yr": -6.509896125402435,
+   "rank_correlation": 0.717391304347826,
+   "slides": 23
+  },
+  "fastest": [
+   [
+    "wc472",
+    -60.8,
+    -59.6
+   ],
+   [
+    "wc314",
+    -56.3,
+    -50.8
+   ],
+   [
+    "wc335",
+    -53.3,
+    -20.2
+   ],
+   [
+    "wc455",
+    -51.9,
+    -5.6
+   ],
+   [
+    "wc218",
+    -43.9,
+    -9.4
+   ],
+   [
+    "wc406",
+    -36.1,
+    -14.6
+   ],
+   [
+    "wc152",
+    -33.5,
+    -26.0
+   ],
+   [
+    "wc148",
+    -30.5,
+    -15.0
+   ],
+   [
+    "wc161",
+    -30.1,
+    -25.2
+   ],
+   [
+    "wc307",
+    -27.1,
+    -1.8
+   ],
+   [
+    "wc471",
+    -24.6,
+    -26.3
+   ],
+   [
+    "wc144",
+    -21.5,
+    -19.2
+   ],
+   [
+    "wc301",
+    -17.5,
+    -8.8
+   ],
+   [
+    "wc168",
+    -10.5,
+    -12.3
+   ],
+   [
+    "wc555",
+    -10.3,
+    -3.5
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.5170773000457631,
+  "middle_spread_of_ordinary_ground_mm_yr": 1.6203021889589533,
+  "ordinary_ground_share": 0.055317460317460314,
+  "seen": 15,
+  "seen_share": 0.6,
+  "usable": 25,
+  "where_nasa_is_blind": {
+   "seen": 0,
+   "usable": 0
+  }
+ },
+ "headline": "short",
+ "long": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.2564343285429227,
+   "fast_slides": 13,
+   "middle_difference_mm_yr": -4.757870654680662,
+   "rank_correlation": 0.6375350140056023,
+   "slides": 35
+  },
+  "fastest": [
+   [
+    "wc609",
+    -62.6,
+    null
+   ],
+   [
+    "wc472",
+    -59.7,
+    -59.6
+   ],
+   [
+    "wc322",
+    -57.9,
+    null
+   ],
+   [
+    "wc146",
+    -52.6,
+    0.2
+   ],
+   [
+    "wc335",
+    -48.1,
+    -20.2
+   ],
+   [
+    "wc297",
+    -47.6,
+    null
+   ],
+   [
+    "wc314",
+    -46.4,
+    -50.8
+   ],
+   [
+    "wc054",
+    -36.7,
+    null
+   ],
+   [
+    "wc108",
+    -36.4,
+    -25.8
+   ],
+   [
+    "wc152",
+    -35.5,
+    -26.0
+   ],
+   [
+    "wc661",
+    -34.5,
+    null
+   ],
+   [
+    "wc292",
+    -33.4,
+    null
+   ],
+   [
+    "wc698",
+    -32.5,
+    null
+   ],
+   [
+    "wc161",
+    -29.7,
+    -25.2
+   ],
+   [
+    "wc403",
+    -27.0,
+    -19.4
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.003809966677879174,
+  "middle_spread_of_ordinary_ground_mm_yr": 1.4551613402434844,
+  "ordinary_ground_share": 0.0196615275562644,
+  "seen": 31,
+  "seen_share": 0.543859649122807,
+  "usable": 57,
+  "where_nasa_is_blind": {
+   "seen": 2,
+   "usable": 3
+  }
+ },
+ "recipes_tried": 3,
+ "short": {
+  "against_nasa": {
+   "fast_middle_ratio_ours_over_nasa": 1.1925805778300167,
+   "fast_slides": 9,
+   "middle_difference_mm_yr": -2.791036989231416,
+   "rank_correlation": 0.8616600790513832,
+   "slides": 23
+  },
+  "fastest": [
+   [
+    "wc472",
+    -60.8,
+    -59.6
+   ],
+   [
+    "wc335",
+    -53.3,
+    -20.2
+   ],
+   [
+    "wc314",
+    -46.2,
+    -50.8
+   ],
+   [
+    "wc152",
+    -33.5,
+    -26.0
+   ],
+   [
+    "wc148",
+    -30.5,
+    -15.0
+   ],
+   [
+    "wc406",
+    -30.3,
+    -14.6
+   ],
+   [
+    "wc161",
+    -30.1,
+    -25.2
+   ],
+   [
+    "wc455",
+    -27.4,
+    -5.6
+   ],
+   [
+    "wc471",
+    -24.6,
+    -26.3
+   ],
+   [
+    "wc144",
+    -21.5,
+    -19.2
+   ],
+   [
+    "wc056",
+    -18.3,
+    -6.2
+   ],
+   [
+    "wc301",
+    -17.5,
+    -8.8
+   ],
+   [
+    "wc218",
+    -11.8,
+    -9.4
+   ],
+   [
+    "wc168",
+    -10.5,
+    -12.3
+   ],
+   [
+    "wc555",
+    -10.3,
+    -3.5
+   ]
+  ],
+  "middle_drift_of_ordinary_ground_mm_yr": -0.1630111318619783,
+  "middle_spread_of_ordinary_ground_mm_yr": 1.3300482379120762,
+  "ordinary_ground_share": 0.014714285714285714,
+  "seen": 15,
+  "seen_share": 0.6,
+  "usable": 25,
+  "where_nasa_is_blind": {
+   "seen": 0,
+   "usable": 0
+  }
+ },
+ "skipped": 34,
+ "slides": 264,
+ "what": "measurement on the training half, not a registered test"
+}
