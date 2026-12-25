@@ -654,6 +654,26 @@ sources:
     urls:
       - https://gpm.nasa.gov/landslides/data.html
 
+  - id: gridmet
+    name: gridMET daily rain
+    provider: Climatology Lab (J. Abatzoglou)
+    role: signal
+    hazards: [landslide]
+    gives: Daily rain on a grid of about 4 km
+    coverage: Contiguous United States
+    span: 1979 to about yesterday
+    access: Yearly files, no login
+    login_secrets: []
+    licence_class: ANY-USE
+    licence_note: CC0 public domain dedication (read on the gridMET page, 25 Dec 2026)
+    tier: T1
+    uses: [context]
+    label: VERIFIED
+    open_checks: []
+    urls:
+      - https://www.climatologylab.org/gridmet.html
+      - https://www.northwestknowledge.net/metdata/data/
+
   - id: nasa_firms
     name: NASA FIRMS heat detections
     provider: NASA

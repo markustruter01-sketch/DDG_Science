@@ -31,7 +31,7 @@ jobs:
       - name: Run loaders
         id: run
         continue-on-error: true
-        run: watchtower run data iffi usgs_slow_landslides
+        run: watchtower run data iffi usgs_slow_landslides gridmet_rain
       - name: Data delay (NASA listing dates, metadata only)
         continue-on-error: true
         run: watchtower delay data

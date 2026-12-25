@@ -1272,6 +1272,36 @@
    ]
   },
   {
+   "access": "Yearly files, no login",
+   "coverage": "Contiguous United States",
+   "gives": "Daily rain on a grid of about 4 km",
+   "hazards": [
+    "landslide"
+   ],
+   "id": "gridmet",
+   "label": "VERIFIED",
+   "licence_class": "ANY-USE",
+   "licence_note": "CC0 public domain dedication (read on the gridMET page, 25 Dec 2026)",
+   "limits": [],
+   "loader_blockers": [],
+   "login_secrets": [],
+   "name": "gridMET daily rain",
+   "open_checks": [],
+   "owner_terms": "",
+   "provider": "Climatology Lab (J. Abatzoglou)",
+   "raw_redistribution": true,
+   "role": "signal",
+   "span": "1979 to about yesterday",
+   "tier": "T1",
+   "urls": [
+    "https://www.climatologylab.org/gridmet.html",
+    "https://www.northwestknowledge.net/metdata/data/"
+   ],
+   "uses": [
+    "context"
+   ]
+  },
+  {
    "access": "Free key by email",
    "coverage": "Global",
    "gives": "Heat detections (fires, lava, hot vents); MODIS 1 km, VIIRS 375 m",
