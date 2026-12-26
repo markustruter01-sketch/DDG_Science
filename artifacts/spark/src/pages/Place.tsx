@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { Fold } from '@/components/Journey';
 import { Status } from '@/components/Status';
-import { LIFT, Terrain, type TerrainState } from '@/components/Terrain';
+import { BULGE_M, LIFT, Terrain, type TerrainState } from '@/components/Terrain';
 import { TimeChart } from '@/components/charts';
 import { N, PLACES_PATH, km, quarter, type Fine, type Place as P, type PlaceDetail } from '@/data/places';
 import { usePublished } from '@/data/published';
@@ -38,22 +38,20 @@ function View({ p }: { p: PlaceDetail }) {
     <>
       <section className="panel terrain-panel">
         {state === 'no-webgl' ? <p className="note">The 3D view needs WebGL, which this browser has switched off. The chart below still works.</p> : (
-          <div className="terrain-wrap">
-            <Terrain place={p} fine={fine} at={at} scale={scale} cell={cell} onCell={setCell} onState={setState} clear={clear} />
-            {state === 'loading' && <p className="terrain-wait">Building the landscape…</p>}
-          </div>
+          <Terrain place={p} fine={fine} at={at} scale={scale} cell={cell} onCell={setCell} onState={setState} clear={clear} />
         )}
+        {state === 'flat' && <Status kind="late">The shape of the land did not load, so this is drawn flat. Reload to try again.</Status>}
         <div className="scrubber">
           <button className="btn small" onClick={() => { if (at >= last) setAt(0); setPlaying((x) => !x); }}>{playing ? 'Pause' : 'Play'}</button>
           <input type="range" min={0} max={last} value={at} aria-label="Time" onChange={(e) => { setPlaying(false); setAt(Number(e.target.value)); }} />
           <span className="mono">{quarter(p.quarters[at])}</span>
         </div>
         <div className="stack-key">
-          <span><i style={{ background: 'var(--ng-violet)' }} />Moved away from the satellite (often sinking)</span>
-          <span><i style={{ background: 'var(--ng-ice)' }} />Moved towards it</span>
+          <span><i style={{ background: 'var(--ng-violet)' }} />Moved away from the satellite: drawn sinking</span>
+          <span><i style={{ background: 'var(--ng-ice)' }} />Moved towards it: drawn rising</span>
           <button className="linkish" onClick={() => setClear((x) => !x)}>{clear ? 'Show movement' : 'Hide movement'}</button>
         </div>
-        <p className="note">Drag to turn, scroll to zoom, tap a square to see its history. Full colour = {scale} mm or more. {p.outline && 'White line: the mapped landslide. '}{fine && `Inside it, small squares are ${fine.size_m} m wide, compared with the ground within 500 m. `}Hills are drawn {LIFT} times taller.</p>
+        <p className="note">Drag to turn, scroll to zoom, tap a square to see its history. Full colour = {scale} mm or more. {p.outline && 'White line: the mapped landslide. '}{fine && `Inside it, readings are ${fine.size_m} m apart, compared with the ground within 500 m. `}The rise and sink is drawn about {(Math.round((BULGE_M * 1000) / scale / 100) * 100).toLocaleString()} times bigger than life, so {scale} mm looks like {BULGE_M} m, and it is blended between squares. Hills are drawn {LIFT} times taller.{state === 'relief' && ' No aerial photo here, so the land is tinted by height.'}</p>
       </section>
       <section className="panel">
         <p className="label">{cell === home ? 'The watched square' : 'The square you picked'} · 480 m wide</p>
@@ -61,7 +59,7 @@ function View({ p }: { p: PlaceDetail }) {
         {cell !== home && <button className="linkish" onClick={() => setCell(home)}>Back to the watched square</button>}
         {end != null && <TimeChart dates={p.quarters.map((q) => `${q}-01`)} cursor={at} unit="mm" lines={[{ label: 'Movement', values: line, color: end < 0 ? 'var(--ng-violet)' : 'var(--ng-ice)' }]} />}
         <Fold title="How to read this">
-          <p className="note">Each value is the middle radar reading of three months, compared with the ground around it, so movement shared by the whole 7.7 km area is taken out. {p.kind === 'volcano' && 'A volcano that swells as a whole will look quieter here than it was. '}Radar measures along its own slanted line of sight, not straight up and down. Empty squares have no unbroken record. This is history, not a warning.</p>
+          <p className="note">Each value is the middle radar reading of three months, compared with the ground around it, so movement shared by the whole 7.7 km area is taken out. {p.kind === 'volcano' && 'A volcano that swells as a whole will look quieter here than it was. '}Radar measures along its own slanted line of sight, not straight up and down, so the rising and sinking in the 3D view is a way of showing it, not a measured height change. Empty squares have no unbroken record. This is history, not a warning.</p>
           <p className="note">Radar: NASA JPL OPERA DISP-S1 (CC BY 4.0), contains modified Copernicus Sentinel data, frame {p.frame}, to {day(p.radar_to)}. Photo: USDA, USGS The National Map: Orthoimagery (United States only). Heights: Terrain Tiles on AWS, including 3DEP, GMTED2010 and SRTM data courtesy of the U.S. Geological Survey. {p.outline && 'Landslide outline: USGS, doi:10.5066/P9OY7FZK.'}</p>
         </Fold>
       </section>
