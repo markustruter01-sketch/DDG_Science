@@ -12,8 +12,115 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-26T00:05:18.287191+00:00",
+ "generated_at": "2026-12-26T01:37:17.132130+00:00",
  "loads": [
+  {
+   "failures_sample": [],
+   "frames": 4,
+   "megabytes_fetched": 0.0,
+   "minutes": 0.0,
+   "ok": true,
+   "products_failed_this_run": 0,
+   "products_left": 0,
+   "products_listed": 1252,
+   "products_read_this_run": 0,
+   "source_id": "opera_disp_s1"
+  },
+  {
+   "by_hazard": {
+    "landslide": 544,
+    "volcano": 54
+   },
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 125,
+   "landslides_grade_a": 53576,
+   "landslides_grade_a_radar_capable_type": 4462,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.5,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "sites_selected": 598,
+   "source_id": "opera_disp_sites"
+  },
+  {
+   "checks": [
+    {
+     "check": "sc-ridgecrest-2019-v1",
+     "failed": 0,
+     "failures_sample": [],
+     "frames": 2,
+     "product_reads": 0,
+     "reads_left": 0,
+     "stations": 197
+    }
+   ],
+   "minutes": 0.3,
+   "ok": true,
+   "source_id": "opera_disp_quake"
+  },
+  {
+   "failed_frames": 0,
+   "failures_sample": [],
+   "frames_read": 0,
+   "ok": true,
+   "sites_left": 0,
+   "sites_read": 0,
+   "source_id": "opera_disp_static"
+  },
+  {
+   "checks": [
+    {
+     "check": "pc-palos-verdes-v1",
+     "failed": 0,
+     "failures_sample": [],
+     "frame": 18904,
+     "megabytes_fetched": 0.0,
+     "product_reads": 0,
+     "products_listed": 314,
+     "reads_left": 0
+    }
+   ],
+   "minutes": 0.0,
+   "ok": true,
+   "source_id": "opera_disp_control"
+  },
+  {
+   "jobs": {
+    "slow-sight-v1": {
+     "failed": 0,
+     "failures_sample": [],
+     "megabytes_fetched": 0.0,
+     "movement_reads": "by workflow slow-read.yml",
+     "product_reads_left": 0,
+     "product_reads_this_run": 0
+    },
+    "slow-speedup-v1": {
+     "failed": 0,
+     "failures_sample": [],
+     "megabytes_fetched": 0.0,
+     "movement_reads": "by workflow slow-read.yml",
+     "product_reads_left": 0,
+     "product_reads_this_run": 0
+    }
+   },
+   "minutes": 0.0,
+   "ok": true,
+   "source_id": "opera_disp_slow"
+  },
+  {
+   "blocks": 267,
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 43,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.1,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_live"
+  },
   {
    "check_reviews": [],
    "labels_by_grade": {
@@ -115,113 +222,6 @@
    "source_id": "opera_disp_tiles"
   },
   {
-   "failures_sample": [],
-   "frames": 4,
-   "megabytes_fetched": 0.0,
-   "minutes": 0.0,
-   "ok": true,
-   "products_failed_this_run": 0,
-   "products_left": 0,
-   "products_listed": 1252,
-   "products_read_this_run": 0,
-   "source_id": "opera_disp_s1"
-  },
-  {
-   "by_hazard": {
-    "landslide": 544,
-    "volcano": 54
-   },
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 125,
-   "landslides_grade_a": 53576,
-   "landslides_grade_a_radar_capable_type": 4462,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.6,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "sites_selected": 598,
-   "source_id": "opera_disp_sites"
-  },
-  {
-   "checks": [
-    {
-     "check": "sc-ridgecrest-2019-v1",
-     "failed": 0,
-     "failures_sample": [],
-     "frames": 2,
-     "product_reads": 0,
-     "reads_left": 0,
-     "stations": 194
-    }
-   ],
-   "minutes": 0.4,
-   "ok": true,
-   "source_id": "opera_disp_quake"
-  },
-  {
-   "failed_frames": 0,
-   "failures_sample": [],
-   "frames_read": 0,
-   "ok": true,
-   "sites_left": 0,
-   "sites_read": 0,
-   "source_id": "opera_disp_static"
-  },
-  {
-   "checks": [
-    {
-     "check": "pc-palos-verdes-v1",
-     "failed": 0,
-     "failures_sample": [],
-     "frame": 18904,
-     "megabytes_fetched": 0.0,
-     "product_reads": 0,
-     "products_listed": 314,
-     "reads_left": 0
-    }
-   ],
-   "minutes": 0.0,
-   "ok": true,
-   "source_id": "opera_disp_control"
-  },
-  {
-   "jobs": {
-    "slow-sight-v1": {
-     "failed": 0,
-     "failures_sample": [],
-     "megabytes_fetched": 0.0,
-     "movement_reads": "by workflow slow-read.yml",
-     "product_reads_left": 0,
-     "product_reads_this_run": 0
-    },
-    "slow-speedup-v1": {
-     "failed": 0,
-     "failures_sample": [],
-     "megabytes_fetched": 0.0,
-     "movement_reads": "by workflow slow-read.yml",
-     "product_reads_left": 0,
-     "product_reads_this_run": 0
-    }
-   },
-   "minutes": 0.0,
-   "ok": true,
-   "source_id": "opera_disp_slow"
-  },
-  {
-   "blocks": 267,
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 43,
-   "megabytes_fetched": 24.9,
-   "minutes": 1.1,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 4,
-   "source_id": "opera_disp_live"
-  },
-  {
    "landslides": 620796,
    "ok": true,
    "skipped": "refreshed less than 7 days ago",
@@ -272,6 +272,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51867636890",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/51878171465",
  "schema": 1
 }
