@@ -12,8 +12,19 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-27T06:26:26.475597+00:00",
+ "generated_at": "2026-12-27T07:02:43.300564+00:00",
  "loads": [
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.8,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
+  },
   {
    "failures_sample": [],
    "frames": 4,
@@ -211,17 +222,6 @@
    "stations_passed_total": 1893
   },
   {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.8,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
-  {
    "error": "HTTPError: HTTP Error 504: Gateway Time-out",
    "ok": false,
    "source_id": "iffi"
@@ -251,6 +251,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52068373923",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52072191456",
  "schema": 1
 }
