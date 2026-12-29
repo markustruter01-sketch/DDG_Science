@@ -36,7 +36,7 @@
    }
   },
   "recent_speed/baseline": {
-   "threshold": 11.788465967258299,
+   "threshold": 11.78846596725896,
    "training": {
     "event": {
      "hits": 1,
@@ -69,7 +69,7 @@
    }
   },
   "speed_change/v0": {
-   "threshold": 9.33889398629689,
+   "threshold": 9.338893986296888,
    "training": {
     "event": {
      "hits": 2,
@@ -102,7 +102,7 @@
    }
   },
   "trend_departure/v1": {
-   "threshold": 42.86901666384771,
+   "threshold": 42.3852259006366,
    "training": {
     "event": {
      "hits": 3,
@@ -110,8 +110,8 @@
      "suites": 98
     },
     "quiet": {
-     "alarms": 2,
-     "alarms_per_site_year": 0.00547954453395743,
+     "alarms": 3,
+     "alarms_per_site_year": 0.008219316800936145,
      "site_years": 364.99
     },
     "synthetic": {
