@@ -102,3 +102,25 @@ def append_many(path: Path, payloads: list[dict], required: tuple, now: datetime
             f.write(json.dumps({**body, "hash": head}, sort_keys=True) + "\n")
             count += 1
     return count
+
+
+# The public records on the data branch, and where their daily digests sit.
+RECORDS = {"forward.jsonl": "digests", "forecasts.jsonl": "forecast-digests", "live-forecasts.jsonl": "live-forecast-digests"}
+
+
+def verify_published(data_dir: Path, anchors: Path) -> dict[str, dict]:
+    """Every public record must exist, be unbroken, match its digests, and still hold the head saved in anchors. The anchors live on
+    `main`, so rewriting a record AND its digests on the data branch is still caught. A missing record is a failure, never "0 entries ok"."""
+    known, out = json.loads(anchors.read_text()), {}
+    for name, digests in RECORDS.items():
+        p, a = data_dir / "ledger" / name, known[name]
+        if not p.exists():
+            raise LedgerError(f"{name}: the record is missing")
+        count, _ = verify(p)
+        n = verify_against_digests(p, data_dir / "ledger" / digests)
+        if not n:
+            raise LedgerError(f"{name}: no digests to check against")
+        if count < a["entries"] or _read(p)[a["entries"] - 1]["hash"] != a["head_hash"]:
+            raise LedgerError(f"{name}: no longer matches the anchor saved on main")
+        out[name] = {"entries": count, "digests": n}
+    return out

@@ -1,0 +1,22 @@
+# The one place that writes to the public `data` branch. The write token exists only inside this step, never on disk.
+name: Publish to the data branch
+description: Commit what changed in ./data and push it
+inputs:
+  label: { description: "First word of the commit message", required: true }
+  paths: { description: "What to add, inside ./data", default: "." }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: data
+      env:
+        LABEL: ${{ inputs.label }}
+        PATHS: ${{ inputs.paths }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        git config user.name "kestrel-pipeline"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -A -- "$PATHS"
+        git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+        git commit -qm "$LABEL $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
+        git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:data

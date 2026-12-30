@@ -19,15 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: data
-          path: data
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -e pipeline
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: data, path: data, persist-credentials: false }
+      - uses: ./.github/actions/setup
       - name: Run loaders
         id: run
         continue-on-error: true
@@ -39,14 +35,8 @@ jobs:
         continue-on-error: true
         run: python pipeline/tools/watch_releases.py data
       - name: Publish to the data branch
-        working-directory: data
-        run: |
-          git config user.name "kestrel-pipeline"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
-          git commit -m "pipeline $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
-          git push origin data
+        uses: ./.github/actions/publish
+        with: { label: pipeline }
       - name: Fail the run if any loader failed
         if: steps.run.outcome == 'failure'
         run: exit 1

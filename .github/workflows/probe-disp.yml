@@ -14,16 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -e pipeline rasterio
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: inputs.from_run != ''
         with: {name: probe-file, path: earlier, run-id: "${{ inputs.from_run }}", github-token: "${{ github.token }}"}
-      - run: python pipeline/tools/${{ inputs.script }} ${{ inputs.lon }} ${{ inputs.lat }}
+      - run: |
+          [[ "$SCRIPT" =~ ^[a-z0-9_]+\.py$ && "$LON $LAT" =~ ^-?[0-9.]+\ -?[0-9.]+$ ]] || { echo "script must be a file name, lon and lat numbers"; exit 1; }
+          python "pipeline/tools/$SCRIPT" "$LON" "$LAT"
         env:
+          SCRIPT: ${{ inputs.script }}
+          LON: ${{ inputs.lon }}
+          LAT: ${{ inputs.lat }}
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: hashFiles('code.zip') != ''
         with: {name: probe-file, path: code.zip, retention-days: 1}

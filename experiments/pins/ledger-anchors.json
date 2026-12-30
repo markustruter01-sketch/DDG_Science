@@ -1,0 +1,14 @@
+{
+ "forecasts.jsonl": {
+  "entries": 744,
+  "head_hash": "a30f61b9d0b74e82119effc7c2e56006b22c8e085376666b04c477becdb1a817"
+ },
+ "forward.jsonl": {
+  "entries": 211,
+  "head_hash": "fde9c4326d0be9480baaa2f58df0426dce31b5f20e77f9044aabe25e64678552"
+ },
+ "live-forecasts.jsonl": {
+  "entries": 136,
+  "head_hash": "eb318974af28acc0f78d4c4a8747deb99135f6c83758408fd06d324b83a0a879"
+ }
+}

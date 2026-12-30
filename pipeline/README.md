@@ -7,7 +7,7 @@ Python pipeline that runs on GitHub Actions. The dashboard (Replit) only display
     watchtower queue           # what must be verified before each loader is written
     watchtower sources-json    # export for the dashboard Sources page
     watchtower licence-report  # what a commercial flag would switch off
-    watchtower ledger-verify   # run from repo root
+    watchtower ledger-verify <data branch folder>
     pytest -q
 
 Rules live in the project handoff. Key ones enforced in code here:

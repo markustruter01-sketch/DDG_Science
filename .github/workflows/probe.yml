@@ -8,16 +8,20 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: read
+
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -e pipeline
-      - run: watchtower probe ${{ inputs.ids }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: |
+          [[ "$IDS" =~ ^[a-z0-9_\ ]*$ ]] || { echo "ids: letters, digits and _ only"; exit 1; }
+          watchtower probe $IDS
         env:
+          IDS: ${{ inputs.ids }}
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}

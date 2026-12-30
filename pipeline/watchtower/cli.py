@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -12,8 +13,8 @@ from watchtower import project_flags
 from watchtower.ledger import chain
 from watchtower.sources import registry
 
-LEDGER = Path("ledger/forward.jsonl")
-DIGESTS = Path("ledger/digests")
+RETRY_S = 90
+ANCHORS = Path(__file__).resolve().parents[2] / "experiments" / "pins" / "ledger-anchors.json"
 
 
 def sources_export() -> dict:
@@ -61,8 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     p_dl = sub.add_parser("delay", help="measure NASA's product delay from listing dates (metadata only; weekly)")
     p_dl.add_argument("data_dir")
     sub.add_parser("licence-report", help="what a commercial flag would switch off")
-    sub.add_parser("ledger-verify", help="verify the ledger chain and all digests")
-    sub.add_parser("ledger-digest", help="write today's digest")
+    lv = sub.add_parser("ledger-verify", help="check every public forecast record against its digests and the anchors on main")
+    lv.add_argument("data_dir")
     ld = sub.add_parser("run", help="run the loaders into a data folder, then write its status file")
     ld.add_argument("data_dir")
     ld.add_argument("ids", nargs="*")
@@ -183,11 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         lost = registry.commercial_loss_report(registry.load()[0])
         print("If the project is marked commercial, these sources switch off:", ", ".join(lost) or "none")
     elif args.cmd == "ledger-verify":
-        count, head = chain.verify(LEDGER)
-        n = chain.verify_against_digests(LEDGER, DIGESTS) if DIGESTS.exists() else 0
-        print(f"ledger ok: {count} entries, head {head[:12]}, {n} digests match")
-    elif args.cmd == "ledger-digest":
-        print(chain.write_digest(LEDGER, DIGESTS))
+        print("records ok:", json.dumps(chain.verify_published(Path(args.data_dir), ANCHORS)))
     elif args.cmd == "probe":
         from watchtower.probe import PROBES, probe
         for sid in args.ids or PROBES:
@@ -198,11 +195,17 @@ def main(argv: list[str] | None = None) -> int:
         data = Path(args.data_dir)
         loads, failed = [], []
         for sid in args.ids or LOADERS:
-            try:
-                loads.append({**importlib.import_module(f"watchtower.loaders.{sid}").load(data), "ok": True})
-            except Exception as e:  # one failing source must not stop the others; it is reported, never hidden
-                loads.append({"source_id": sid, "ok": False, "error": f"{type(e).__name__}: {e}"})
-                failed.append(sid)
+            for wait in (RETRY_S, None):      # one second try: free services time out now and then
+                try:
+                    loads.append({**importlib.import_module(f"watchtower.loaders.{sid}").load(data), "ok": True})
+                    break
+                except Exception as e:  # one failing source must not stop the others; it is reported, never hidden
+                    print(f"{sid}: {type(e).__name__}: {e}", "- trying once more" if wait is not None else "- giving up", flush=True)
+                    if wait is None:
+                        loads.append({"source_id": sid, "ok": False, "error": f"{type(e).__name__}: {e}"})
+                        failed.append(sid)
+                    else:
+                        time.sleep(wait)
         # Keep the last report of loaders that did not run this time, so the status file stays complete.
         prev = json.loads((data / "status.json").read_text()).get("loads", []) if (data / "status.json").exists() else []
         ran = {l["source_id"] for l in loads}

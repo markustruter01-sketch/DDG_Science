@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   plan:
@@ -12,12 +12,11 @@ jobs:
     outputs:
       shards: ${{ steps.p.outputs.shards }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: data, path: data }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -e pipeline
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: data, path: data, persist-credentials: false }
+      - uses: ./.github/actions/setup
       - id: p
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -38,12 +37,11 @@ jobs:
       matrix:
         frames: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: data, path: data }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -e pipeline
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: data, path: data, persist-credentials: false }
+      - uses: ./.github/actions/setup
       - name: Read and process this shard's slides
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
@@ -60,7 +58,7 @@ jobs:
                   Path("shard", q["site"] + ".json").write_text(json.dumps(q) + "\n")
               print("MB", sum(q.get("bytes", 0) for q in done) / 1e6, "skipped", [(q["site"], q["skipped"]) for q in done if "skipped" in q])
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: own-${{ strategy.job-index }}
           path: shard/
@@ -71,18 +69,18 @@ jobs:
     needs: [plan, read]
     if: always()
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     timeout-minutes: 45
     concurrency:
       group: publish-data
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: data, path: data }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -e pipeline
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: data, path: data, persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         continue-on-error: true
         with: { path: shards, pattern: "own-*", merge-multiple: true }
       - name: Place shard files and measure
@@ -95,11 +93,5 @@ jobs:
           print(json.dumps(W.summarise(Path("data")), indent=1))
           PY
       - name: Publish to the data branch
-        working-directory: data
-        run: |
-          git config user.name "kestrel-pipeline"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
-          git commit -m "own-radar $(date -u +%Y-%m-%dT%H:%MZ) from run ${GITHUB_RUN_ID}"
-          git push origin data
+        uses: ./.github/actions/publish
+        with: { label: own-radar }
