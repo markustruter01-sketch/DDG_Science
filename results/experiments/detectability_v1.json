@@ -68,6 +68,6 @@
  "mdc_mm_yr_median": 57.1,
  "planted_signals_used": 904,
  "rule": "observability-rating/v1",
- "threshold_from_training": 10.7137,
+ "threshold_from_training": 10.7136,
  "title": "Does the minimum detectable change predict what is caught?"
 }

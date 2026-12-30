@@ -12,71 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-30T21:39:49.061829+00:00",
+ "generated_at": "2026-12-30T21:48:45.304523+00:00",
  "loads": [
-  {
-   "labels": 623671,
-   "labels_by_grade": {
-    "A": 5855,
-    "B": 1291,
-    "C": 3966,
-    "D": 612559
-   },
-   "landslides": 620796,
-   "ok": true,
-   "outside_italy_box": 0,
-   "slow_and_active": 40391,
-   "source_id": "iffi"
-  },
-  {
-   "area_m2_median": 333357,
-   "by_flag": {
-    "ALOS": 146,
-    "ALOS-2": 242,
-    "both": 229,
-    "rock glacier": 89
-   },
-   "multi_ring": 0,
-   "no_outline": 1,
-   "ok": true,
-   "rows_in": 706,
-   "rows_out": 706,
-   "source_id": "usgs_slow_landslides"
-  },
-  {
-   "days": 4381,
-   "empty_share": 0.0017,
-   "first": "2015-01-01",
-   "grid_cells": 573,
-   "last": "2026-12-29",
-   "mean_mm_a_year": 1712,
-   "missing_days": 0,
-   "ok": true,
-   "repeated_days": 0,
-   "slides": 705,
-   "source_id": "gridmet_rain",
-   "wettest_day_mm": 346.9,
-   "years_read": [
-    2025,
-    2026
-   ]
-  },
-  {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.7,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.0,
+   "minutes": 0.1,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -95,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 2.2,
+   "minutes": 1.9,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -172,12 +114,70 @@
    "failed": 0,
    "failures_sample": [],
    "frames": 43,
-   "megabytes_fetched": 48.8,
-   "minutes": 2.0,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.2,
    "ok": true,
    "product_reads_left": 0,
-   "product_reads_this_run": 4,
+   "product_reads_this_run": 0,
    "source_id": "opera_disp_live"
+  },
+  {
+   "labels": 623671,
+   "labels_by_grade": {
+    "A": 5855,
+    "B": 1291,
+    "C": 3966,
+    "D": 612559
+   },
+   "landslides": 620796,
+   "ok": true,
+   "outside_italy_box": 0,
+   "slow_and_active": 40391,
+   "source_id": "iffi"
+  },
+  {
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
+   "source_id": "usgs_slow_landslides"
+  },
+  {
+   "days": 4381,
+   "empty_share": 0.0017,
+   "first": "2015-01-01",
+   "grid_cells": 573,
+   "last": "2026-12-29",
+   "mean_mm_a_year": 1712,
+   "missing_days": 0,
+   "ok": true,
+   "repeated_days": 0,
+   "slides": 705,
+   "source_id": "gridmet_rain",
+   "wettest_day_mm": 346.9,
+   "years_read": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.7,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -270,6 +270,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52841745513",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52846248206",
  "schema": 1
 }
