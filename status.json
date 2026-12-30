@@ -12,8 +12,55 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2026-12-30T21:18:37.781105+00:00",
+ "generated_at": "2026-12-30T21:39:49.061829+00:00",
  "loads": [
+  {
+   "labels": 623671,
+   "labels_by_grade": {
+    "A": 5855,
+    "B": 1291,
+    "C": 3966,
+    "D": 612559
+   },
+   "landslides": 620796,
+   "ok": true,
+   "outside_italy_box": 0,
+   "slow_and_active": 40391,
+   "source_id": "iffi"
+  },
+  {
+   "area_m2_median": 333357,
+   "by_flag": {
+    "ALOS": 146,
+    "ALOS-2": 242,
+    "both": 229,
+    "rock glacier": 89
+   },
+   "multi_ring": 0,
+   "no_outline": 1,
+   "ok": true,
+   "rows_in": 706,
+   "rows_out": 706,
+   "source_id": "usgs_slow_landslides"
+  },
+  {
+   "days": 4381,
+   "empty_share": 0.0017,
+   "first": "2015-01-01",
+   "grid_cells": 573,
+   "last": "2026-12-29",
+   "mean_mm_a_year": 1712,
+   "missing_days": 0,
+   "ok": true,
+   "repeated_days": 0,
+   "slides": 705,
+   "source_id": "gridmet_rain",
+   "wettest_day_mm": 346.9,
+   "years_read": [
+    2025,
+    2026
+   ]
+  },
   {
    "failed": 0,
    "failures_sample": [],
@@ -220,37 +267,9 @@
    "stations_failed_total": 0,
    "stations_in_region": 1893,
    "stations_passed_total": 1893
-  },
-  {
-   "error": "HTTPError: HTTP Error 504: Gateway Time-out",
-   "ok": false,
-   "source_id": "iffi"
-  },
-  {
-   "error": "TimeoutError: The read operation timed out",
-   "ok": false,
-   "source_id": "usgs_slow_landslides"
-  },
-  {
-   "days": 4377,
-   "empty_share": 0.0017,
-   "first": "2015-01-01",
-   "grid_cells": 573,
-   "last": "2026-12-25",
-   "mean_mm_a_year": 1706,
-   "missing_days": 0,
-   "ok": true,
-   "repeated_days": 0,
-   "slides": 705,
-   "source_id": "gridmet_rain",
-   "wettest_day_mm": 346.9,
-   "years_read": [
-    2025,
-    2026
-   ]
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52841653929",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/52841745513",
  "schema": 1
 }

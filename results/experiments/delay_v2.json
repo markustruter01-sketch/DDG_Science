@@ -5,19 +5,19 @@
  "frames_queried": 186,
  "kind": "measurement",
  "last_12_months_all": {
-  "max_days": 331.0,
-  "median_days": 133.0,
-  "p10_days": 30.3,
-  "p90_days": 222.9,
-  "passes": 3392
+  "max_days": 327.9,
+  "median_days": 131.7,
+  "p10_days": 29.2,
+  "p90_days": 220.0,
+  "passes": 3366
  },
  "last_12_months_by_pass_month": {
   "2025-12": {
-   "max_days": 331.0,
-   "median_days": 233.7,
-   "p10_days": 231.0,
-   "p90_days": 327.7,
-   "passes": 48
+   "max_days": 327.9,
+   "median_days": 231.3,
+   "p10_days": 229.6,
+   "p90_days": 327.5,
+   "passes": 12
   },
   "2026-01": {
    "max_days": 325.1,
@@ -97,22 +97,22 @@
    "passes": 214
   },
   "2026-12": {
-   "max_days": 3.7,
+   "max_days": 4.7,
    "median_days": 1.6,
    "p10_days": 1.1,
-   "p90_days": 2.1,
-   "passes": 45
+   "p90_days": 3.1,
+   "passes": 55
   }
  },
- "newest_listing": "2026-12-26",
+ "newest_listing": "2026-12-30",
  "recent": {
-  "frames": 57,
-  "max_days": 13.9,
-  "median_days": 3.7,
+  "frames": 18,
+  "max_days": 10.7,
+  "median_days": 1.6,
   "note": "products first listed in the last 30 days; passes not yet listed are missing, so this reads low",
-  "p10_days": 1.4,
-  "p90_days": 11.1,
-  "passes": 150,
+  "p10_days": 1.1,
+  "p90_days": 4.5,
+  "passes": 70,
   "window_days": 30
  },
  "title": "How long after the satellite pass does NASA first list each radar product?"
