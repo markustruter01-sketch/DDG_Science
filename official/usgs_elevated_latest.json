@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T16:33:07.428044+00:00",
+ "fetched_at": "2026-12-31T01:03:37.954521+00:00",
  "volcanoes": [
   {
    "alert_level": "ADVISORY",
@@ -22,9 +22,9 @@
   {
    "alert_level": "ADVISORY",
    "color_code": "YELLOW",
-   "notice_identifier": "DOI-USGS-HVO-2026-12-29T18:43:47+00:00",
+   "notice_identifier": "DOI-USGS-HVO-2026-12-30T17:09:30+00:00",
    "obs_abbr": "hvo",
-   "sent_utc": "2026-12-29 19:05:52",
+   "sent_utc": "2026-12-30 18:25:05",
    "vnum": "332010",
    "volcano_name": "Kilauea"
   }
