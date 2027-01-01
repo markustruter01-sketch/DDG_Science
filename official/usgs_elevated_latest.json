@@ -1,12 +1,12 @@
 {
- "fetched_at": "2026-12-31T16:46:24.267905+00:00",
+ "fetched_at": "2027-01-01T01:24:33.388586+00:00",
  "volcanoes": [
   {
    "alert_level": "ADVISORY",
    "color_code": "YELLOW",
-   "notice_identifier": "DOI-USGS-NMI-2026-12-24T20:51:02+00:00",
+   "notice_identifier": "DOI-USGS-NMI-2026-12-31T19:37:14+00:00",
    "obs_abbr": "nmi",
-   "sent_utc": "2026-12-24 20:55:58",
+   "sent_utc": "2026-12-31 19:38:34",
    "vnum": "284141",
    "volcano_name": "Ahyi Seamount"
   },
@@ -22,9 +22,9 @@
   {
    "alert_level": "ADVISORY",
    "color_code": "YELLOW",
-   "notice_identifier": "DOI-USGS-HVO-2026-12-30T17:09:30+00:00",
+   "notice_identifier": "DOI-USGS-HVO-2026-12-31T17:16:35+00:00",
    "obs_abbr": "hvo",
-   "sent_utc": "2026-12-30 18:25:05",
+   "sent_utc": "2026-12-31 17:57:44",
    "vnum": "332010",
    "volcano_name": "Kilauea"
   }
