@@ -12,24 +12,13 @@
   "suitesQuiet": 178,
   "suitesSynthetic": 1004
  },
- "generated_at": "2027-01-01T18:08:09.145948+00:00",
+ "generated_at": "2027-01-02T00:07:01.453795+00:00",
  "loads": [
-  {
-   "failed": 0,
-   "failures_sample": [],
-   "frames": 129,
-   "megabytes_fetched": 0.0,
-   "minutes": 1.8,
-   "ok": true,
-   "product_reads_left": 0,
-   "product_reads_this_run": 0,
-   "source_id": "opera_disp_tiles"
-  },
   {
    "failures_sample": [],
    "frames": 4,
    "megabytes_fetched": 0.0,
-   "minutes": 0.0,
+   "minutes": 0.1,
    "ok": true,
    "products_failed_this_run": 0,
    "products_left": 0,
@@ -48,7 +37,7 @@
    "landslides_grade_a": 53576,
    "landslides_grade_a_radar_capable_type": 4462,
    "megabytes_fetched": 0.0,
-   "minutes": 1.5,
+   "minutes": 3.1,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
@@ -93,7 +82,7 @@
      "reads_left": 0
     }
    ],
-   "minutes": 0.0,
+   "minutes": 0.1,
    "ok": true,
    "source_id": "opera_disp_control"
   },
@@ -126,11 +115,22 @@
    "failures_sample": [],
    "frames": 43,
    "megabytes_fetched": 0.0,
-   "minutes": 1.0,
+   "minutes": 2.9,
    "ok": true,
    "product_reads_left": 0,
    "product_reads_this_run": 0,
    "source_id": "opera_disp_live"
+  },
+  {
+   "failed": 0,
+   "failures_sample": [],
+   "frames": 129,
+   "megabytes_fetched": 0.0,
+   "minutes": 1.8,
+   "ok": true,
+   "product_reads_left": 0,
+   "product_reads_this_run": 0,
+   "source_id": "opera_disp_tiles"
   },
   {
    "check_reviews": [],
@@ -271,6 +271,6 @@
   }
  ],
  "pipeline_version": "0.0.1",
- "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/53177832087",
+ "run_url": "https://github.com/markustruter01-sketch/DDG_Science/actions/runs/53219872423",
  "schema": 1
 }
